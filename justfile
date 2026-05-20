@@ -4,6 +4,10 @@
 default:
     @just --list
 
+# 🏁 Init the project
+init:
+    npm install
+
 # 🚀 Start the Vite dev server
 dev:
     npm run dev
