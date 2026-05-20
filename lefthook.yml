@@ -1,0 +1,9 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - test:
+      name: 'test'
+      priority: 1
+      run: just test-ci
+      stage_fixed: true
+      fail_text: "Test the code"
