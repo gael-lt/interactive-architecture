@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project is
 
-Interactive architecture is an interactive SPA that explains software architecture patterns by running real TypeScript implementations in the browser. The user clicks **Next** to step through execution one observable method call at a time, while a diagram animates in sync.
+Interactive architecture is an interactive SPA that explains software architecture patterns by running real TypeScript implementations in the browser. The user clicks **Next** to step through execution one observable method call at a time, while a diagram animates in sync. The global graphical style is technical dark blueprint.
 
 ## Commands
 
@@ -48,6 +48,10 @@ just check                  # typecheck + lint + test-ci
 - **L** — subclasses of `Handler`, `Store`, `Bus` must honour the base contract; `execute()` must not bypass the step machinery
 - **I** — prefer narrow interfaces over fat ones; callers should not depend on methods they don't use
 - **D** — depend on abstractions (`Bus<T>`, `Handler<T>`) not concrete implementations; inject dependencies rather than constructing them inside
+
+### CSS approach
+
+Global design tokens live in `src/styles/blueprint.css` (colors, font stacks, animation durations as CSS custom properties). Component styles use **CSS Modules** (`.module.css` co-located with the component). No Tailwind, no inline styles in components.
 
 ## Git
 
