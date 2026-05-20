@@ -1,0 +1,45 @@
+# Interarchi — all developer workflows live here.
+
+# 📋 List all available tasks (default)
+default:
+    @just --list
+
+# 🚀 Start the Vite dev server
+dev:
+    npm run dev
+
+# 🏗️  Build for production
+build:
+    npm run build
+
+# 🔍 Preview the production build locally
+preview:
+    npm run preview
+
+# 🧪 Run tests in watch mode
+test:
+    npm run test
+
+# ✅ Run tests once (CI mode)
+test-ci:
+    npm run test:ci
+
+# 🎯 Run a specific test file — usage: just test-file src/framework/runtime/events.test.ts
+test-file FILE:
+    npm run test:ci -- {{FILE}}
+
+# 🔎 Type-check without emitting
+typecheck:
+    npm run typecheck
+
+# 🧹 Lint source files
+lint:
+    npm run lint
+
+# ✨ Format source files
+fmt:
+    npm run fmt
+
+# 🛡️  Run all checks (typecheck + lint + tests) — use before committing
+check: typecheck lint test-ci
+    @echo "✅ All checks passed."
