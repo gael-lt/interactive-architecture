@@ -1,0 +1,9 @@
+/* Blueprint CSS Design Tokens */
+:root {
+  --blueprint-bg: #0f3460;
+  --blueprint-dark-bg: #0a1f2e;
+  --blueprint-border: #16c784;
+  --blueprint-accent: #16c784;
+  --blueprint-text: #b0b9c3;
+  --blueprint-text-light: #888;
+}
