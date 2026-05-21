@@ -4,7 +4,7 @@ export const ACCENT_NAMES: AccentName[] = [
   'cyan', 'violet', 'orange', 'green', 'blue', 'yellow',
 ];
 
-// Keep these hex values in sync with the matching --color-* tokens in src/styles/blueprint.css
+// Keep these hex values in sync with the matching --<name>-* tokens in src/styles/blueprint.css
 export const ACCENT_COLORS: Record<AccentName, string> = {
   cyan: '#22d3ee',
   violet: '#a78bfa',
