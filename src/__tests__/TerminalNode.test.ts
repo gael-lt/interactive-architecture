@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ACCENT_NAMES, ACCENT_COLORS, isValidAccent } from '../components/TerminalNode';
+import { ACCENT_NAMES, ACCENT_COLORS, isValidAccent } from '../components/terminalTypes';
 
 describe('TerminalNode', () => {
   it('recognizes all valid accent names', () => {
