@@ -1,9 +1,69 @@
-/* Blueprint CSS Design Tokens */
+/* src/styles/blueprint.css */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
 :root {
-  --blueprint-bg: #0f3460;
-  --blueprint-dark-bg: #0a1f2e;
-  --blueprint-border: #16c784;
-  --blueprint-accent: #16c784;
-  --blueprint-text: #b0b9c3;
-  --blueprint-text-light: #888;
+  /* Backgrounds */
+  --bg-base: #03080f;
+  --bg-surface: #060b14;
+  --bg-raised: #0a1020;
+  --bg-hover: #111827;
+
+  /* Cyan */
+  --cyan: #22d3ee;
+  --cyan-dim: #67e8f9;
+  --cyan-muted: #0e7490;
+  --cyan-ghost: rgba(34, 211, 238, 0.12);
+  --cyan-rgb: 34, 211, 238;
+
+  /* Violet */
+  --violet: #a78bfa;
+  --violet-dim: #c4b5fd;
+  --violet-muted: #6d28d9;
+  --violet-ghost: rgba(167, 139, 250, 0.12);
+  --violet-rgb: 167, 139, 250;
+
+  /* Orange */
+  --orange: #fb923c;
+  --orange-dim: #fdba74;
+  --orange-muted: #c2410c;
+  --orange-ghost: rgba(251, 146, 60, 0.12);
+  --orange-rgb: 251, 146, 60;
+
+  /* Green */
+  --green: #22c55e;
+  --green-dim: #86efac;
+  --green-muted: #15803d;
+  --green-ghost: rgba(34, 197, 94, 0.12);
+  --green-rgb: 34, 197, 94;
+
+  /* Blue */
+  --blue: #3b82f6;
+  --blue-dim: #93c5fd;
+  --blue-muted: #1d4ed8;
+  --blue-ghost: rgba(59, 130, 246, 0.12);
+  --blue-rgb: 59, 130, 246;
+
+  /* Yellow */
+  --yellow: #eab308;
+  --yellow-dim: #fde047;
+  --yellow-muted: #a16207;
+  --yellow-ghost: rgba(234, 179, 8, 0.12);
+  --yellow-rgb: 234, 179, 8;
+
+  /* Text */
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-muted: #475569;
+
+  /* Borders */
+  --border: rgba(34, 211, 238, 0.35);
+  --border-dim: rgba(34, 211, 238, 0.12);
+
+  /* Semantic */
+  --error: #f43f5e;
+  --warning: #fbbf24;
+  --success: #22c55e;
+
+  /* Typography */
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
