@@ -1,0 +1,39 @@
+.node {
+  padding: 8px 12px;
+  border: 1px solid var(--node-accent);
+  background: transparent;
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 120px;
+  transition: box-shadow 200ms ease, background 200ms ease;
+}
+
+.node.active {
+  background: rgba(var(--node-accent-rgb), 0.03);
+  box-shadow:
+    0 0 10px rgba(var(--node-accent-rgb), 0.6),
+    inset 0 0 8px rgba(var(--node-accent-rgb), 0.04);
+}
+
+.typeLabel {
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.name {
+  font-size: 10px;
+  color: var(--node-accent);
+  letter-spacing: 1px;
+}
+
+/* Inject accent CSS variables via data-accent attribute */
+.node[data-accent="cyan"]   { --node-accent: var(--cyan);   --node-accent-rgb: var(--cyan-rgb); }
+.node[data-accent="violet"] { --node-accent: var(--violet); --node-accent-rgb: var(--violet-rgb); }
+.node[data-accent="orange"] { --node-accent: var(--orange); --node-accent-rgb: var(--orange-rgb); }
+.node[data-accent="green"]  { --node-accent: var(--green);  --node-accent-rgb: var(--green-rgb); }
+.node[data-accent="blue"]   { --node-accent: var(--blue);   --node-accent-rgb: var(--blue-rgb); }
+.node[data-accent="yellow"] { --node-accent: var(--yellow); --node-accent-rgb: var(--yellow-rgb); }
