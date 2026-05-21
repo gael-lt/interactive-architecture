@@ -1,3 +1,4 @@
+import { Handle, Position } from '@xyflow/react';
 import type { Node, NodeProps } from '@xyflow/react';
 import styles from './TerminalNode.module.css';
 
@@ -7,6 +8,7 @@ export const ACCENT_NAMES: AccentName[] = [
   'cyan', 'violet', 'orange', 'green', 'blue', 'yellow',
 ];
 
+// Keep these hex values in sync with the matching --color-* tokens in src/styles/blueprint.css
 export const ACCENT_COLORS: Record<AccentName, string> = {
   cyan: '#22d3ee',
   violet: '#a78bfa',
@@ -35,8 +37,10 @@ export function TerminalNode({ data }: NodeProps<TerminalNodeType>) {
     .join(' ');
   return (
     <div className={className} data-accent={data.accent}>
+      <Handle type="target" position={Position.Left} />
       <span className={styles.typeLabel}>{data.typeLabel}</span>
       <span className={styles.name}>{data.name}</span>
+      <Handle type="source" position={Position.Right} />
     </div>
   );
 }
