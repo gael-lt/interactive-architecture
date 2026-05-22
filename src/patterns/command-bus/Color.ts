@@ -1,0 +1,1 @@
+export type Color = 'cyan' | 'violet' | 'orange' | 'green' | 'blue' | 'yellow'
