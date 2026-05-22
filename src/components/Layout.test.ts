@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { PATTERN_ACCENTS } from '../components/layoutTypes';
+import { PATTERN_ACCENTS } from './layoutTypes.ts';
 
 describe('Layout', () => {
   it('maps command-bus route to cyan', () => {
