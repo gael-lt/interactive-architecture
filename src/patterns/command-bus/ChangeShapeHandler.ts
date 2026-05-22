@@ -7,8 +7,7 @@ export class ChangeShapeHandler implements CommandHandler<ChangeShape> {
         return command instanceof ChangeShape
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    public handle(_command: ChangeShape): void {
-        // nothing to do here
+    public handle(command: ChangeShape): void {
+        console.log(command)
     }
 }

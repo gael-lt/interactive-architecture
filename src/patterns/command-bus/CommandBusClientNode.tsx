@@ -1,0 +1,35 @@
+import {Handle, Position, type Node, type NodeProps} from '@xyflow/react';
+import styles from './CommandBusClientNode.module.css';
+import {CommandBusClient} from './CommandBusClient.ts';
+
+export type CommandBusClientNodeData = {
+  client: CommandBusClient;
+};
+
+type CommandBusClientNodeType = Node<CommandBusClientNodeData, 'commandBusClient'>;
+
+export function CommandBusClientNode({data}: NodeProps<CommandBusClientNodeType>) {
+  return (
+    <div className={styles.node}>
+      <span className={styles.typeLabel}>CLIENT</span>
+      <span className={styles.name}>CommandBusClient</span>
+      <div className={styles.actions}>
+        <button
+          type="button"
+          className={styles.button}
+          onClick={() => data.client.onChangeShape()}
+        >
+          Change shape
+        </button>
+        <button
+          type="button"
+          className={styles.button}
+          onClick={() => data.client.onChangeColor()}
+        >
+          Change color
+        </button>
+      </div>
+      <Handle type="source" position={Position.Right} />
+    </div>
+  );
+}

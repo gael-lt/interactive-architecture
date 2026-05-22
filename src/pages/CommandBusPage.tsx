@@ -1,5 +1,5 @@
-import { PatternDiagram } from "../components/PatternDiagram";
+import {CommandBusPatternDiagram} from "../patterns/command-bus/CommandBusPatternDiagram.tsx";
 
 export function CommandBusPage() {
-  return <PatternDiagram />;
+  return <CommandBusPatternDiagram />;
 }

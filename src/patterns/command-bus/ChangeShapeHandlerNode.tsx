@@ -1,0 +1,20 @@
+import {Handle, Position, type Node, type NodeProps} from '@xyflow/react';
+import styles from './ChangeShapeHandlerNode.module.css';
+import {ChangeShapeHandler} from './ChangeShapeHandler.ts';
+
+export type ChangeShapeHandlerNodeData = {
+  handler: ChangeShapeHandler;
+};
+
+type ChangeShapeHandlerNodeType = Node<ChangeShapeHandlerNodeData, 'changeShapeHandler'>;
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function ChangeShapeHandlerNode(_props: NodeProps<ChangeShapeHandlerNodeType>) {
+  return (
+    <div className={styles.node}>
+      <Handle type="target" position={Position.Left} />
+      <span className={styles.typeLabel}>HANDLER</span>
+      <span className={styles.name}>ChangeShapeHandler</span>
+    </div>
+  );
+}

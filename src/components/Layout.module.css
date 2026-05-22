@@ -73,6 +73,7 @@
 .navItem[data-accent="cyan"]   { --nav-accent: var(--cyan);   --nav-accent-rgb: var(--cyan-rgb); }
 .navItem[data-accent="blue"]   { --nav-accent: var(--blue);   --nav-accent-rgb: var(--blue-rgb); }
 .navItem[data-accent="orange"] { --nav-accent: var(--orange); --nav-accent-rgb: var(--orange-rgb); }
+.navItem[data-accent="violet"] { --nav-accent: var(--violet); --nav-accent-rgb: var(--violet-rgb); }
 
 .navIcon {
   display: flex;

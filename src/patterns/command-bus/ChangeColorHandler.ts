@@ -7,8 +7,7 @@ export class ChangeColorHandler implements CommandHandler<ChangeColor> {
         return command instanceof ChangeColor
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    public handle(_command: ChangeColor): void {
-        // nothing to do here
+    public handle(command: ChangeColor): void {
+        console.log(command)
     }
 }
