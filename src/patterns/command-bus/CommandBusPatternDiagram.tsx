@@ -34,11 +34,11 @@ export function CommandBusPatternDiagram() {
     const commandBus = new CommandBus();
     commandBus.register(changeShape);
     commandBus.register(changeColor);
-    const client = new CommandBusClient(commandBus, context, 'client');
+    const client = new CommandBusClient(context, commandBus);
 
     const nodes: Node<DiagramNodeData>[] = [
       {
-        id: 'client',
+        id: client.nodeId,
         type: 'commandBusClient',
         position: {x: 0, y: 80},
         data: {client},

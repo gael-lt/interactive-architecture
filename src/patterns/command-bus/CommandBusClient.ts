@@ -6,18 +6,17 @@ import {ExecutionContext} from "./ExecutionContext.ts";
 export class CommandBusClient {
     private readonly commandBus: CommandBus;
     private readonly context: ExecutionContext;
-    private readonly nodeId: string;
+    public readonly nodeId = 'client';
 
-    constructor(commandBus: CommandBus, context: ExecutionContext, nodeId: string) {
+    constructor(context: ExecutionContext, commandBus: CommandBus) {
         this.commandBus = commandBus;
         this.context = context;
-        this.nodeId = nodeId;
     }
 
     async onChangeShape(): Promise<void> {
         await this.context.explain(
             this.nodeId,
-            'The client dispatches a ChangeShape command. The bus will route it to the handler that accepts it.',
+            'The client dispatches a ChangeShape command.',
         );
         this.commandBus.dispatch(new ChangeShape('item-1', 'circle'));
     }

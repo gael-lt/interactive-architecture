@@ -47,7 +47,7 @@ describe('CommandBusPattern', () => {
         commandBus.register(changeShape)
         commandBus.register(changeColor)
 
-        const client = new CommandBusClient(commandBus, autoResumingContext(), 'client')
+        const client = new CommandBusClient(autoResumingContext(), commandBus)
 
         // when
         await client.onChangeShape()
@@ -66,7 +66,7 @@ describe('CommandBusPattern', () => {
         commandBus.register(changeShape)
         commandBus.register(changeColor)
 
-        const client = new CommandBusClient(commandBus, autoResumingContext(), 'client')
+        const client = new CommandBusClient(autoResumingContext(), commandBus)
 
         // when
         client.onChangeColor()
