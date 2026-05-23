@@ -371,7 +371,7 @@ Create `src/patterns/command-bus/ExplainTooltip.module.css`:
   background: rgba(var(--cyan-rgb), 0.05);
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--text-base);
+  color: var(--text);
   letter-spacing: 0.5px;
   line-height: 1.5;
   transform: translate3d(0, 0, 0) translate(-50%, calc(-100% - 16px));
@@ -414,7 +414,7 @@ Create `src/patterns/command-bus/ExplainTooltip.module.css`:
 
 Notes:
 - `transform: translate3d(0, 0, 0) translate(-50%, calc(-100% - 16px))` is the "rest" transform. At runtime, the component overrides the `translate3d(...)` part inline with the computed `(x, y)` while the static `translate(-50%, calc(-100% - 16px))` keeps the tooltip horizontally centered on `x` and placed above the node with a 16px gap.
-- All tokens (`--cyan`, `--cyan-rgb`, `--font-mono`, `--text-base`) already exist in `src/styles/blueprint.css`.
+- All tokens (`--cyan`, `--cyan-rgb`, `--font-mono`, `--text`) already exist in `src/styles/blueprint.css`.
 
 - [ ] **Step 2: Create the component**
 

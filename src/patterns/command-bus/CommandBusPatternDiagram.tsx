@@ -27,7 +27,7 @@ type DiagramNodeData =
   | ChangeColorHandlerNodeData;
 
 export function CommandBusPatternDiagram() {
-  const {context, changeShape, changeColor, commandBus, client} = useMemo(() => {
+  const {context, nodes, edges} = useMemo(() => {
     const context = new ExecutionContext();
     const changeShape = new ChangeShapeHandler();
     const changeColor = new ChangeColorHandler();
@@ -35,53 +35,54 @@ export function CommandBusPatternDiagram() {
     commandBus.register(changeShape);
     commandBus.register(changeColor);
     const client = new CommandBusClient(commandBus, context, 'client');
-    return {context, changeShape, changeColor, commandBus, client};
+
+    const nodes: Node<DiagramNodeData>[] = [
+      {
+        id: 'client',
+        type: 'commandBusClient',
+        position: {x: 0, y: 80},
+        data: {client},
+      },
+      {
+        id: 'commandBus',
+        type: 'commandBus',
+        position: {x: 260, y: 90},
+        data: {commandBus},
+      },
+      {
+        id: 'changeShapeHandler',
+        type: 'changeShapeHandler',
+        position: {x: 540, y: 20},
+        data: {handler: changeShape},
+      },
+      {
+        id: 'changeColorHandler',
+        type: 'changeColorHandler',
+        position: {x: 540, y: 160},
+        data: {handler: changeColor},
+      },
+    ];
+
+    const edges: Edge[] = [
+      {
+        id: 'client-to-commandBus',
+        source: 'client',
+        target: 'commandBus',
+      },
+      {
+        id: 'commandBus-to-changeShapeHandler',
+        source: 'commandBus',
+        target: 'changeShapeHandler',
+      },
+      {
+        id: 'commandBus-to-changeColorHandler',
+        source: 'commandBus',
+        target: 'changeColorHandler',
+      },
+    ];
+
+    return {context, nodes, edges};
   }, []);
-
-  const nodes: Node<DiagramNodeData>[] = [
-    {
-      id: 'client',
-      type: 'commandBusClient',
-      position: {x: 0, y: 80},
-      data: {client},
-    },
-    {
-      id: 'commandBus',
-      type: 'commandBus',
-      position: {x: 260, y: 90},
-      data: {commandBus},
-    },
-    {
-      id: 'changeShapeHandler',
-      type: 'changeShapeHandler',
-      position: {x: 540, y: 20},
-      data: {handler: changeShape},
-    },
-    {
-      id: 'changeColorHandler',
-      type: 'changeColorHandler',
-      position: {x: 540, y: 160},
-      data: {handler: changeColor},
-    },
-  ];
-
-  const edges: Edge[] = [
-    {
-      id: 'client-to-commandBus',
-      source: 'client',
-      target: 'commandBus',
-    },
-    {
-      id: 'commandBus-to-changeShapeHandler',
-      source: 'commandBus',
-      target: 'changeShapeHandler',
-    },
-    {
-      id: 'commandBus-to-changeColorHandler',
-      source: 'commandBus',
-      target: 'changeColorHandler',
-    },
-  ];
 
   return (
     <div className={styles.diagramContainer}>
