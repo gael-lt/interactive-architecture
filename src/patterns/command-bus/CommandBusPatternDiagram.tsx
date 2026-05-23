@@ -5,6 +5,8 @@ import {ChangeShapeHandler} from './ChangeShapeHandler.ts';
 import {ChangeColorHandler} from './ChangeColorHandler.ts';
 import {CommandBus} from './CommandBus.ts';
 import {CommandBusClient} from './CommandBusClient.ts';
+import {ExecutionContext} from './ExecutionContext.ts';
+import {ExplainTooltip} from './ExplainTooltip.tsx';
 import {CommandBusClientNode, type CommandBusClientNodeData} from './CommandBusClientNode.tsx';
 import {CommandBusNode, type CommandBusNodeData} from './CommandBusNode.tsx';
 import {ChangeShapeHandlerNode, type ChangeShapeHandlerNodeData} from './ChangeShapeHandlerNode.tsx';
@@ -25,6 +27,8 @@ type DiagramNodeData =
 
 export function CommandBusPatternDiagram() {
 
+  const context = new ExecutionContext();
+
   const changeShape = new ChangeShapeHandler();
   const changeColor = new ChangeColorHandler();
 
@@ -32,7 +36,7 @@ export function CommandBusPatternDiagram() {
   commandBus.register(changeShape);
   commandBus.register(changeColor);
 
-  const client = new CommandBusClient(commandBus);
+  const client = new CommandBusClient(commandBus, context, 'client');
 
   const nodes: Node<DiagramNodeData>[] = [
     {
@@ -89,7 +93,9 @@ export function CommandBusPatternDiagram() {
         panOnDrag
         zoomOnScroll
         proOptions={{hideAttribution: true}}
-      />
+      >
+        <ExplainTooltip context={context} />
+      </ReactFlow>
     </div>
   );
 }
