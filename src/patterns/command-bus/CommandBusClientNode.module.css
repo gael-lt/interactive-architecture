@@ -1,6 +1,6 @@
 .node {
   padding: 10px 12px;
-  border: 1px solid var(--cyan);
+  border: 1px solid var(--white);
   background: transparent;
   font-family: var(--font-mono);
   display: flex;
@@ -18,7 +18,7 @@
 
 .name {
   font-size: 10px;
-  color: var(--cyan);
+  color: var(--white);
   letter-spacing: 1px;
 }
 
@@ -32,9 +32,9 @@
 .button {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--cyan);
+  color: var(--white);
   background: transparent;
-  border: 1px solid rgba(var(--cyan-rgb), 0.5);
+  border: 1px solid rgba(var(--white-rgb), 0.5);
   padding: 4px 8px;
   cursor: pointer;
   letter-spacing: 0.5px;
@@ -43,6 +43,6 @@
 }
 
 .button:hover {
-  background: rgba(var(--cyan-rgb), 0.08);
-  border-color: var(--cyan);
+  background: rgba(var(--white-rgb), 0.08);
+  border-color: var(--white);
 }

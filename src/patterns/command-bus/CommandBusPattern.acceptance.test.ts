@@ -40,14 +40,16 @@ function autoResumingContext(): ExecutionContext {
 describe('CommandBusPattern', () => {
     it('when the client change the shape, the change shape command handler is called', async () => {
         // given
+        const context = autoResumingContext();
+
         const changeShape = new HandlerSpy(new ChangeShapeHandler())
         const changeColor = new HandlerSpy(new ChangeColorHandler())
 
-        const commandBus = new CommandBus()
+        const commandBus = new CommandBus(context)
         commandBus.register(changeShape)
         commandBus.register(changeColor)
+        const client = new CommandBusClient(context, commandBus)
 
-        const client = new CommandBusClient(autoResumingContext(), commandBus)
 
         // when
         await client.onChangeShape()
@@ -57,19 +59,21 @@ describe('CommandBusPattern', () => {
         expect(changeColor.haveBeenCalled()).toBe(false);
     })
 
-    it('when the client change the color, the change color command handler is called', () => {
+    it('when the client change the color, the change color command handler is called', async () => {
         // given
+        const context = autoResumingContext();
+
         const changeShape = new HandlerSpy(new ChangeShapeHandler())
         const changeColor = new HandlerSpy(new ChangeColorHandler())
 
-        const commandBus = new CommandBus()
+        const commandBus = new CommandBus(context)
         commandBus.register(changeShape)
         commandBus.register(changeColor)
 
-        const client = new CommandBusClient(autoResumingContext(), commandBus)
+        const client = new CommandBusClient(context, commandBus)
 
         // when
-        client.onChangeColor()
+        await client.onChangeColor()
 
         // then
         expect(changeShape.haveBeenCalled()).toBe(false);

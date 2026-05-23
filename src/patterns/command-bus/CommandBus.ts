@@ -1,14 +1,25 @@
 import type {CommandHandler} from "./CommandHandler.ts";
 import {Command} from "./Command.ts";
+import {ExecutionContext} from "./ExecutionContext.ts";
 
 export class CommandBus {
+    public readonly nodeId = 'commandBus';
+    private readonly context: ExecutionContext;
     private readonly handlers = new Set<CommandHandler<object>>
+
+    constructor(context: ExecutionContext) {
+        this.context = context;
+    }
 
     register(handler: CommandHandler<object>) {
         this.handlers.add(handler)
     }
 
-    dispatch(command: Command) {
+    async dispatch(command: Command) {
+        await this.context.explain(
+            this.nodeId,
+            'The Command Bus routes the command to the corresponding Command Handler.',
+        );
         this.handlers.forEach(handler => {
             if (handler.shouldHandle(command)) {
                 handler.handle(command)

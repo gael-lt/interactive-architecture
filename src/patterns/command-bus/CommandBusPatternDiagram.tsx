@@ -31,7 +31,7 @@ export function CommandBusPatternDiagram() {
     const context = new ExecutionContext();
     const changeShape = new ChangeShapeHandler();
     const changeColor = new ChangeColorHandler();
-    const commandBus = new CommandBus();
+    const commandBus = new CommandBus(context);
     commandBus.register(changeShape);
     commandBus.register(changeColor);
     const client = new CommandBusClient(context, commandBus);
@@ -44,7 +44,7 @@ export function CommandBusPatternDiagram() {
         data: {client},
       },
       {
-        id: 'commandBus',
+        id: commandBus.nodeId,
         type: 'commandBus',
         position: {x: 260, y: 90},
         data: {commandBus},
@@ -91,8 +91,8 @@ export function CommandBusPatternDiagram() {
         defaultEdges={edges}
         nodeTypes={nodeTypes}
         fitView
-        panOnDrag
         zoomOnScroll
+        nodesDraggable={false}
         proOptions={{hideAttribution: true}}
       >
         <ExplainTooltip context={context} />

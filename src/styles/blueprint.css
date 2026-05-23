@@ -50,6 +50,13 @@
   --yellow-ghost: rgba(234, 179, 8, 0.12);
   --yellow-rgb: 234, 179, 8;
 
+  /* White */
+  --white: #ffffff;
+  --white-dim: #f8fafc;
+  --white-muted: #cbd5e1;
+  --white-ghost: rgba(255, 255, 255, 0.12);
+  --white-rgb: 255, 255, 255;
+
   /* Text */
   --text: #e2e8f0;
   --text-dim: #94a3b8;

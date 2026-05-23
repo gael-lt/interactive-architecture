@@ -4,9 +4,9 @@ import {ChangeColor} from "./ChangeColor.ts";
 import {ExecutionContext} from "./ExecutionContext.ts";
 
 export class CommandBusClient {
-    private readonly commandBus: CommandBus;
-    private readonly context: ExecutionContext;
     public readonly nodeId = 'client';
+    private readonly context: ExecutionContext;
+    private readonly commandBus: CommandBus;
 
     constructor(context: ExecutionContext, commandBus: CommandBus) {
         this.commandBus = commandBus;
@@ -18,10 +18,14 @@ export class CommandBusClient {
             this.nodeId,
             'The client dispatches a ChangeShape command.',
         );
-        this.commandBus.dispatch(new ChangeShape('item-1', 'circle'));
+        await this.commandBus.dispatch(new ChangeShape('item-1', 'circle'));
     }
 
-    onChangeColor() {
-        this.commandBus.dispatch(new ChangeColor('item-1', 'cyan'));
+    async onChangeColor() {
+        await this.context.explain(
+            this.nodeId,
+            'The client dispatches a ChangeColor command.',
+        );
+        await this.commandBus.dispatch(new ChangeColor('item-1', 'cyan'));
     }
 }
