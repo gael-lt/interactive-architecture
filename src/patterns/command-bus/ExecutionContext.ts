@@ -29,9 +29,9 @@ export class ExecutionContext {
         }
     }
 
-    public getState(): ExecutionState {
+    public getState = (): ExecutionState => {
         return this.state;
-    }
+    };
 
     public subscribe = (listener: () => void): (() => void) => {
         this.listeners.add(listener);
