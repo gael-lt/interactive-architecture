@@ -1,0 +1,51 @@
+.tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  min-width: 180px;
+  max-width: 260px;
+  padding: 10px 12px;
+  border: 1px dashed var(--cyan);
+  background: rgba(var(--cyan-rgb), 0.05);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text);
+  letter-spacing: 0.5px;
+  line-height: 1.5;
+  transform: translate3d(0, 0, 0) translate(-50%, calc(-100% - 16px));
+  transition: transform 300ms ease;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arrow {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--cyan);
+  transform: translateX(-50%);
+}
+
+.button {
+  align-self: flex-end;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--cyan);
+  background: transparent;
+  border: 1px solid var(--cyan);
+  padding: 3px 10px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 150ms ease;
+}
+
+.button:hover {
+  background: rgba(var(--cyan-rgb), 0.12);
+}
