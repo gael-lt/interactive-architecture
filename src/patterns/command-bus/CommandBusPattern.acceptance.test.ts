@@ -19,9 +19,9 @@ class HandlerSpy<CommandType extends Command> implements CommandHandler<CommandT
         return this.handler.shouldHandle(command)
     }
 
-    public handle(command: CommandType): void {
+    public async handle(command: CommandType): Promise<void> {
         this.called = true
-        this.handler.handle(command)
+        await this.handler.handle(command)
     }
 
     haveBeenCalled = () => this.called
@@ -42,8 +42,8 @@ describe('CommandBusPattern', () => {
         // given
         const context = autoResumingContext();
 
-        const changeShape = new HandlerSpy(new ChangeShapeHandler())
-        const changeColor = new HandlerSpy(new ChangeColorHandler())
+        const changeShape = new HandlerSpy(new ChangeShapeHandler(context))
+        const changeColor = new HandlerSpy(new ChangeColorHandler(context))
 
         const commandBus = new CommandBus(context)
         commandBus.register(changeShape)
@@ -63,8 +63,8 @@ describe('CommandBusPattern', () => {
         // given
         const context = autoResumingContext();
 
-        const changeShape = new HandlerSpy(new ChangeShapeHandler())
-        const changeColor = new HandlerSpy(new ChangeColorHandler())
+        const changeShape = new HandlerSpy(new ChangeShapeHandler(context))
+        const changeColor = new HandlerSpy(new ChangeColorHandler(context))
 
         const commandBus = new CommandBus(context)
         commandBus.register(changeShape)

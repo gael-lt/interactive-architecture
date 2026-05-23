@@ -29,8 +29,8 @@ type DiagramNodeData =
 export function CommandBusPatternDiagram() {
   const {context, nodes, edges} = useMemo(() => {
     const context = new ExecutionContext();
-    const changeShape = new ChangeShapeHandler();
-    const changeColor = new ChangeColorHandler();
+    const changeShape = new ChangeShapeHandler(context);
+    const changeColor = new ChangeColorHandler(context);
     const commandBus = new CommandBus(context);
     commandBus.register(changeShape);
     commandBus.register(changeColor);
@@ -50,13 +50,13 @@ export function CommandBusPatternDiagram() {
         data: {commandBus},
       },
       {
-        id: 'changeShapeHandler',
+        id: changeShape.nodeId,
         type: 'changeShapeHandler',
         position: {x: 540, y: 20},
         data: {handler: changeShape},
       },
       {
-        id: 'changeColorHandler',
+        id: changeColor.nodeId,
         type: 'changeColorHandler',
         position: {x: 540, y: 160},
         data: {handler: changeColor},

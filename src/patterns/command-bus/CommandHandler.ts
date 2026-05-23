@@ -4,5 +4,5 @@ export interface CommandHandler<CommandType extends Command> {
 
     shouldHandle(command: CommandType): boolean
 
-    handle(command: CommandType): void
+    handle(command: CommandType): Promise<void>
 }

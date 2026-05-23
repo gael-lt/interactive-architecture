@@ -19,11 +19,12 @@ export class CommandBus {
         await this.context.explain(
             this.nodeId,
             'The Command Bus routes the command to the corresponding Command Handler.',
-        );
-        this.handlers.forEach(handler => {
+        )
+
+        for (const handler of this.handlers) {
             if (handler.shouldHandle(command)) {
-                handler.handle(command)
+                await handler.handle(command)
             }
-        })
+        }
     }
 }
