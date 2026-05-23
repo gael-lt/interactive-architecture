@@ -5,6 +5,7 @@ import {ChangeShapeHandler} from "./ChangeShapeHandler.ts";
 import {ChangeColorHandler} from "./ChangeColorHandler.ts";
 import {CommandBus} from "./CommandBus.ts";
 import {CommandBusClient} from "./CommandBusClient.ts";
+import {ExecutionContext} from "./ExecutionContext.ts";
 
 class HandlerSpy<CommandType extends Command> implements CommandHandler<CommandType> {
     private readonly handler
@@ -23,11 +24,21 @@ class HandlerSpy<CommandType extends Command> implements CommandHandler<CommandT
         this.handler.handle(command)
     }
 
-    haveBeenCalled=  () => this.called
+    haveBeenCalled = () => this.called
+}
+
+function autoResumingContext(): ExecutionContext {
+    const context = new ExecutionContext();
+    context.subscribe(() => {
+        if (context.getState().pausedNodeId !== null) {
+            context.resume();
+        }
+    });
+    return context;
 }
 
 describe('CommandBusPattern', () => {
-    it('when the client change the shape, the change shape command handler is called', () => {
+    it('when the client change the shape, the change shape command handler is called', async () => {
         // given
         const changeShape = new HandlerSpy(new ChangeShapeHandler())
         const changeColor = new HandlerSpy(new ChangeColorHandler())
@@ -36,18 +47,17 @@ describe('CommandBusPattern', () => {
         commandBus.register(changeShape)
         commandBus.register(changeColor)
 
-        const client = new CommandBusClient(commandBus)
+        const client = new CommandBusClient(commandBus, autoResumingContext(), 'client')
 
         // when
-        client.onChangeShape()
+        await client.onChangeShape()
 
         // then
         expect(changeShape.haveBeenCalled()).toBe(true);
         expect(changeColor.haveBeenCalled()).toBe(false);
-
     })
 
-    it('when the client change the shape, the change shape command handler is called', () => {
+    it('when the client change the color, the change color command handler is called', () => {
         // given
         const changeShape = new HandlerSpy(new ChangeShapeHandler())
         const changeColor = new HandlerSpy(new ChangeColorHandler())
@@ -56,7 +66,7 @@ describe('CommandBusPattern', () => {
         commandBus.register(changeShape)
         commandBus.register(changeColor)
 
-        const client = new CommandBusClient(commandBus)
+        const client = new CommandBusClient(commandBus, autoResumingContext(), 'client')
 
         // when
         client.onChangeColor()
@@ -64,6 +74,5 @@ describe('CommandBusPattern', () => {
         // then
         expect(changeShape.haveBeenCalled()).toBe(false);
         expect(changeColor.haveBeenCalled()).toBe(true);
-
     })
 })
