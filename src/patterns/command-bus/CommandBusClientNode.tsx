@@ -17,7 +17,7 @@ export function CommandBusClientNode({data}: NodeProps<CommandBusClientNodeType>
         <button
           type="button"
           className={styles.button}
-          onClick={() => data.client.onChangeShape()}
+          onClick={() => { void data.client.onChangeShape(); }}
         >
           Change shape
         </button>
