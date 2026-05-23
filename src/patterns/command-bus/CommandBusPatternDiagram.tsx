@@ -1,3 +1,4 @@
+import {useMemo} from 'react';
 import {type Edge, type Node, ReactFlow} from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import styles from './CommandBusPatternDiagram.module.css';
@@ -26,17 +27,16 @@ type DiagramNodeData =
   | ChangeColorHandlerNodeData;
 
 export function CommandBusPatternDiagram() {
-
-  const context = new ExecutionContext();
-
-  const changeShape = new ChangeShapeHandler();
-  const changeColor = new ChangeColorHandler();
-
-  const commandBus = new CommandBus();
-  commandBus.register(changeShape);
-  commandBus.register(changeColor);
-
-  const client = new CommandBusClient(commandBus, context, 'client');
+  const {context, changeShape, changeColor, commandBus, client} = useMemo(() => {
+    const context = new ExecutionContext();
+    const changeShape = new ChangeShapeHandler();
+    const changeColor = new ChangeColorHandler();
+    const commandBus = new CommandBus();
+    commandBus.register(changeShape);
+    commandBus.register(changeColor);
+    const client = new CommandBusClient(commandBus, context, 'client');
+    return {context, changeShape, changeColor, commandBus, client};
+  }, []);
 
   const nodes: Node<DiagramNodeData>[] = [
     {
