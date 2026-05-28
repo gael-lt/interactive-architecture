@@ -18,6 +18,7 @@ export class ChangeShapeHandler implements CommandHandler<ChangeShape> {
         await this.context.explain(
             this.nodeId,
             'The Command Handler handle the command.',
+            true,
         );
         console.log(command)
     }

@@ -1,17 +1,17 @@
 export type ExecutionState =
     | { pausedNodeId: null }
-    | { pausedNodeId: string; text: string };
+    | { pausedNodeId: string; text: string; isLast: boolean };
 
 export class ExecutionContext {
     private state: ExecutionState = {pausedNodeId: null};
     private readonly listeners = new Set<() => void>();
     private pendingResolve: (() => void) | null = null;
 
-    public explain(nodeId: string, text: string): Promise<void> {
+    public explain(nodeId: string, text: string, isLast: boolean): Promise<void> {
         if (this.state.pausedNodeId !== null) {
             throw new Error('ExecutionContext is already paused');
         }
-        this.state = {pausedNodeId: nodeId, text};
+        this.state = {pausedNodeId: nodeId, text, isLast};
         const promise = new Promise<void>(resolve => {
             this.pendingResolve = resolve;
         });

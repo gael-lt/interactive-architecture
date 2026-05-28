@@ -37,7 +37,7 @@ export function ExplainTooltip({context}: ExplainTooltipProps) {
                 className={styles.button}
                 onClick={() => context.resume()}
             >
-                Next &rarr;
+                {state.isLast ? 'End' : <>Next &rarr;</>}
             </button>
             <span className={styles.arrow} aria-hidden="true" />
         </div>
