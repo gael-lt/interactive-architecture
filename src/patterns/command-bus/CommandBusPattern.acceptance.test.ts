@@ -1,10 +1,10 @@
 import {describe, expect, it} from 'vitest';
 import {Command} from "./Command.ts";
 import type {CommandHandler} from "./CommandHandler.ts";
-import {ChangeShapeHandler} from "./ChangeShapeHandler.ts";
-import {ChangeColorHandler} from "./ChangeColorHandler.ts";
-import {CommandBus} from "./CommandBus.ts";
-import {CommandBusClient} from "./CommandBusClient.ts";
+import {ChangeShapeHandler} from "./ChangeShapeHandler.tsx";
+import {ChangeColorHandler} from "./ChangeColorHandler.tsx";
+import {CommandBus} from "./CommandBus.tsx";
+import {CommandBusClient} from "./CommandBusClient.tsx";
 import {ExecutionContext} from "./ExecutionContext.ts";
 
 class HandlerSpy<CommandType extends Command> implements CommandHandler<CommandType> {

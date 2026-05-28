@@ -1,6 +1,6 @@
 import {Handle, Position, type Node, type NodeProps} from '@xyflow/react';
 import styles from './CommandBusClientNode.module.css';
-import {CommandBusClient} from './CommandBusClient.ts';
+import {CommandBusClient} from './CommandBusClient.tsx';
 
 export type CommandBusClientNodeData = {
   client: CommandBusClient;

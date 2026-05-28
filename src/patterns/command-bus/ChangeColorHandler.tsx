@@ -18,7 +18,16 @@ export class ChangeColorHandler implements CommandHandler<ChangeColor> {
         await this.context.explain(
             this.nodeId,
             'The Command Handler handle the command.',
-            null,
+            <>
+                <p>
+                    The handler executes the command — the place where the side
+                    effect actually happens.
+                </p>
+                <p>
+                    Same shape as the shape handler: receive the command, apply
+                    the effect (here a console log), and finish.
+                </p>
+            </>,
             true,
         );
         console.log(command)

@@ -1,6 +1,6 @@
 import {Handle, Position, type Node, type NodeProps} from '@xyflow/react';
 import styles from './ChangeShapeHandlerNode.module.css';
-import {ChangeShapeHandler} from './ChangeShapeHandler.ts';
+import {ChangeShapeHandler} from './ChangeShapeHandler.tsx';
 
 export type ChangeShapeHandlerNodeData = {
   handler: ChangeShapeHandler;

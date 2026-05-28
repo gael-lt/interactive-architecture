@@ -19,7 +19,18 @@ export class CommandBus {
         await this.context.explain(
             this.nodeId,
             'The Command Bus routes the command to the corresponding Command Handler.',
-            null,
+            <>
+                <p>
+                    The bus walks its registered handlers and asks each one
+                    <code> shouldHandle(command)</code>. The handler that answers
+                    yes receives the command through <code>handle(command)</code>.
+                </p>
+                <p>
+                    This indirection is the whole point of the pattern: producers
+                    and consumers stay decoupled. Either side can change without
+                    touching the other.
+                </p>
+            </>,
             false,
         )
 

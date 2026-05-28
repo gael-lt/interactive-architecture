@@ -18,7 +18,17 @@ export class ChangeShapeHandler implements CommandHandler<ChangeShape> {
         await this.context.explain(
             this.nodeId,
             'The Command Handler handle the command.',
-            null,
+            <>
+                <p>
+                    The handler executes the command — the place where the side
+                    effect actually happens.
+                </p>
+                <p>
+                    In production code this is where you would update an
+                    aggregate, persist state, or call out to another service.
+                    Here we just log the command to the console.
+                </p>
+            </>,
             true,
         );
         console.log(command)
