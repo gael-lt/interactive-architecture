@@ -32,7 +32,7 @@ export class CommandBusClient {
         await this.commandBus.dispatch(new ChangeShape('item-1', 'circle'));
     }
 
-    async onChangeColor() {
+    async onChangeColor(): Promise<void> {
         await this.context.explain(
             this.nodeId,
             'The client dispatches a ChangeColor command.',
