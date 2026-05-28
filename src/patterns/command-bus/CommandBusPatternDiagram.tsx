@@ -1,5 +1,5 @@
 import {useMemo} from 'react';
-import {type Edge, type Node, ReactFlow} from '@xyflow/react';
+import {type Edge, type Node, ReactFlow, ReactFlowProvider} from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import styles from './CommandBusPatternDiagram.module.css';
 import {ChangeShapeHandler} from './ChangeShapeHandler.ts';
@@ -12,6 +12,7 @@ import {CommandBusClientNode, type CommandBusClientNodeData} from './CommandBusC
 import {CommandBusNode, type CommandBusNodeData} from './CommandBusNode.tsx';
 import {ChangeShapeHandlerNode, type ChangeShapeHandlerNodeData} from './ChangeShapeHandlerNode.tsx';
 import {ChangeColorHandlerNode, type ChangeColorHandlerNodeData} from './ChangeColorHandlerNode.tsx';
+import {useElkLayout} from '../../components/useElkLayout.ts';
 
 const nodeTypes = {
   commandBusClient: CommandBusClientNode,
@@ -26,8 +27,8 @@ type DiagramNodeData =
   | ChangeShapeHandlerNodeData
   | ChangeColorHandlerNodeData;
 
-export function CommandBusPatternDiagram() {
-  const {context, nodes, edges} = useMemo(() => {
+function CommandBusPatternDiagramInner() {
+  const {context, initialNodes, initialEdges} = useMemo(() => {
     const context = new ExecutionContext();
     const changeShape = new ChangeShapeHandler(context);
     const changeColor = new ChangeColorHandler(context);
@@ -36,68 +37,69 @@ export function CommandBusPatternDiagram() {
     commandBus.register(changeColor);
     const client = new CommandBusClient(context, commandBus);
 
-    const nodes: Node<DiagramNodeData>[] = [
+    const initialNodes: Node<DiagramNodeData>[] = [
       {
         id: client.nodeId,
         type: 'commandBusClient',
-        position: {x: 0, y: 80},
+        position: {x: 0, y: 0},
         data: {client},
       },
       {
         id: commandBus.nodeId,
         type: 'commandBus',
-        position: {x: 260, y: 90},
+        position: {x: 0, y: 0},
         data: {commandBus},
       },
       {
         id: changeShape.nodeId,
         type: 'changeShapeHandler',
-        position: {x: 540, y: 20},
+        position: {x: 0, y: 0},
         data: {handler: changeShape},
       },
       {
         id: changeColor.nodeId,
         type: 'changeColorHandler',
-        position: {x: 540, y: 160},
+        position: {x: 0, y: 0},
         data: {handler: changeColor},
       },
     ];
 
-    const edges: Edge[] = [
-      {
-        id: 'client-to-commandBus',
-        source: 'client',
-        target: 'commandBus',
-      },
-      {
-        id: 'commandBus-to-changeShapeHandler',
-        source: 'commandBus',
-        target: 'changeShapeHandler',
-      },
-      {
-        id: 'commandBus-to-changeColorHandler',
-        source: 'commandBus',
-        target: 'changeColorHandler',
-      },
+    const initialEdges: Edge[] = [
+      {id: 'client-to-commandBus', source: 'client', target: 'commandBus'},
+      {id: 'commandBus-to-changeShapeHandler', source: 'commandBus', target: 'changeShapeHandler'},
+      {id: 'commandBus-to-changeColorHandler', source: 'commandBus', target: 'changeColorHandler'},
     ];
 
-    return {context, nodes, edges};
+    return {context, initialNodes, initialEdges};
   }, []);
+
+  const {nodes, edges, onNodesChange, onEdgesChange, laidOut} = useElkLayout(initialNodes, initialEdges);
 
   return (
     <div className={styles.diagramContainer}>
       <ReactFlow
-        defaultNodes={nodes}
-        defaultEdges={edges}
+        nodes={nodes}
+        edges={edges}
+        onNodesChange={onNodesChange}
+        onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes}
         defaultEdgeOptions={{style: {strokeDasharray: '4 4'}, selectable: false}}
         fitView
         zoomOnScroll
         nodesDraggable={false}
         proOptions={{hideAttribution: true}}
+        style={{opacity: laidOut ? 1 : 0}}
       >
         <ExplainTooltip context={context} />
       </ReactFlow>
     </div>
+  );
+}
+
+export function CommandBusPatternDiagram() {
+  return (
+    <ReactFlowProvider>
+      <CommandBusPatternDiagramInner />
+    </ReactFlowProvider>
   );
 }
