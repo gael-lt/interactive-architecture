@@ -12,14 +12,14 @@ type CommandBusNodeType = Node<CommandBusNodeData, 'commandBus'>;
 export function CommandBusNode(_props: NodeProps<CommandBusNodeType>) {
   return (
     <div className={styles.node}>
-      <Handle type="target" position={Position.Left} className={styles.handle} />
+      <Handle type="target" position={Position.Left} style={{left: 8}} />
       <svg
         className={styles.cylinder}
         viewBox="0 0 200 80"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        <ellipse cx="20" cy="40" rx="12" ry="36" className={styles.cap} />
+        <path d="M 20 4 A 12 36 0 0 0 20 76" className={styles.cap} />
         <line x1="20" y1="4" x2="180" y2="4" className={styles.side} />
         <line x1="20" y1="76" x2="180" y2="76" className={styles.side} />
         <ellipse cx="180" cy="40" rx="12" ry="36" className={styles.cap} />
@@ -28,7 +28,7 @@ export function CommandBusNode(_props: NodeProps<CommandBusNodeType>) {
         <span className={styles.typeLabel}>COMMAND BUS</span>
         <span className={styles.name}>CommandBus</span>
       </div>
-      <Handle type="source" position={Position.Right} className={styles.handle} />
+      <Handle type="source" position={Position.Right} style={{right: 8}} />
     </div>
   );
 }

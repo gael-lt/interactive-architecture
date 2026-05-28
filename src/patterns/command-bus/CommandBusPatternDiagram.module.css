@@ -9,3 +9,8 @@
   );
   background-size: 24px 24px;
 }
+
+.diagramContainer :global(.react-flow__handle) {
+  background: transparent;
+  border: none;
+}

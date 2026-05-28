@@ -90,6 +90,7 @@ export function CommandBusPatternDiagram() {
         defaultNodes={nodes}
         defaultEdges={edges}
         nodeTypes={nodeTypes}
+        defaultEdgeOptions={{style: {strokeDasharray: '4 4'}, selectable: false}}
         fitView
         zoomOnScroll
         nodesDraggable={false}
