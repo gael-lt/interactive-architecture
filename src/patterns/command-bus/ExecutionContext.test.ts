@@ -11,8 +11,7 @@ describe('ExecutionContext', () => {
     it('explain pauses on the given node with the given text, detailed explanation and returns a pending promise', async () => {
         const context = new ExecutionContext();
 
-        const detailed = 'detailed body';
-        const promise = context.explain('client', 'dispatch the command', detailed, false);
+        const promise = context.explain('client', 'dispatch the command', 'detailed body', false);
 
         expect(context.getState()).toEqual({
             pausedNodeId: 'client',
@@ -48,6 +47,16 @@ describe('ExecutionContext', () => {
 
         await expect(promise).resolves.toBeUndefined();
         expect(context.getState()).toEqual({pausedNodeId: null});
+    });
+
+    it('resume clears detailedExplanation along with the rest of the paused state', () => {
+        const context = new ExecutionContext();
+        context.explain('client', 'dispatch the command', 'detailed body', false);
+
+        context.resume();
+
+        const state = context.getState();
+        expect(state).not.toHaveProperty('detailedExplanation');
     });
 
     it('notifies subscribers on explain and on resume', () => {
