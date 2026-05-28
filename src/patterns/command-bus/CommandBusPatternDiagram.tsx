@@ -13,6 +13,7 @@ import {CommandBusNode, type CommandBusNodeData} from './CommandBusNode.tsx';
 import {ChangeShapeHandlerNode, type ChangeShapeHandlerNodeData} from './ChangeShapeHandlerNode.tsx';
 import {ChangeColorHandlerNode, type ChangeColorHandlerNodeData} from './ChangeColorHandlerNode.tsx';
 import {useElkLayout} from '../../components/useElkLayout.ts';
+import {useAnimatedEdge, type DiagramEdge} from '../../components/DiagramEdge.ts';
 
 const nodeTypes = {
   commandBusClient: CommandBusClientNode,
@@ -26,8 +27,6 @@ type DiagramNodeData =
   | CommandBusNodeData
   | ChangeShapeHandlerNodeData
   | ChangeColorHandlerNodeData;
-
-type EdgeColors = {focused: string; muted: string};
 
 function CommandBusPatternDiagramInner() {
   const {context, initialNodes, initialEdges} = useMemo(() => {
@@ -66,24 +65,24 @@ function CommandBusPatternDiagramInner() {
       },
     ];
 
-    const initialEdges: Edge<EdgeColors>[] = [
+    const initialEdges: Edge<DiagramEdge>[] = [
       {
         id: 'client-to-commandBus',
         source: 'client',
         target: 'commandBus',
-        data: {focused: 'var(--cyan)', muted: 'var(--cyan-muted)'},
+        data: {color: 'cyan'},
       },
       {
         id: 'commandBus-to-changeShapeHandler',
         source: 'commandBus',
         target: 'changeShapeHandler',
-        data: {focused: 'var(--violet)', muted: 'var(--violet-muted)'},
+        data: {color: 'violet'},
       },
       {
         id: 'commandBus-to-changeColorHandler',
         source: 'commandBus',
         target: 'changeColorHandler',
-        data: {focused: 'var(--violet)', muted: 'var(--violet-muted)'},
+        data: {color: 'violet'},
       },
     ];
 
@@ -92,20 +91,7 @@ function CommandBusPatternDiagramInner() {
 
   const {nodes, edges, onNodesChange, onEdgesChange, laidOut} = useElkLayout(initialNodes, initialEdges);
   const {pausedNodeId} = useSyncExternalStore(context.subscribe, context.getState);
-
-  const animatedEdges = useMemo(
-    () =>
-      edges.map(edge => {
-        const focused = pausedNodeId !== null && (edge.source === pausedNodeId || edge.target === pausedNodeId);
-        const colors = edge.data as EdgeColors;
-        return {
-          ...edge,
-          animated: focused,
-          style: {strokeDasharray: '5 5', stroke: focused ? colors.focused : colors.muted},
-        };
-      }),
-    [edges, pausedNodeId],
-  );
+  const animatedEdges = useAnimatedEdge(edges as Edge<DiagramEdge>[], pausedNodeId);
 
   return (
     <div className={styles.diagramContainer}>
