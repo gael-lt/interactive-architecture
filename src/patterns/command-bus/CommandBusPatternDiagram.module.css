@@ -14,3 +14,12 @@
   background: transparent;
   border: none;
 }
+
+.diagram {
+  opacity: 1;
+  transition: opacity 150ms ease;
+}
+
+.diagramHidden {
+  opacity: 0;
+}

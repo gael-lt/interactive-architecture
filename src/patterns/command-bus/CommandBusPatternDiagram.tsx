@@ -88,7 +88,7 @@ function CommandBusPatternDiagramInner() {
         zoomOnScroll
         nodesDraggable={false}
         proOptions={{hideAttribution: true}}
-        style={{opacity: laidOut ? 1 : 0}}
+        className={laidOut ? styles.diagram : `${styles.diagram} ${styles.diagramHidden}`}
       >
         <ExplainTooltip context={context} />
       </ReactFlow>
