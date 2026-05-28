@@ -1,4 +1,4 @@
-import {useSyncExternalStore} from 'react';
+import {useEffect, useState, useSyncExternalStore} from 'react';
 import {useReactFlow, useStore} from '@xyflow/react';
 import styles from './ExplainTooltip.module.css';
 import {ExecutionContext} from './ExecutionContext.ts';
@@ -7,16 +7,44 @@ type ExplainTooltipProps = {
     context: ExecutionContext;
 };
 
+type TooltipSnapshot = {
+    nodeId: string;
+    text: string;
+    isLast: boolean;
+};
+
 export function ExplainTooltip({context}: ExplainTooltipProps) {
     const state = useSyncExternalStore(context.subscribe, context.getState);
     const reactFlow = useReactFlow();
     const transform = useStore(store => store.transform);
+    const [snapshot, setSnapshot] = useState<TooltipSnapshot | null>(null);
+    const [hasAppeared, setHasAppeared] = useState(false);
 
-    if (state.pausedNodeId === null) {
+    useEffect(() => {
+        if (state.pausedNodeId === null) {
+            return;
+        }
+        setSnapshot({
+            nodeId: state.pausedNodeId,
+            text: state.text,
+            isLast: state.isLast,
+        });
+    }, [state]);
+
+    useEffect(() => {
+        if (snapshot === null) {
+            setHasAppeared(false);
+            return;
+        }
+        const id = requestAnimationFrame(() => setHasAppeared(true));
+        return () => cancelAnimationFrame(id);
+    }, [snapshot]);
+
+    if (snapshot === null) {
         return null;
     }
 
-    const node = reactFlow.getNode(state.pausedNodeId);
+    const node = reactFlow.getNode(snapshot.nodeId);
     if (node === undefined) {
         return null;
     }
@@ -25,19 +53,26 @@ export function ExplainTooltip({context}: ExplainTooltipProps) {
     const [panX, panY, zoom] = transform;
     const screenX = panX + (node.position.x + width / 2) * zoom;
     const screenY = panY + node.position.y * zoom;
+    const isVisible = hasAppeared && state.pausedNodeId !== null;
+    const scale = isVisible ? 1 : 0.6;
 
     return (
         <div
-            className={styles.tooltip}
-            style={{transform: `translate3d(${screenX}px, ${screenY}px, 0) translate(-50%, calc(-100% - 16px))`}}
+            className={`${styles.tooltip} ${isVisible ? styles.visible : styles.hidden}`}
+            style={{transform: `translate3d(${screenX}px, ${screenY}px, 0) translate(-50%, calc(-100% - 16px)) scale(${scale})`}}
+            onTransitionEnd={event => {
+                if (event.propertyName === 'opacity' && !isVisible) {
+                    setSnapshot(null);
+                }
+            }}
         >
-            <span>{state.text}</span>
+            <span>{snapshot.text}</span>
             <button
                 type="button"
                 className={styles.button}
                 onClick={() => context.resume()}
             >
-                {state.isLast ? 'End' : <>Next &rarr;</>}
+                {snapshot.isLast ? 'End' : <>Next &rarr;</>}
             </button>
             <span className={styles.arrow} aria-hidden="true" />
         </div>
