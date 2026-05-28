@@ -1,8 +1,6 @@
 import ELK, {type ElkNode, type ElkExtendedEdge} from 'elkjs/lib/elk.bundled.js';
 import type {Edge, Node} from '@xyflow/react';
 
-const elk = new ELK();
-
 const ELK_OPTIONS = {
   'elk.algorithm': 'layered',
   'elk.direction': 'RIGHT',
@@ -14,6 +12,8 @@ const DEFAULT_WIDTH = 180;
 const DEFAULT_HEIGHT = 80;
 
 export async function layoutWithElk<N extends Node>(nodes: N[], edges: Edge[]): Promise<N[]> {
+  const elk = new ELK();
+
   const children: ElkNode[] = nodes.map((node) => ({
     id: node.id,
     width: node.measured?.width ?? DEFAULT_WIDTH,
@@ -26,7 +26,7 @@ export async function layoutWithElk<N extends Node>(nodes: N[], edges: Edge[]): 
     targets: [edge.target],
   }));
 
-  const laidOut = await elk.layout({
+  const layoutResult = await elk.layout({
     id: 'root',
     layoutOptions: ELK_OPTIONS,
     children,
@@ -34,7 +34,7 @@ export async function layoutWithElk<N extends Node>(nodes: N[], edges: Edge[]): 
   });
 
   const positionById = new Map<string, {x: number; y: number}>();
-  for (const child of laidOut.children ?? []) {
+  for (const child of layoutResult.children ?? []) {
     positionById.set(child.id, {x: child.x ?? 0, y: child.y ?? 0});
   }
 
