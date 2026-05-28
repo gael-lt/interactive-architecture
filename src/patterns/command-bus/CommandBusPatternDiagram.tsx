@@ -1,4 +1,4 @@
-import {useMemo} from 'react';
+import {useMemo, useSyncExternalStore} from 'react';
 import {type Edge, type Node, ReactFlow, ReactFlowProvider} from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import styles from './CommandBusPatternDiagram.module.css';
@@ -74,16 +74,26 @@ function CommandBusPatternDiagramInner() {
   }, []);
 
   const {nodes, edges, onNodesChange, onEdgesChange, laidOut} = useElkLayout(initialNodes, initialEdges);
+  const {pausedNodeId} = useSyncExternalStore(context.subscribe, context.getState);
+
+  const animatedEdges = useMemo(
+    () =>
+      edges.map(edge => ({
+        ...edge,
+        animated: pausedNodeId !== null && (edge.source === pausedNodeId || edge.target === pausedNodeId),
+      })),
+    [edges, pausedNodeId],
+  );
 
   return (
     <div className={styles.diagramContainer}>
       <ReactFlow
         nodes={nodes}
-        edges={edges}
+        edges={animatedEdges}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes}
-        defaultEdgeOptions={{style: {strokeDasharray: '4 4'}, selectable: false}}
+        defaultEdgeOptions={{style: {strokeDasharray: '5 5'}, selectable: false}}
         fitView
         zoomOnScroll
         nodesDraggable={false}
