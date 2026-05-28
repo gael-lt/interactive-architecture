@@ -17,7 +17,7 @@ export class ChangeColorHandler implements CommandHandler<ChangeColor> {
     public async handle(command: ChangeColor): Promise<void> {
         await this.context.explain(
             this.nodeId,
-            'The Command Handler handle the command.',
+            'The Command Handler handles the command.',
             <>
                 <p>
                     The handler executes the command — the place where the side

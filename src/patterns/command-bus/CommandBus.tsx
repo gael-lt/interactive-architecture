@@ -21,8 +21,8 @@ export class CommandBus {
             'The Command Bus routes the command to the corresponding Command Handler.',
             <>
                 <p>
-                    The bus walks its registered handlers and asks each one
-                    <code> shouldHandle(command)</code>. The handler that answers
+                    The bus walks its registered handlers and asks each one whether
+                    it <code>shouldHandle(command)</code>. The handler that answers
                     yes receives the command through <code>handle(command)</code>.
                 </p>
                 <p>
