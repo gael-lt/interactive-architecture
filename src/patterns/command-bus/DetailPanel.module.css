@@ -1,73 +1,73 @@
 .panel {
-    flex-shrink: 0;
-    width: 360px;
-    height: 100%;
-    background: var(--bg-surface);
-    border-left: 1px solid var(--border);
-    display: flex;
-    flex-direction: row;
-    transition: width 200ms ease;
-    overflow: hidden;
+  flex-shrink: 0;
+  width: 360px;
+  height: 100%;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: row;
+  transition: width 200ms ease;
+  overflow: hidden;
 }
 
 .panelCollapsed {
-    width: 28px;
+  width: 28px;
 }
 
 .toggle {
-    flex-shrink: 0;
-    width: 28px;
-    height: 100%;
-    background: transparent;
-    border: none;
-    border-right: 1px solid var(--border-dim);
-    color: var(--cyan);
-    font-family: var(--font-mono);
-    font-size: 14px;
-    cursor: pointer;
-    transition: background 150ms ease;
+  flex-shrink: 0;
+  width: 28px;
+  height: 100%;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border-dim);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 150ms ease;
 }
 
 .toggle:hover {
-    background: var(--cyan-ghost);
+  background: var(--cyan-ghost);
 }
 
 .toggle:focus-visible {
-    outline: 1px solid var(--cyan);
-    outline-offset: -1px;
+  outline: 1px solid var(--cyan);
+  outline-offset: -1px;
 }
 
 .content {
-    flex: 1;
-    padding: 16px 18px;
-    overflow-y: auto;
-    color: var(--text);
-    font-size: 13px;
-    line-height: 1.55;
+  flex: 1;
+  padding: 16px 18px;
+  overflow-y: auto;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.55;
 }
 
 .contentHidden {
-    visibility: hidden;
+  visibility: hidden;
 }
 
 .content :global(p) {
-    margin: 0 0 12px 0;
+  margin: 0 0 12px 0;
 }
 
 .content :global(p:last-child) {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 .content :global(code) {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--cyan-dim);
-    background: var(--cyan-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cyan-dim);
+  background: var(--cyan-ghost);
+  padding: 1px 4px;
+  border-radius: 2px;
 }
 
 .content :global(strong) {
-    color: var(--white-dim);
-    font-weight: 600;
+  color: var(--white-dim);
+  font-weight: 600;
 }
