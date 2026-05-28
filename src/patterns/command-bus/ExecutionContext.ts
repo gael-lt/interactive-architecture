@@ -1,17 +1,24 @@
+import type {ReactNode} from 'react';
+
 export type ExecutionState =
     | { pausedNodeId: null }
-    | { pausedNodeId: string; text: string; isLast: boolean };
+    | { pausedNodeId: string; text: string; detailedExplanation: ReactNode; isLast: boolean };
 
 export class ExecutionContext {
     private state: ExecutionState = {pausedNodeId: null};
     private readonly listeners = new Set<() => void>();
     private pendingResolve: (() => void) | null = null;
 
-    public explain(nodeId: string, text: string, isLast: boolean): Promise<void> {
+    public explain(
+        nodeId: string,
+        text: string,
+        detailedExplanation: ReactNode,
+        isLast: boolean,
+    ): Promise<void> {
         if (this.state.pausedNodeId !== null) {
             throw new Error('ExecutionContext is already paused');
         }
-        this.state = {pausedNodeId: nodeId, text, isLast};
+        this.state = {pausedNodeId: nodeId, text, detailedExplanation, isLast};
         const promise = new Promise<void>(resolve => {
             this.pendingResolve = resolve;
         });

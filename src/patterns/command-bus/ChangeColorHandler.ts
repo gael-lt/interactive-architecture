@@ -18,6 +18,7 @@ export class ChangeColorHandler implements CommandHandler<ChangeColor> {
         await this.context.explain(
             this.nodeId,
             'The Command Handler handle the command.',
+            null,
             true,
         );
         console.log(command)

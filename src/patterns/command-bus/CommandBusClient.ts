@@ -17,6 +17,7 @@ export class CommandBusClient {
         await this.context.explain(
             this.nodeId,
             'The client dispatches a ChangeShape command.',
+            null,
             false,
         );
         await this.commandBus.dispatch(new ChangeShape('item-1', 'circle'));
@@ -26,6 +27,7 @@ export class CommandBusClient {
         await this.context.explain(
             this.nodeId,
             'The client dispatches a ChangeColor command.',
+            null,
             false,
         );
         await this.commandBus.dispatch(new ChangeColor('item-1', 'cyan'));

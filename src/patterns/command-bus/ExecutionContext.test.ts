@@ -8,14 +8,16 @@ describe('ExecutionContext', () => {
         expect(context.getState()).toEqual({pausedNodeId: null});
     });
 
-    it('explain pauses on the given node with the given text and returns a pending promise', async () => {
+    it('explain pauses on the given node with the given text, detailed explanation and returns a pending promise', async () => {
         const context = new ExecutionContext();
 
-        const promise = context.explain('client', 'dispatch the command', false);
+        const detailed = 'detailed body';
+        const promise = context.explain('client', 'dispatch the command', detailed, false);
 
         expect(context.getState()).toEqual({
             pausedNodeId: 'client',
             text: 'dispatch the command',
+            detailedExplanation: 'detailed body',
             isLast: false,
         });
 
@@ -28,18 +30,19 @@ describe('ExecutionContext', () => {
     it('explain marks the state as last when isLast is true', () => {
         const context = new ExecutionContext();
 
-        context.explain('handler', 'handle the command', true);
+        context.explain('handler', 'handle the command', 'detailed body', true);
 
         expect(context.getState()).toEqual({
             pausedNodeId: 'handler',
             text: 'handle the command',
+            detailedExplanation: 'detailed body',
             isLast: true,
         });
     });
 
     it('resume resolves the pending promise and clears the state', async () => {
         const context = new ExecutionContext();
-        const promise = context.explain('client', 'dispatch the command', false);
+        const promise = context.explain('client', 'dispatch the command', 'detailed body', false);
 
         context.resume();
 
@@ -52,7 +55,7 @@ describe('ExecutionContext', () => {
         const listener = vi.fn();
         context.subscribe(listener);
 
-        context.explain('client', 'first', false);
+        context.explain('client', 'first', null, false);
         context.resume();
 
         expect(listener).toHaveBeenCalledTimes(2);
@@ -64,16 +67,16 @@ describe('ExecutionContext', () => {
         const unsubscribe = context.subscribe(listener);
 
         unsubscribe();
-        context.explain('client', 'first', false);
+        context.explain('client', 'first', null, false);
 
         expect(listener).not.toHaveBeenCalled();
     });
 
     it('throws when explain is called while already paused', () => {
         const context = new ExecutionContext();
-        context.explain('client', 'first', false);
+        context.explain('client', 'first', null, false);
 
-        expect(() => context.explain('bus', 'second', false))
+        expect(() => context.explain('bus', 'second', null, false))
             .toThrow('ExecutionContext is already paused');
     });
 });
