@@ -32,6 +32,11 @@
     background: var(--cyan-ghost);
 }
 
+.toggle:focus-visible {
+    outline: 1px solid var(--cyan);
+    outline-offset: -1px;
+}
+
 .content {
     flex: 1;
     padding: 16px 18px;
@@ -42,7 +47,7 @@
 }
 
 .contentHidden {
-    display: none;
+    visibility: hidden;
 }
 
 .content :global(p) {
