@@ -1,4 +1,4 @@
-import {useMemo, useSyncExternalStore} from 'react';
+import {useMemo, useState, useSyncExternalStore} from 'react';
 import {type Edge, type Node, ReactFlow, ReactFlowProvider} from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import styles from './CommandBusPatternDiagram.module.css';
@@ -8,6 +8,7 @@ import {CommandBus} from './CommandBus.tsx';
 import {CommandBusClient} from './CommandBusClient.tsx';
 import {ExecutionContext} from './ExecutionContext.ts';
 import {ExplainTooltip} from './ExplainTooltip.tsx';
+import {DetailPanel} from './DetailPanel.tsx';
 import {CommandBusClientNode, type CommandBusClientNodeData} from './CommandBusClientNode.tsx';
 import {CommandBusNode, type CommandBusNodeData} from './CommandBusNode.tsx';
 import {ChangeShapeHandlerNode, type ChangeShapeHandlerNodeData} from './ChangeShapeHandlerNode.tsx';
@@ -93,23 +94,29 @@ function CommandBusPatternDiagramInner() {
   const {pausedNodeId} = useSyncExternalStore(context.subscribe, context.getState);
   const animatedEdges = useAnimatedEdge(edges as Edge<DiagramEdge>[], pausedNodeId);
 
+  const [collapsed, setCollapsed] = useState(false);
+  const toggleCollapsed = () => setCollapsed(value => !value);
+
   return (
-    <div className={styles.diagramContainer}>
-      <ReactFlow
-        nodes={nodes}
-        edges={animatedEdges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        nodeTypes={nodeTypes}
-        defaultEdgeOptions={{selectable: false}}
-        fitView
-        zoomOnScroll
-        nodesDraggable={false}
-        proOptions={{hideAttribution: true}}
-        className={laidOut ? styles.diagram : `${styles.diagram} ${styles.diagramHidden}`}
-      >
-        <ExplainTooltip context={context} />
-      </ReactFlow>
+    <div className={styles.diagramRow}>
+      <div className={styles.diagramPane}>
+        <ReactFlow
+          nodes={nodes}
+          edges={animatedEdges}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          nodeTypes={nodeTypes}
+          defaultEdgeOptions={{selectable: false}}
+          fitView
+          zoomOnScroll
+          nodesDraggable={false}
+          proOptions={{hideAttribution: true}}
+          className={laidOut ? styles.diagram : `${styles.diagram} ${styles.diagramHidden}`}
+        >
+          <ExplainTooltip context={context} />
+        </ReactFlow>
+      </div>
+      <DetailPanel context={context} collapsed={collapsed} onToggle={toggleCollapsed} />
     </div>
   );
 }
