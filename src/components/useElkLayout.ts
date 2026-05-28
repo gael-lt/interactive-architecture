@@ -1,5 +1,14 @@
 import ELK, {type ElkNode, type ElkExtendedEdge} from 'elkjs/lib/elk.bundled.js';
-import type {Edge, Node} from '@xyflow/react';
+import {useLayoutEffect, useState} from 'react';
+import {
+  useEdgesState,
+  useNodesState,
+  useReactFlow,
+  type Edge,
+  type Node,
+  type OnEdgesChange,
+  type OnNodesChange,
+} from '@xyflow/react';
 
 const ELK_OPTIONS = {
   'elk.algorithm': 'layered',
@@ -42,4 +51,42 @@ export async function layoutWithElk<N extends Node>(nodes: N[], edges: Edge[]): 
     ...node,
     position: positionById.get(node.id) ?? node.position,
   }));
+}
+
+export function useElkLayout<N extends Node>(
+  initialNodes: N[],
+  initialEdges: Edge[],
+): {
+  nodes: N[];
+  edges: Edge[];
+  onNodesChange: OnNodesChange<N>;
+  onEdgesChange: OnEdgesChange<Edge>;
+  laidOut: boolean;
+} {
+  const [nodes, setNodes, onNodesChange] = useNodesState<N>(initialNodes);
+  const [edges, , onEdgesChange] = useEdgesState(initialEdges);
+  const [laidOut, setLaidOut] = useState(false);
+  const {fitView} = useReactFlow();
+
+  useLayoutEffect(() => {
+    let cancelled = false;
+    layoutWithElk(initialNodes, initialEdges)
+      .then((positioned) => {
+        if (cancelled) return;
+        setNodes(positioned);
+        setLaidOut(true);
+        window.requestAnimationFrame(() => {
+          void fitView();
+        });
+      })
+      .catch((error) => {
+        console.error('useElkLayout: ELK layout failed', error);
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return {nodes, edges, onNodesChange, onEdgesChange, laidOut};
 }
