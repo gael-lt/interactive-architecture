@@ -10,6 +10,8 @@ import {
   type OnNodesChange,
 } from '@xyflow/react';
 
+const elk = new ELK();
+
 const ELK_OPTIONS = {
   'elk.algorithm': 'layered',
   'elk.direction': 'RIGHT',
@@ -21,8 +23,6 @@ const DEFAULT_WIDTH = 180;
 const DEFAULT_HEIGHT = 80;
 
 export async function layoutWithElk<N extends Node>(nodes: N[], edges: Edge[]): Promise<N[]> {
-  const elk = new ELK();
-
   const children: ElkNode[] = nodes.map((node) => ({
     id: node.id,
     width: node.measured?.width ?? DEFAULT_WIDTH,
@@ -70,12 +70,13 @@ export function useElkLayout<N extends Node>(
 
   useLayoutEffect(() => {
     let cancelled = false;
+    let frameId: number | undefined;
     layoutWithElk(initialNodes, initialEdges)
       .then((positioned) => {
         if (cancelled) return;
         setNodes(positioned);
         setLaidOut(true);
-        window.requestAnimationFrame(() => {
+        frameId = window.requestAnimationFrame(() => {
           void fitView();
         });
       })
@@ -84,6 +85,7 @@ export function useElkLayout<N extends Node>(
       });
     return () => {
       cancelled = true;
+      if (frameId !== undefined) window.cancelAnimationFrame(frameId);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
