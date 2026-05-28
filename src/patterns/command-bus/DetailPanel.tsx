@@ -22,7 +22,7 @@ export function DetailPanel({context, collapsed, onToggle}: DetailPanelProps) {
     return (
         <aside
             className={panelClassName}
-            aria-label={state.pausedNodeId === null ? 'About the Command Bus' : 'Step details'}
+            aria-label={state.pausedNodeId === null ? 'About the pattern' : 'Step details'}
         >
             <button
                 type="button"
