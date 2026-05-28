@@ -6,8 +6,8 @@
   min-width: 180px;
   max-width: 260px;
   padding: 10px 12px;
-  border: 1px dashed var(--cyan);
-  background: rgba(var(--cyan-rgb), 0.05);
+  border: 1px dashed var(--white-muted);
+  background: rgba(var(--white-rgb), 0.05);
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text);
@@ -29,7 +29,7 @@
   height: 0;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
-  border-top: 8px solid var(--cyan);
+  border-top: 8px solid var(--white-muted);
   transform: translateX(-50%);
 }
 
@@ -37,9 +37,9 @@
   align-self: flex-end;
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--cyan);
+  color: var(--white-muted);
   background: transparent;
-  border: 1px solid var(--cyan);
+  border: 1px solid var(--white-muted);
   padding: 3px 10px;
   cursor: pointer;
   letter-spacing: 0.5px;
@@ -47,5 +47,5 @@
 }
 
 .button:hover {
-  background: rgba(var(--cyan-rgb), 0.12);
+  background: rgba(var(--white-rgb), 0.12);
 }

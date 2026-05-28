@@ -27,6 +27,8 @@ type DiagramNodeData =
   | ChangeShapeHandlerNodeData
   | ChangeColorHandlerNodeData;
 
+type EdgeColors = {focused: string; muted: string};
+
 function CommandBusPatternDiagramInner() {
   const {context, initialNodes, initialEdges} = useMemo(() => {
     const context = new ExecutionContext();
@@ -64,10 +66,25 @@ function CommandBusPatternDiagramInner() {
       },
     ];
 
-    const initialEdges: Edge[] = [
-      {id: 'client-to-commandBus', source: 'client', target: 'commandBus'},
-      {id: 'commandBus-to-changeShapeHandler', source: 'commandBus', target: 'changeShapeHandler'},
-      {id: 'commandBus-to-changeColorHandler', source: 'commandBus', target: 'changeColorHandler'},
+    const initialEdges: Edge<EdgeColors>[] = [
+      {
+        id: 'client-to-commandBus',
+        source: 'client',
+        target: 'commandBus',
+        data: {focused: 'var(--cyan)', muted: 'var(--cyan-muted)'},
+      },
+      {
+        id: 'commandBus-to-changeShapeHandler',
+        source: 'commandBus',
+        target: 'changeShapeHandler',
+        data: {focused: 'var(--violet)', muted: 'var(--violet-muted)'},
+      },
+      {
+        id: 'commandBus-to-changeColorHandler',
+        source: 'commandBus',
+        target: 'changeColorHandler',
+        data: {focused: 'var(--violet)', muted: 'var(--violet-muted)'},
+      },
     ];
 
     return {context, initialNodes, initialEdges};
@@ -78,10 +95,15 @@ function CommandBusPatternDiagramInner() {
 
   const animatedEdges = useMemo(
     () =>
-      edges.map(edge => ({
-        ...edge,
-        animated: pausedNodeId !== null && (edge.source === pausedNodeId || edge.target === pausedNodeId),
-      })),
+      edges.map(edge => {
+        const focused = pausedNodeId !== null && (edge.source === pausedNodeId || edge.target === pausedNodeId);
+        const colors = edge.data as EdgeColors;
+        return {
+          ...edge,
+          animated: focused,
+          style: {strokeDasharray: '5 5', stroke: focused ? colors.focused : colors.muted},
+        };
+      }),
     [edges, pausedNodeId],
   );
 
@@ -93,7 +115,7 @@ function CommandBusPatternDiagramInner() {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes}
-        defaultEdgeOptions={{style: {strokeDasharray: '5 5'}, selectable: false}}
+        defaultEdgeOptions={{selectable: false}}
         fitView
         zoomOnScroll
         nodesDraggable={false}
