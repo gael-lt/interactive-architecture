@@ -39,4 +39,23 @@ describe('layoutWithElk', () => {
     expect(leafA.position.x).toBe(leafB.position.x);
     expect(leafA.position.y).not.toBe(leafB.position.y);
   });
+
+  it('preserves all non-position fields on the input nodes', async () => {
+    const nodes: Node[] = [
+      {
+        id: 'a',
+        type: 'custom',
+        position: {x: 0, y: 0},
+        data: {marker: 'keep-me'},
+      },
+      {id: 'b', position: {x: 0, y: 0}, data: {}},
+    ];
+    const edges: Edge[] = [{id: 'a-b', source: 'a', target: 'b'}];
+
+    const result = await layoutWithElk(nodes, edges);
+
+    const a = result.find((node) => node.id === 'a')!;
+    expect(a.type).toBe('custom');
+    expect(a.data).toEqual({marker: 'keep-me'});
+  });
 });
