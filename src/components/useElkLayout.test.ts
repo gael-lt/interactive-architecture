@@ -20,4 +20,23 @@ describe('layoutWithElk', () => {
     expect(xs[0]).toBeLessThan(xs[1]);
     expect(xs[1]).toBeLessThan(xs[2]);
   });
+
+  it('places fan-out targets at the same x with different y', async () => {
+    const nodes: Node[] = [
+      {id: 'root', position: {x: 0, y: 0}, data: {}},
+      {id: 'leaf-a', position: {x: 0, y: 0}, data: {}},
+      {id: 'leaf-b', position: {x: 0, y: 0}, data: {}},
+    ];
+    const edges: Edge[] = [
+      {id: 'root-a', source: 'root', target: 'leaf-a'},
+      {id: 'root-b', source: 'root', target: 'leaf-b'},
+    ];
+
+    const result = await layoutWithElk(nodes, edges);
+
+    const leafA = result.find((node) => node.id === 'leaf-a')!;
+    const leafB = result.find((node) => node.id === 'leaf-b')!;
+    expect(leafA.position.x).toBe(leafB.position.x);
+    expect(leafA.position.y).not.toBe(leafB.position.y);
+  });
 });
