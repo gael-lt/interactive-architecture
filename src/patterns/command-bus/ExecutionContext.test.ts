@@ -15,7 +15,7 @@ describe('ExecutionContext', () => {
 
         expect(context.getState()).toEqual({
             pausedNodeId: 'client',
-            text: 'dispatch the command',
+            tooltip:'dispatch the command',
             detailedExplanation: 'detailed body',
             isLast: false,
         });
@@ -33,7 +33,7 @@ describe('ExecutionContext', () => {
 
         expect(context.getState()).toEqual({
             pausedNodeId: 'handler',
-            text: 'handle the command',
+            tooltip:'handle the command',
             detailedExplanation: 'detailed body',
             isLast: true,
         });
