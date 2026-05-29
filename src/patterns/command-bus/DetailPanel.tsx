@@ -1,7 +1,7 @@
 import {useSyncExternalStore} from 'react';
 import styles from './DetailPanel.module.css';
 import {ExecutionContext} from './ExecutionContext.ts';
-import {CommandBusIntro} from './CommandBusIntro.tsx';
+import {commandBusIntro} from './CommandBusExplanations.tsx';
 
 type DetailPanelProps = {
     context: ExecutionContext;
@@ -34,7 +34,7 @@ export function DetailPanel({context, collapsed, onToggle}: DetailPanelProps) {
             </button>
             <div className={contentClassName}>
                 {state.pausedNodeId === null
-                    ? <CommandBusIntro />
+                    ? commandBusIntro
                     : state.detailedExplanation}
             </div>
         </aside>

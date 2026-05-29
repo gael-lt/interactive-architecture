@@ -68,6 +68,5 @@
 }
 
 .content :global(strong) {
-  color: var(--white-dim);
   font-weight: 600;
 }

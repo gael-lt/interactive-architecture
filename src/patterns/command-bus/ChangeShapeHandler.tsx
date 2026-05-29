@@ -1,6 +1,7 @@
 import type {CommandHandler} from "./CommandHandler.ts";
 import {ChangeShape} from "./ChangeShape.ts";
 import {ExecutionContext} from "./ExecutionContext.ts";
+import {handlerStep} from "./CommandBusExplanations.tsx";
 
 export class ChangeShapeHandler implements CommandHandler<ChangeShape> {
     public readonly nodeId = 'changeShapeHandler';
@@ -17,18 +18,8 @@ export class ChangeShapeHandler implements CommandHandler<ChangeShape> {
     public async handle(command: ChangeShape): Promise<void> {
         await this.context.explain(
             this.nodeId,
-            'The Command Handler handles the command.',
-            <>
-                <p>
-                    The handler executes the command — the place where the side
-                    effect actually happens.
-                </p>
-                <p>
-                    In production code this is where you would update an
-                    aggregate, persist state, or call out to another service.
-                    Here we just log the command to the console.
-                </p>
-            </>,
+            handlerStep.tooltip(command.constructor.name),
+            handlerStep.detailedExplanation(command.constructor.name, this.constructor.name),
             true,
         );
         console.log(command)

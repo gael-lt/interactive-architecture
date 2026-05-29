@@ -12,7 +12,7 @@ export function CommandBusClientNode({data}: NodeProps<CommandBusClientNodeType>
   return (
     <div className={styles.node}>
       <span className={styles.typeLabel}>CLIENT</span>
-      <span className={styles.name}>CommandBusClient</span>
+      <span className={styles.name}>dispatch(command)</span>
       <div className={styles.actions}>
         <button
           type="button"

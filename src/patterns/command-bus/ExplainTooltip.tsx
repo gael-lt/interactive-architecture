@@ -26,7 +26,7 @@ export function ExplainTooltip({context}: ExplainTooltipProps) {
         }
         setSnapshot({
             nodeId: state.pausedNodeId,
-            text: state.text,
+            text: state.tooltip,
             isLast: state.isLast,
         });
     }, [state]);

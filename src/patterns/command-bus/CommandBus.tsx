@@ -1,6 +1,7 @@
 import type {CommandHandler} from "./CommandHandler.ts";
 import {Command} from "./Command.ts";
 import {ExecutionContext} from "./ExecutionContext.ts";
+import {commandBusStep} from "./CommandBusExplanations.tsx";
 
 export class CommandBus {
     public readonly nodeId = 'commandBus';
@@ -18,19 +19,8 @@ export class CommandBus {
     async dispatch(command: Command) {
         await this.context.explain(
             this.nodeId,
-            'The Command Bus routes the command to the corresponding Command Handler.',
-            <>
-                <p>
-                    The bus walks its registered handlers and asks each one whether
-                    it <code>shouldHandle(command)</code>. The handler that answers
-                    yes receives the command through <code>handle(command)</code>.
-                </p>
-                <p>
-                    This indirection is the whole point of the pattern: producers
-                    and consumers stay decoupled. Either side can change without
-                    touching the other.
-                </p>
-            </>,
+            commandBusStep.tooltip(command.constructor.name),
+            commandBusStep.detailedExplanation(command.constructor.name),
             false,
         )
 

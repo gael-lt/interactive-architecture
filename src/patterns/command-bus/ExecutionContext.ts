@@ -2,7 +2,7 @@ import type {ReactNode} from 'react';
 
 export type ExecutionState =
     | { pausedNodeId: null }
-    | { pausedNodeId: string; text: string; detailedExplanation: ReactNode; isLast: boolean };
+    | { pausedNodeId: string; tooltip: string; detailedExplanation: ReactNode; isLast: boolean };
 
 export class ExecutionContext {
     private state: ExecutionState = {pausedNodeId: null};
@@ -11,14 +11,14 @@ export class ExecutionContext {
 
     public explain(
         nodeId: string,
-        text: string,
+        tooltip: string,
         detailedExplanation: ReactNode,
         isLast: boolean,
     ): Promise<void> {
         if (this.state.pausedNodeId !== null) {
             throw new Error('ExecutionContext is already paused');
         }
-        this.state = {pausedNodeId: nodeId, text, detailedExplanation, isLast};
+        this.state = {pausedNodeId: nodeId, tooltip: tooltip, detailedExplanation, isLast};
         const promise = new Promise<void>(resolve => {
             this.pendingResolve = resolve;
         });
