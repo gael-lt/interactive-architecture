@@ -19,21 +19,22 @@ export function ExplainTooltip({context}: ExplainTooltipProps) {
     const transform = useStore(store => store.transform);
     const [snapshot, setSnapshot] = useState<TooltipSnapshot | null>(null);
     const [hasAppeared, setHasAppeared] = useState(false);
+    const [trackedPausedNodeId, setTrackedPausedNodeId] = useState<string | null>(null);
 
-    useEffect(() => {
-        if (state.pausedNodeId === null) {
-            return;
+    if (state.pausedNodeId !== trackedPausedNodeId) {
+        setTrackedPausedNodeId(state.pausedNodeId);
+        if (state.pausedNodeId !== null) {
+            setSnapshot({
+                nodeId: state.pausedNodeId,
+                text: state.tooltip,
+                isLast: state.isLast,
+            });
+            setHasAppeared(false);
         }
-        setSnapshot({
-            nodeId: state.pausedNodeId,
-            text: state.tooltip,
-            isLast: state.isLast,
-        });
-    }, [state]);
+    }
 
     useEffect(() => {
         if (snapshot === null) {
-            setHasAppeared(false);
             return;
         }
         const id = requestAnimationFrame(() => setHasAppeared(true));
