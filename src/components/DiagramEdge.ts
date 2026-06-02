@@ -12,7 +12,7 @@ export function useAnimatedEdge(
       edges.map(edge => {
         const focused = pausedNodeId !== null && (edge.source === pausedNodeId || edge.target === pausedNodeId);
         const color = (edge.data as DiagramEdge).color;
-        const stroke = focused ? `var(--${color})` : `var(--${color}-muted)`;
+        const stroke = `var(--${color})`;
         return {
           ...edge,
           animated: focused,
