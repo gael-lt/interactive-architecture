@@ -1,6 +1,6 @@
 import {Command} from "./Command.ts";
-import type {ItemId} from "./ItemId.ts";
-import type {Color} from "./Color.ts";
+import type {ItemId} from "../ItemId.ts";
+import type {Color} from "../Color.ts";
 
 export class ChangeColor extends Command {
     public readonly id: ItemId

@@ -5,7 +5,7 @@ import {ChangeShapeHandler} from "./ChangeShapeHandler.tsx";
 import {ChangeColorHandler} from "./ChangeColorHandler.tsx";
 import {CommandBus} from "./CommandBus.tsx";
 import {CommandBusClient} from "./CommandBusClient.tsx";
-import {ExecutionContext} from "./ExecutionContext.ts";
+import {ExecutionContext} from "../ExecutionContext.ts";
 
 class HandlerSpy<CommandType extends Command> implements CommandHandler<CommandType> {
     private readonly handler

@@ -1,15 +1,15 @@
-import {useSyncExternalStore} from 'react';
+import {type ReactNode, useSyncExternalStore} from 'react';
 import styles from './DetailPanel.module.css';
 import {ExecutionContext} from './ExecutionContext.ts';
-import {commandBusIntro} from './CommandBusExplanations.tsx';
 
 type DetailPanelProps = {
     context: ExecutionContext;
     collapsed: boolean;
     onToggle: () => void;
+    intro: ReactNode;
 };
 
-export function DetailPanel({context, collapsed, onToggle}: DetailPanelProps) {
+export function DetailPanel({context, collapsed, onToggle, intro}: DetailPanelProps) {
     const state = useSyncExternalStore(context.subscribe, context.getState);
 
     const panelClassName = collapsed
@@ -34,7 +34,7 @@ export function DetailPanel({context, collapsed, onToggle}: DetailPanelProps) {
             </button>
             <div className={contentClassName}>
                 {state.pausedNodeId === null
-                    ? commandBusIntro
+                    ? intro
                     : state.detailedExplanation}
             </div>
         </aside>

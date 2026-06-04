@@ -6,15 +6,16 @@ import {ChangeShapeHandler} from './ChangeShapeHandler.tsx';
 import {ChangeColorHandler} from './ChangeColorHandler.tsx';
 import {CommandBus} from './CommandBus.tsx';
 import {CommandBusClient} from './CommandBusClient.tsx';
-import {ExecutionContext} from './ExecutionContext.ts';
-import {ExplainTooltip} from './ExplainTooltip.tsx';
-import {DetailPanel} from './DetailPanel.tsx';
+import {ExecutionContext} from '../ExecutionContext.ts';
+import {ExplainTooltip} from '../ExplainTooltip.tsx';
+import {DetailPanel} from '../DetailPanel.tsx';
 import {CommandBusClientNode, type CommandBusClientNodeData} from './CommandBusClientNode.tsx';
 import {CommandBusNode, type CommandBusNodeData} from './CommandBusNode.tsx';
 import {ChangeShapeHandlerNode, type ChangeShapeHandlerNodeData} from './ChangeShapeHandlerNode.tsx';
 import {ChangeColorHandlerNode, type ChangeColorHandlerNodeData} from './ChangeColorHandlerNode.tsx';
 import {useElkLayout} from '../../components/useElkLayout.ts';
-import {useAnimatedEdge, type DiagramEdge} from '../../components/DiagramEdge.ts';
+import {type DiagramEdge, useAnimatedEdge} from '../../components/DiagramEdge.ts';
+import {commandBusPatternIntro} from './CommandBusPatternIntro.tsx';
 
 const nodeTypes = {
   commandBusClient: CommandBusClientNode,
@@ -116,7 +117,7 @@ function CommandBusPatternDiagramInner() {
           <ExplainTooltip context={context} />
         </ReactFlow>
       </div>
-      <DetailPanel context={context} collapsed={collapsed} onToggle={toggleCollapsed} />
+      <DetailPanel context={context} collapsed={collapsed} onToggle={toggleCollapsed} intro={commandBusPatternIntro} />
     </div>
   );
 }

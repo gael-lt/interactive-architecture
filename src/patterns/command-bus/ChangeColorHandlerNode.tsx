@@ -1,4 +1,4 @@
-import {Handle, Position, type Node, type NodeProps} from '@xyflow/react';
+import {Handle, type Node, type NodeProps, Position} from '@xyflow/react';
 import styles from './ChangeColorHandlerNode.module.css';
 import {ChangeColorHandler} from './ChangeColorHandler.tsx';
 
