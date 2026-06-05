@@ -29,6 +29,34 @@
   color: inherit;
 }
 
+.logoMarkSvg .logoOuter {
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+  transform-origin: center;
+}
+
+.logoMarkSvg:hover .logoOuter {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.logoMarkSvg .logoText {
+  transition: opacity 200ms ease-in;
+}
+
+.logoMarkSvg:hover .logoText {
+  opacity: 0.9;
+}
+
+.logoMarkSvg .logoCenter {
+  transition: filter 200ms ease-out, transform 200ms ease-out;
+  transform-origin: center;
+}
+
+.logoMarkSvg:hover .logoCenter {
+  filter: drop-shadow(0 0 3px currentColor);
+  transform: scale(1.4);
+}
+
 .navList {
   flex: 1;
   list-style: none;
@@ -88,15 +116,22 @@
   font-family: var(--font-mono);
 }
 
-.versionTag {
+.projectName {
   padding: 10px 0;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   border-top: 1px solid var(--border-dim);
+  gap: 1px;
+}
+
+.projectName span {
   font-size: 7px;
   color: var(--text-muted);
   font-family: var(--font-mono);
   letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1;
 }
 
 /* ── Header ── */
