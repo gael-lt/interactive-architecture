@@ -19,7 +19,7 @@ export function EventBusClientNode({data}: NodeProps<EventBusClientNodeType>) {
           className={styles.button}
           onClick={() => { void data.client.onShapeHasChanged(); }}
         >
-          Shape as changed
+          Shape has changed
         </button>
         <button
           type="button"

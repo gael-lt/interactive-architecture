@@ -2,6 +2,7 @@ import type {Event} from "./Event.ts";
 import type {EventHandler} from "./EventHandler.ts";
 import {ShapeHasChanged} from "./ShapeHasChanged.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
+import patternsStyles from "../Explanation.module.css";
 
 export class WhenShapeHasChangedDoSomething implements EventHandler<ShapeHasChanged> {
     public readonly nodeId = 'WhenShapeHasChangedDoSomething';
@@ -26,10 +27,19 @@ export class WhenShapeHasChangedDoSomething implements EventHandler<ShapeHasChan
     }
 
     private getTooltip(event: Event) {
-        return `${event}`;
+        return `The subscriber reacts to the ${event.constructor.name} event.`;
     }
 
-    private getDetailedExplanation(event: Event) {
-        return `${event}`;
+    private getDetailedExplanation(event: ShapeHasChanged) {
+        return <>
+            <p>
+                <span className={patternsStyles.subscriber}>{this.constructor.name}</span> receives the <span className={patternsStyles.event}>{event.constructor.name}</span> event and reacts to it —
+                the place where the side effect actually happens.
+            </p>
+            <p>
+                Because the <span className={patternsStyles.event}>event</span> is broadcast, multiple <span className={patternsStyles.subscriber}>subscribers</span> can react independently
+                to the same occurrence. Each <span className={patternsStyles.subscriber}>subscriber</span> runs in isolation and does not know about the others.
+            </p>
+        </>
     }
 }

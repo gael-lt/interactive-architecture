@@ -7,19 +7,18 @@ export const eventPatternIntro: ReactNode =
         <div className={styles.intro}>
             <h2 className={styles.heading}>About the Event Bus</h2>
             <p className={styles.body}>
-                A <span className={patternsStyles.command}>Command</span> is an object that describes an intent to
-                change state. A <span className={patternsStyles.commandBus}>Command Bus</span> receives <span className={patternsStyles.command}>commands</span> from
-                producers and routes them to the one <span className={patternsStyles.commandHandler}>handler</span> that knows how to
-                execute each kind.
+                An <span className={patternsStyles.event}>Event</span> is an object that describes something that
+                has already happened. An <span className={patternsStyles.eventBus}>Event Bus</span> receives <span className={patternsStyles.event}>events</span> from
+                publishers and broadcasts them to every <span className={patternsStyles.subscriber}>subscriber</span> that has
+                registered interest in that event type.
             </p>
             <p className={styles.body}>
-                Producers stay decoupled from consumers: the <span className={patternsStyles.client}>client</span> only knows how
-                to build <span className={patternsStyles.command}>commands</span>, the <span className={patternsStyles.command}>handlers</span> only know how to execute them, and
-                the <span className={patternsStyles.commandBus}>bus</span> owns the wiring in between.
+                Producers stay decoupled from consumers: the <span className={patternsStyles.publisher}>publisher</span> only knows how
+                to emit <span className={patternsStyles.event}>events</span>, the <span className={patternsStyles.subscriber}>subscribers</span> only know how to react to them, and
+                the <span className={patternsStyles.eventBus}>bus</span> owns the wiring in between.
             </p>
             <p className={styles.hint}>
-                Click a button on the diagram to step through a dispatch.
+                Click a button on the diagram to step through a broadcast.
             </p>
         </div>
     </>
-

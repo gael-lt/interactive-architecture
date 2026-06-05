@@ -1,6 +1,7 @@
 import type {EventHandler} from "./EventHandler.ts";
 import {Event} from "./Event.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
+import patternsStyles from "../Explanation.module.css";
 
 export class EventBus {
     public readonly nodeId = 'EventBus';
@@ -31,10 +32,20 @@ export class EventBus {
     }
 
     private getTooltip(event: Event) {
-        return `${event}`;
+        return `The Event Bus broadcasts the ${event.constructor.name} event to every matching subscriber.`;
     }
 
     private getDetailedExplanation(event: Event) {
-        return `${event}`;
+        return <>
+            <p>
+                The <span className={patternsStyles.eventBus}>bus</span> broadcasts the <span className={patternsStyles.event}>{event.constructor.name}</span> event to every <span className={patternsStyles.subscriber}>subscriber</span> whose subscription matches.
+                A single <span className={patternsStyles.event}>event</span> can be delivered to zero, one, or many <span className={patternsStyles.subscriber}>subscribers</span>.
+            </p>
+            <p>
+                This broadcast is the whole point of the pattern: publishers
+                and consumers remain fully decoupled, so new <span className={patternsStyles.subscriber}>subscribers</span> can be
+                added without the <span className={patternsStyles.publisher}>publisher</span> ever knowing.
+            </p>
+        </>
     }
 }

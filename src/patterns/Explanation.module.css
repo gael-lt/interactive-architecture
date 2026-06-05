@@ -37,3 +37,43 @@
     padding: 1px 4px;
     border-radius: 2px;
 }
+
+.publisher {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cyan);
+    background: var(--cyan-ghost);
+    padding: 1px 4px;
+    border-radius: 2px;
+}
+
+.event {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+    background: var(--blue-ghost);
+    padding: 1px 4px;
+    border-radius: 2px;
+}
+
+.eventBus {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--violet);
+    background: var(--violet-ghost);
+    padding: 1px 4px;
+    border-radius: 2px;
+}
+
+.subscriber {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--orange);
+    background: var(--orange-ghost);
+    padding: 1px 4px;
+    border-radius: 2px;
+}

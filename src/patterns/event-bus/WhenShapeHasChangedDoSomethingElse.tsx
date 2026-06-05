@@ -2,6 +2,7 @@ import type {Event} from "./Event.ts";
 import type {EventHandler} from "./EventHandler.ts";
 import {ShapeHasChanged} from "./ShapeHasChanged.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
+import patternsStyles from "../Explanation.module.css";
 
 export class WhenShapeHasChangedDoSomethingElse implements EventHandler<ShapeHasChanged> {
     public readonly nodeId = 'WhenShapeHasChangedDoSomethingElse';
@@ -26,10 +27,19 @@ export class WhenShapeHasChangedDoSomethingElse implements EventHandler<ShapeHas
     }
 
     private getTooltip(event: Event) {
-        return `${event}`;
+        return `The subscriber reacts to the ${event.constructor.name} event.`;
     }
 
-    private getDetailedExplanation(event: Event) {
-        return `${event}`;
+    private getDetailedExplanation(event: ShapeHasChanged) {
+        return <>
+            <p>
+                <span className={patternsStyles.subscriber}>{this.constructor.name}</span> also receives the <span className={patternsStyles.event}>{event.constructor.name}</span> event and reacts to it —
+                this is the same broadcast reaching a different <span className={patternsStyles.subscriber}>subscriber</span>.
+            </p>
+            <p>
+                This demonstrates the zero-to-many nature of the pattern: the <span className={patternsStyles.publisher}>publisher</span> emitted
+                one <span className={patternsStyles.event}>event</span>, and both <span className={patternsStyles.subscriber}>subscribers</span> reacted independently without either knowing about the other.
+            </p>
+        </>
     }
 }

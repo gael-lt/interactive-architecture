@@ -3,14 +3,15 @@ import {EventBus} from "./EventBus.tsx";
 import {ShapeHasChanged} from "./ShapeHasChanged.ts";
 import {ColorHasChanged} from "./ColorHasChanged.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
+import patternsStyles from "../Explanation.module.css";
 
 export class EventBusClient {
     public readonly nodeId = 'EventBusClient';
     private readonly context: ExecutionContext;
     private readonly eventBus: EventBus;
 
-    constructor(context: ExecutionContext, commandBus: EventBus) {
-        this.eventBus = commandBus;
+    constructor(context: ExecutionContext, eventBus: EventBus) {
+        this.eventBus = eventBus;
         this.context = context;
     }
 
@@ -37,10 +38,19 @@ export class EventBusClient {
     }
 
     private getTooltip(event: Event) {
-        return `${event}`;
+        return `The publisher emits a ${event.constructor.name} event.`;
     }
 
     private getDetailedExplanation(event: Event) {
-        return `${event}`;
+        return <>
+            <p>
+                The <span className={patternsStyles.publisher}>publisher</span> emits a <span className={patternsStyles.event}>{event.constructor.name}</span> event carrying the
+                item id and the change that occurred, then hands it to the <span className={patternsStyles.eventBus}>Event Bus</span>.
+            </p>
+            <p>
+                The <span className={patternsStyles.publisher}>publisher</span> never knows which <span className={patternsStyles.subscriber}>subscribers</span> will react, or even whether any will. It only
+                knows how to describe what happened as an <span className={patternsStyles.event}>event</span> object.
+            </p>
+        </>
     }
 }

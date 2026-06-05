@@ -2,6 +2,7 @@ import {Event} from "./Event.ts";
 import type {EventHandler} from "./EventHandler.ts";
 import {ColorHasChanged} from "./ColorHasChanged.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
+import patternsStyles from "../Explanation.module.css";
 
 export class WhenColorHasChangedDoSomething implements EventHandler<ColorHasChanged> {
     public readonly nodeId = 'WhenColorHasChangedDoSomething';
@@ -26,10 +27,19 @@ export class WhenColorHasChangedDoSomething implements EventHandler<ColorHasChan
     }
 
     private getTooltip(event: Event) {
-        return `${event}`;
+        return `The subscriber reacts to the ${event.constructor.name} event.`;
     }
 
-    private getDetailedExplanation(event: Event) {
-        return `${event}`;
+    private getDetailedExplanation(event: ColorHasChanged) {
+        return <>
+            <p>
+                <span className={patternsStyles.subscriber}>{this.constructor.name}</span> receives the <span className={patternsStyles.event}>{event.constructor.name}</span> event and reacts to it —
+                the place where the side effect actually happens.
+            </p>
+            <p>
+                It may update a read model, trigger another process, or send a notification,
+                depending on the chosen implementation.
+            </p>
+        </>
     }
 }
