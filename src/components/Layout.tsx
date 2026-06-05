@@ -54,7 +54,7 @@ function getPageTitle(pathname: string): string {
   return pattern ? pattern.label : 'Architecture Patterns';
 }
 
-function LogoMark() {
+export function LogoMark() {
   return (
     <svg
       className={styles.logoMarkSvg}
