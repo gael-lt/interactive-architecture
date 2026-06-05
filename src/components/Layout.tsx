@@ -111,7 +111,7 @@ export function LogoMark() {
         fontSize="7"
         fontFamily="var(--font-mono)"
         letterSpacing="0.5"
-        opacity="0"
+        opacity="0.9"
         className={styles.logoText}
       >
         IA
