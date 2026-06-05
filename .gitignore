@@ -286,3 +286,4 @@ tags
 # End of https://www.toptal.com/developers/gitignore/api/macos,vim,intellij+all,node
 
 .superpowers/
+.superpowers/
