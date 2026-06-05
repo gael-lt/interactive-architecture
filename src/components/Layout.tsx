@@ -58,8 +58,8 @@ export function LogoMark() {
   return (
     <svg
       className={styles.logoMarkSvg}
-      width="28"
-      height="28"
+      width="32"
+      height="32"
       viewBox="0 0 28 28"
       fill="none"
       aria-hidden="true"
@@ -100,22 +100,6 @@ export function LogoMark() {
         opacity="0.9"
         className={styles.logoCenter}
       />
-
-      {/* IA monogram */}
-      <text
-        x="14"
-        y="16.5"
-        textAnchor="middle"
-        dominantBaseline="central"
-        fill="currentColor"
-        fontSize="7"
-        fontFamily="var(--font-mono)"
-        letterSpacing="0.5"
-        opacity="0.9"
-        className={styles.logoText}
-      >
-        IA
-      </text>
     </svg>
   );
 }
