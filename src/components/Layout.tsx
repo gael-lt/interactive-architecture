@@ -64,9 +64,58 @@ export function LogoMark() {
       fill="none"
       aria-hidden="true"
     >
-      <rect x="2" y="2" width="24" height="24" stroke="currentColor" strokeWidth="1" opacity="0.5" />
-      <rect x="6" y="6" width="16" height="16" stroke="currentColor" strokeWidth="1" />
-      <circle cx="14" cy="14" r="3" fill="currentColor" opacity="0.8" />
+      {/* Outer ring nodes and lines */}
+      <g className={styles.logoOuter}>
+        {/* Outer nodes */}
+        <circle cx="14" cy="6" r="1.5" fill="currentColor" opacity="0.7" />
+        <circle cx="21" cy="10" r="1.5" fill="currentColor" opacity="0.7" />
+        <circle cx="21" cy="18" r="1.5" fill="currentColor" opacity="0.7" />
+        <circle cx="14" cy="22" r="1.5" fill="currentColor" opacity="0.7" />
+        <circle cx="7" cy="18" r="1.5" fill="currentColor" opacity="0.7" />
+        <circle cx="7" cy="10" r="1.5" fill="currentColor" opacity="0.7" />
+
+        {/* Outer ring lines */}
+        <line x1="14" y1="6" x2="21" y2="10" stroke="currentColor" strokeWidth="1" opacity="0.35" />
+        <line x1="21" y1="10" x2="21" y2="18" stroke="currentColor" strokeWidth="1" opacity="0.35" />
+        <line x1="21" y1="18" x2="14" y2="22" stroke="currentColor" strokeWidth="1" opacity="0.35" />
+        <line x1="14" y1="22" x2="7" y2="18" stroke="currentColor" strokeWidth="1" opacity="0.35" />
+        <line x1="7" y1="18" x2="7" y2="10" stroke="currentColor" strokeWidth="1" opacity="0.35" />
+        <line x1="7" y1="10" x2="14" y2="6" stroke="currentColor" strokeWidth="1" opacity="0.35" />
+
+        {/* Star spokes from center to outer nodes */}
+        <line x1="14" y1="14" x2="14" y2="6" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+        <line x1="14" y1="14" x2="21" y2="10" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+        <line x1="14" y1="14" x2="21" y2="18" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+        <line x1="14" y1="14" x2="14" y2="22" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+        <line x1="14" y1="14" x2="7" y2="18" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+        <line x1="14" y1="14" x2="7" y2="10" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+      </g>
+
+      {/* Center node */}
+      <circle
+        cx="14"
+        cy="14"
+        r="2.5"
+        fill="currentColor"
+        opacity="0.9"
+        className={styles.logoCenter}
+      />
+
+      {/* IA monogram */}
+      <text
+        x="14"
+        y="16.5"
+        textAnchor="middle"
+        dominantBaseline="central"
+        fill="currentColor"
+        fontSize="7"
+        fontFamily="var(--font-mono)"
+        letterSpacing="0.5"
+        opacity="0"
+        className={styles.logoText}
+      >
+        IA
+      </text>
     </svg>
   );
 }
