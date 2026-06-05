@@ -1,9 +1,8 @@
 pre-commit:
   parallel: true
   jobs:
-    - test:
-      name: 'test'
-      priority: 1
-      run: just test-ci
+    - check:
+      name: 'check'
+      run: just check
       stage_fixed: true
-      fail_text: "Test the code"
+      fail_text: "The checks does not pass"
