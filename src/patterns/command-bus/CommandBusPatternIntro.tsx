@@ -1,5 +1,5 @@
 import patternsStyles from '../Explanation.module.css';
-import styles from './CommandBusExplanations.module.css';
+import styles from '../PatternIntro.module.css';
 import type {ReactNode} from "react";
 
 export const commandBusPatternIntro: ReactNode =

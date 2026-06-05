@@ -3,7 +3,7 @@ import {Event} from "./Event.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
 
 export class EventBus {
-    public readonly nodeId = 'eventBus';
+    public readonly nodeId = 'EventBus';
     private readonly context: ExecutionContext;
     private readonly handlers = new Set<EventHandler<object>>
 

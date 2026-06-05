@@ -1,0 +1,23 @@
+.node {
+  padding: 8px 12px;
+  border: 1px solid var(--orange);
+  background: transparent;
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+}
+
+.typeLabel {
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.name {
+  font-size: 10px;
+  color: var(--orange);
+  letter-spacing: 1px;
+}

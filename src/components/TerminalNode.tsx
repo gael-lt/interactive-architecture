@@ -1,7 +1,7 @@
-import { Handle, Position } from '@xyflow/react';
-import type { Node, NodeProps } from '@xyflow/react';
+import type {Node, NodeProps} from '@xyflow/react';
+import {Handle, Position} from '@xyflow/react';
 import styles from './TerminalNode.module.css';
-import type { AccentName } from './terminalTypes';
+import type {AccentName} from './terminalTypes';
 
 export type TerminalNodeData = {
   typeLabel: string;

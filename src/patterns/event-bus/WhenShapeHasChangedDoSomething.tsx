@@ -20,7 +20,7 @@ export class WhenShapeHasChangedDoSomething implements EventHandler<ShapeHasChan
             this.nodeId,
             this.getTooltip(event),
             this.getDetailedExplanation(event),
-            true,
+            false,
         );
         console.log(event)
     }

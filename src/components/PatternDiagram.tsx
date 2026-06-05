@@ -1,8 +1,8 @@
 // src/components/PatternDiagram.tsx
-import { ReactFlow, type Node, type Edge } from '@xyflow/react';
+import {type Edge, type Node, ReactFlow} from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { TerminalNode, type TerminalNodeData } from './TerminalNode';
-import { TerminalEdge, type TerminalEdgeData } from './TerminalEdge';
+import {TerminalNode, type TerminalNodeData} from './TerminalNode';
+import {TerminalEdge, type TerminalEdgeData} from './TerminalEdge';
 import styles from './PatternDiagram.module.css';
 
 const nodeTypes = { terminal: TerminalNode };

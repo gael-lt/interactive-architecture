@@ -1,6 +1,6 @@
-import { Outlet, useLocation, Link } from 'react-router-dom';
+import {Link, Outlet, useLocation} from 'react-router-dom';
 import styles from './Layout.module.css';
-import { PATTERN_ACCENTS } from './layoutTypes';
+import {PATTERN_ACCENTS} from './layoutTypes';
 
 type PatternConfig = {
   path: string;

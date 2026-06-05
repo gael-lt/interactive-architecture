@@ -5,7 +5,7 @@ import {ColorHasChanged} from "./ColorHasChanged.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
 
 export class EventBusClient {
-    public readonly nodeId = 'client';
+    public readonly nodeId = 'EventBusClient';
     private readonly context: ExecutionContext;
     private readonly eventBus: EventBus;
 

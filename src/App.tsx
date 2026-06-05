@@ -1,8 +1,8 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { Layout } from "./components/Layout";
-import { CommandBusPage } from "./pages/CommandBusPage";
-import { EventBusPage } from "./pages/EventBusPage";
-import { QueryBusPage } from "./pages/QueryBusPage";
+import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
+import {Layout} from "./components/Layout";
+import {CommandBusPage} from "./pages/CommandBusPage";
+import {EventBusPage} from "./pages/EventBusPage";
+import {QueryBusPage} from "./pages/QueryBusPage";
 
 function App() {
   return (

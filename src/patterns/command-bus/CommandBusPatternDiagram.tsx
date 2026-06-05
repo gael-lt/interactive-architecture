@@ -1,7 +1,7 @@
 import {useMemo, useState, useSyncExternalStore} from 'react';
 import {type Edge, type Node, ReactFlow, ReactFlowProvider} from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import styles from './CommandBusPatternDiagram.module.css';
+import styles from '../PatternDiagram.module.css';
 import {ChangeShapeHandler} from './ChangeShapeHandler.tsx';
 import {ChangeColorHandler} from './ChangeColorHandler.tsx';
 import {CommandBus} from './CommandBus.tsx';

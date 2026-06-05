@@ -1,5 +1,5 @@
-import { getBezierPath, type EdgeProps, type Edge } from '@xyflow/react';
-import { ACCENT_COLORS, type AccentName } from './terminalTypes';
+import {type Edge, type EdgeProps, getBezierPath} from '@xyflow/react';
+import {ACCENT_COLORS, type AccentName} from './terminalTypes';
 
 export type TerminalEdgeData = {
   accent: AccentName;
