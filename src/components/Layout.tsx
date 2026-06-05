@@ -147,7 +147,10 @@ export function Layout() {
             );
           })}
         </ul>
-        <div className={styles.versionTag}>v0.1</div>
+        <div className={styles.projectName}>
+          <span>Interactive</span>
+          <span>Architecture</span>
+        </div>
       </nav>
 
       <div className={styles.mainContent}>
