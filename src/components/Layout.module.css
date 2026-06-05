@@ -23,24 +23,29 @@
   justify-content: center;
   border-bottom: 1px solid var(--border-dim);
   color: var(--cyan);
+  perspective: 400px;
 }
 
 .logoMarkSvg {
   color: inherit;
+  transition: transform 400ms ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.logoMarkSvg:hover {
+  transform: rotateY(180deg);
 }
 
 .logoMarkSvg .logoOuter {
-  transition: opacity 200ms ease-out, transform 200ms ease-out;
-  transform-origin: center;
+  transition: opacity 200ms ease-out;
 }
 
 .logoMarkSvg:hover .logoOuter {
   opacity: 0;
-  transform: scale(0.6);
 }
 
 .logoMarkSvg .logoText {
-  transition: opacity 200ms ease-in;
+  transition: opacity 300ms ease-in 100ms;
 }
 
 .logoMarkSvg:hover .logoText {
@@ -48,7 +53,7 @@
 }
 
 .logoMarkSvg .logoCenter {
-  transition: filter 200ms ease-out, transform 200ms ease-out;
+  transition: filter 300ms ease-out, transform 300ms ease-out;
   transform-origin: center;
 }
 
