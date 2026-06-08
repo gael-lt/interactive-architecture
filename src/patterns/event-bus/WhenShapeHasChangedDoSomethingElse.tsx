@@ -3,13 +3,13 @@ import type {EventHandler} from "./EventHandler.ts";
 import {ShapeHasChanged} from "./ShapeHasChanged.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
 import patternsStyles from "../Explanation.module.css";
+import {ArchitectureComponent} from "../ArchitectureComponent.ts";
 
-export class WhenShapeHasChangedDoSomethingElse implements EventHandler<ShapeHasChanged> {
-    public readonly nodeId = 'WhenShapeHasChangedDoSomethingElse';
-    private readonly context: ExecutionContext;
+export class WhenShapeHasChangedDoSomethingElse extends ArchitectureComponent implements EventHandler<ShapeHasChanged> {
+    public componentName = () => WhenShapeHasChangedDoSomethingElse.name;
 
     constructor(context: ExecutionContext) {
-        this.context = context;
+        super(context);
     }
 
     public shouldHandle(event: ShapeHasChanged): boolean {
@@ -17,8 +17,7 @@ export class WhenShapeHasChangedDoSomethingElse implements EventHandler<ShapeHas
     }
 
     public async handle(event: ShapeHasChanged): Promise<void> {
-        await this.context.explain(
-            this.nodeId,
+        await this.explain(
             this.getTooltip(event),
             this.getDetailedExplanation(event),
             true,

@@ -4,21 +4,20 @@ import {ShapeHasChanged} from "./ShapeHasChanged.ts";
 import {ColorHasChanged} from "./ColorHasChanged.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
 import patternsStyles from "../Explanation.module.css";
+import {ArchitectureComponent} from "../ArchitectureComponent.ts";
 
-export class EventBusClient {
-    public readonly nodeId = 'EventBusClient';
-    private readonly context: ExecutionContext;
+export class EventBusClient extends ArchitectureComponent {
+    public componentName = () => EventBusClient.name;
     private readonly eventBus: EventBus;
 
     constructor(context: ExecutionContext, eventBus: EventBus) {
+        super(context);
         this.eventBus = eventBus;
-        this.context = context;
     }
 
     async onShapeHasChanged(): Promise<void> {
         const shapeHasChanged = new ShapeHasChanged('item-1', 'circle');
-        await this.context.explain(
-            this.nodeId,
+        await this.explain(
             this.getTooltip(shapeHasChanged),
             this.getDetailedExplanation(shapeHasChanged),
             false,
@@ -28,8 +27,7 @@ export class EventBusClient {
 
     async onColorHasChanged(): Promise<void> {
         const colorHasChanged = new ColorHasChanged('item-1', 'cyan');
-        await this.context.explain(
-            this.nodeId,
+        await this.explain(
             this.getTooltip(colorHasChanged),
             this.getDetailedExplanation(colorHasChanged),
             false,

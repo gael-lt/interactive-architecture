@@ -1,15 +1,15 @@
+import {ArchitectureComponent} from "../ArchitectureComponent.ts";
 import type {EventHandler} from "./EventHandler.ts";
 import {Event} from "./Event.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
 import patternsStyles from "../Explanation.module.css";
 
-export class EventBus {
-    public readonly nodeId = 'EventBus';
-    private readonly context: ExecutionContext;
+export class EventBus extends ArchitectureComponent {
+    public componentName = () => EventBus.name;
     private readonly handlers = new Set<EventHandler<object>>
 
     constructor(context: ExecutionContext) {
-        this.context = context;
+        super(context);
     }
 
     register(handler: EventHandler<object>) {
@@ -17,8 +17,7 @@ export class EventBus {
     }
 
     async dispatch(event: Event) {
-        await this.context.explain(
-            this.nodeId,
+        await this.explain(
             this.getTooltip(event),
             this.getDetailedExplanation(event),
             false,

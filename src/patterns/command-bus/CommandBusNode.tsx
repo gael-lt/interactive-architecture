@@ -6,7 +6,7 @@ export type CommandBusNodeData = {
   commandBus: CommandBus;
 };
 
-type CommandBusNodeType = Node<CommandBusNodeData, 'commandBus'>;
+type CommandBusNodeType = Node<CommandBusNodeData, 'CommandBus'>;
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function CommandBusNode(_props: NodeProps<CommandBusNodeType>) {

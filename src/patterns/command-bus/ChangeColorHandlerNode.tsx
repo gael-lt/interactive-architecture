@@ -6,7 +6,7 @@ export type ChangeColorHandlerNodeData = {
   handler: ChangeColorHandler;
 };
 
-type ChangeColorHandlerNodeType = Node<ChangeColorHandlerNodeData, 'changeColorHandler'>;
+type ChangeColorHandlerNodeType = Node<ChangeColorHandlerNodeData, 'ChangeColorHandler'>;
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function ChangeColorHandlerNode(_props: NodeProps<ChangeColorHandlerNodeType>) {

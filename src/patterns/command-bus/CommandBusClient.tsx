@@ -4,21 +4,20 @@ import {ChangeColor} from "./ChangeColor.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
 import type {Command} from "./Command.ts";
 import patternsStyles from "../Explanation.module.css";
+import {ArchitectureComponent} from "../ArchitectureComponent.ts";
 
-export class CommandBusClient {
-    public readonly nodeId = 'client';
-    private readonly context: ExecutionContext;
+export class CommandBusClient extends ArchitectureComponent {
+    public componentName = () => CommandBusClient.name;
     private readonly commandBus: CommandBus;
 
     constructor(context: ExecutionContext, commandBus: CommandBus) {
+        super(context);
         this.commandBus = commandBus;
-        this.context = context;
     }
 
     async onChangeShape(): Promise<void> {
         const changeShape = new ChangeShape('item-1', 'circle');
-        await this.context.explain(
-            this.nodeId,
+        await this.explain(
             this.getTooltip(changeShape),
             this.getDetailedExplanation(changeShape),
             false,
@@ -45,8 +44,7 @@ export class CommandBusClient {
 
     async onChangeColor(): Promise<void> {
         const changeColor = new ChangeColor('item-1', 'cyan');
-        await this.context.explain(
-            this.nodeId,
+        await this.explain(
             this.getTooltip(changeColor),
             this.getDetailedExplanation(changeColor),
             false,

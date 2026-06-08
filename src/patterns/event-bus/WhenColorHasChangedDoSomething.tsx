@@ -3,13 +3,13 @@ import type {EventHandler} from "./EventHandler.ts";
 import {ColorHasChanged} from "./ColorHasChanged.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
 import patternsStyles from "../Explanation.module.css";
+import {ArchitectureComponent} from "../ArchitectureComponent.ts";
 
-export class WhenColorHasChangedDoSomething implements EventHandler<ColorHasChanged> {
-    public readonly nodeId = 'WhenColorHasChangedDoSomething';
-    private readonly context: ExecutionContext;
+export class WhenColorHasChangedDoSomething extends ArchitectureComponent implements EventHandler<ColorHasChanged> {
+    public componentName = () => WhenColorHasChangedDoSomething.name;
 
     constructor(context: ExecutionContext) {
-        this.context = context;
+        super(context);
     }
 
     public shouldHandle(event: ColorHasChanged): boolean {
@@ -17,8 +17,7 @@ export class WhenColorHasChangedDoSomething implements EventHandler<ColorHasChan
     }
 
     public async handle(event: ColorHasChanged): Promise<void> {
-        await this.context.explain(
-            this.nodeId,
+        await this.explain(
             this.getTooltip(event),
             this.getDetailedExplanation(event),
             true,

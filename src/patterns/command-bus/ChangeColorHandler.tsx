@@ -2,13 +2,13 @@ import type {CommandHandler} from "./CommandHandler.ts";
 import {ChangeColor} from "./ChangeColor.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
 import patternsStyles from "../Explanation.module.css";
+import {ArchitectureComponent} from "../ArchitectureComponent.ts";
 
-export class ChangeColorHandler implements CommandHandler<ChangeColor> {
-    public readonly nodeId = 'changeColorHandler';
-    private readonly context: ExecutionContext;
+export class ChangeColorHandler extends ArchitectureComponent implements CommandHandler<ChangeColor> {
+    public componentName = () => ChangeColorHandler.name;
 
     constructor(context: ExecutionContext) {
-        this.context = context;
+        super(context);
     }
 
     public shouldHandle(command: ChangeColor): boolean {
@@ -16,8 +16,7 @@ export class ChangeColorHandler implements CommandHandler<ChangeColor> {
     }
 
     public async handle(command: ChangeColor): Promise<void> {
-        await this.context.explain(
-            this.nodeId,
+        await this.explain(
             this.getTooltip(command),
             this.getDetailedExplanation(command),
             true,

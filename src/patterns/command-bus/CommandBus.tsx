@@ -2,14 +2,14 @@ import type {CommandHandler} from "./CommandHandler.ts";
 import {Command} from "./Command.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
 import patternsStyles from "../Explanation.module.css";
+import {ArchitectureComponent} from "../ArchitectureComponent.ts";
 
-export class CommandBus {
-    public readonly nodeId = 'commandBus';
-    private readonly context: ExecutionContext;
+export class CommandBus extends ArchitectureComponent {
+    public componentName = () => CommandBus.name;
     private readonly handlers = new Set<CommandHandler<object>>
 
     constructor(context: ExecutionContext) {
-        this.context = context;
+        super(context);
     }
 
     register(handler: CommandHandler<object>) {
@@ -17,8 +17,7 @@ export class CommandBus {
     }
 
     async dispatch(command: Command) {
-        await this.context.explain(
-            this.nodeId,
+        await this.explain(
             this.getTooltip(command),
             this.getDetailedExplanation(command),
             false,

@@ -57,32 +57,32 @@ function EventBusPatternDiagramInner() {
 
     const initialNodes: Node<DiagramNodeData>[] = [
       {
-        id: client.nodeId,
-        type: 'EventBusClient',
+        id: client.componentName(),
+        type: client.componentName(),
         position: {x: 0, y: 0},
         data: {client},
       },
       {
-        id: eventBus.nodeId,
-        type: 'EventBus',
+        id: eventBus.componentName(),
+        type:  eventBus.componentName(),
         position: {x: 0, y: 0},
-        data: {eventBus: eventBus},
+        data: {model: eventBus},
       },
       {
-        id: whenColorHasChangedDoSomething.nodeId,
-        type: 'WhenColorHasChangedDoSomething',
+        id: whenColorHasChangedDoSomething.componentName(),
+        type: whenColorHasChangedDoSomething.componentName(),
         position: {x: 0, y: 0},
         data: {handler: whenColorHasChangedDoSomething},
       },
       {
-        id: whenShapeHasChangedDoSomething.nodeId,
-        type: 'WhenShapeHasChangedDoSomething',
+        id: whenShapeHasChangedDoSomething.componentName(),
+        type: whenShapeHasChangedDoSomething.componentName(),
         position: {x: 0, y: 0},
         data: {handler: whenShapeHasChangedDoSomething},
       },
       {
-        id: whenShapeHasChangedDoSomethingElse.nodeId,
-        type: 'WhenShapeHasChangedDoSomethingElse',
+        id: whenShapeHasChangedDoSomethingElse.componentName(),
+        type: whenShapeHasChangedDoSomethingElse.componentName(),
         position: {x: 0, y: 0},
         data: {handler: whenShapeHasChangedDoSomethingElse},
       },
@@ -90,28 +90,28 @@ function EventBusPatternDiagramInner() {
 
     const initialEdges: Edge<DiagramEdge>[] = [
       {
-        id: 'EventBusClient-to-EventBus',
-        source: 'EventBusClient',
-        target: 'EventBus',
-        data: {color: 'cyan'},
+        id: `${client.componentName()}-to-${eventBus.componentName()}`,
+        source: client.componentName(),
+        target: eventBus.componentName(),
+        data: {color: 'client-color'},
       },
       {
-        id: 'EventBus-to-WhenShapeHasChangedDoSomething',
-        source: 'EventBus',
-        target: 'WhenShapeHasChangedDoSomething',
-        data: {color: 'violet'},
+        id: `${eventBus.componentName()}-to-${whenShapeHasChangedDoSomething.componentName()}`,
+        source: eventBus.componentName(),
+        target: whenShapeHasChangedDoSomething.componentName(),
+        data: {color: 'eventBus-color'},
       },
       {
-        id: 'EventBus-to-WhenShapeHasChangedDoSomethingElse',
-        source: 'EventBus',
-        target: 'WhenShapeHasChangedDoSomethingElse',
-        data: {color: 'violet'},
+        id: `${eventBus.componentName()}-to-${whenShapeHasChangedDoSomethingElse.componentName()}`,
+        source: eventBus.componentName(),
+        target: whenShapeHasChangedDoSomethingElse.componentName(),
+        data: {color: 'eventBus-color'},
       },
       {
-        id: 'EventBus-to-WhenColorHasChangedDoSomething',
-        source: 'EventBus',
-        target: 'WhenColorHasChangedDoSomething',
-        data: {color: 'violet'},
+        id: `${eventBus.componentName()}-to-${whenColorHasChangedDoSomething.componentName()}`,
+        source: eventBus.componentName(),
+        target: whenColorHasChangedDoSomething.componentName(),
+        data: {color: 'eventBus-color'},
       },
     ];
 

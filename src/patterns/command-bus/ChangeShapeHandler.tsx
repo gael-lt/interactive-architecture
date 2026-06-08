@@ -2,13 +2,13 @@ import type {CommandHandler} from "./CommandHandler.ts";
 import {ChangeShape} from "./ChangeShape.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
 import patternsStyles from "../Explanation.module.css";
+import {ArchitectureComponent} from "../ArchitectureComponent.ts";
 
-export class ChangeShapeHandler implements CommandHandler<ChangeShape> {
-    public readonly nodeId = 'changeShapeHandler';
-    private readonly context: ExecutionContext;
+export class ChangeShapeHandler extends ArchitectureComponent implements CommandHandler<ChangeShape> {
+    public componentName = () => ChangeShapeHandler.name;
 
     constructor(context: ExecutionContext) {
-        this.context = context;
+        super(context);
     }
 
     public shouldHandle(command: ChangeShape): boolean {
@@ -16,8 +16,7 @@ export class ChangeShapeHandler implements CommandHandler<ChangeShape> {
     }
 
     public async handle(command: ChangeShape): Promise<void> {
-        await this.context.explain(
-            this.nodeId,
+        await this.explain(
             this.getTooltip(command),
             this.getDetailedExplanation(command),
             true,

@@ -6,7 +6,7 @@ export type CommandBusClientNodeData = {
   client: CommandBusClient;
 };
 
-type CommandBusClientNodeType = Node<CommandBusClientNodeData, 'commandBusClient'>;
+type CommandBusClientNodeType = Node<CommandBusClientNodeData, 'CommandBusClient'>;
 
 export function CommandBusClientNode({data}: NodeProps<CommandBusClientNodeType>) {
   return (

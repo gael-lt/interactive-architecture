@@ -6,7 +6,7 @@ export type ChangeShapeHandlerNodeData = {
   handler: ChangeShapeHandler;
 };
 
-type ChangeShapeHandlerNodeType = Node<ChangeShapeHandlerNodeData, 'changeShapeHandler'>;
+type ChangeShapeHandlerNodeType = Node<ChangeShapeHandlerNodeData, 'ChangeShapeHandler'>;
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function ChangeShapeHandlerNode(_props: NodeProps<ChangeShapeHandlerNodeType>) {

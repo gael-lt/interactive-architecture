@@ -18,10 +18,10 @@ import {type DiagramEdge, useAnimatedEdge} from '../../components/DiagramEdge.ts
 import {commandBusPatternIntro} from './CommandBusPatternIntro.tsx';
 
 const nodeTypes = {
-  commandBusClient: CommandBusClientNode,
-  commandBus: CommandBusNode,
-  changeShapeHandler: ChangeShapeHandlerNode,
-  changeColorHandler: ChangeColorHandlerNode,
+  CommandBusClient: CommandBusClientNode,
+  CommandBus: CommandBusNode,
+  ChangeShapeHandler: ChangeShapeHandlerNode,
+  ChangeColorHandler: ChangeColorHandlerNode,
 };
 
 type DiagramNodeData =
@@ -42,26 +42,26 @@ function CommandBusPatternDiagramInner() {
 
     const initialNodes: Node<DiagramNodeData>[] = [
       {
-        id: client.nodeId,
-        type: 'commandBusClient',
+        id: client.componentName(),
+        type: client.componentName(),
         position: {x: 0, y: 0},
         data: {client},
       },
       {
-        id: commandBus.nodeId,
-        type: 'commandBus',
+        id: commandBus.componentName(),
+        type: commandBus.componentName(),
         position: {x: 0, y: 0},
         data: {commandBus},
       },
       {
-        id: changeShape.nodeId,
-        type: 'changeShapeHandler',
+        id: changeShape.componentName(),
+        type: changeShape.componentName(),
         position: {x: 0, y: 0},
         data: {handler: changeShape},
       },
       {
-        id: changeColor.nodeId,
-        type: 'changeColorHandler',
+        id: changeColor.componentName(),
+        type: changeColor.componentName(),
         position: {x: 0, y: 0},
         data: {handler: changeColor},
       },
@@ -69,22 +69,22 @@ function CommandBusPatternDiagramInner() {
 
     const initialEdges: Edge<DiagramEdge>[] = [
       {
-        id: 'client-to-commandBus',
-        source: 'client',
-        target: 'commandBus',
+        id: `${client.componentName()}-to-${commandBus.componentName()}`,
+        source: client.componentName(),
+        target: commandBus.componentName(),
         data: {color: 'client-color'},
       },
       {
-        id: 'commandBus-to-changeShapeHandler',
-        source: 'commandBus',
-        target: 'changeShapeHandler',
-        data: {color: 'violet'},
+        id: `${commandBus.componentName()}-to-${changeShape.componentName()}`,
+        source: commandBus.componentName(),
+        target: changeShape.componentName(),
+        data: {color: 'commandBus-color'},
       },
       {
-        id: 'commandBus-to-changeColorHandler',
-        source: 'commandBus',
-        target: 'changeColorHandler',
-        data: {color: 'violet'},
+        id: `${commandBus.componentName()}-to-${changeColor.componentName()}`,
+        source: commandBus.componentName(),
+        target: changeColor.componentName(),
+        data: {color: 'commandBus-color'},
       },
     ];
 

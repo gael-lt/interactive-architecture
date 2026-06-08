@@ -3,7 +3,7 @@ import styles from './EventBusNode.module.css';
 import {EventBus} from './EventBus.tsx';
 
 export type EventBusNodeData = {
-  eventBus: EventBus;
+  model: EventBus;
 };
 
 type EventBusNodeType = Node<EventBusNodeData, 'EventBus'>;
