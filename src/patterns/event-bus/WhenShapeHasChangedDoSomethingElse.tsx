@@ -33,12 +33,12 @@ export class WhenShapeHasChangedDoSomethingElse implements EventHandler<ShapeHas
     private getDetailedExplanation(event: ShapeHasChanged) {
         return <>
             <p>
-                <span className={patternsStyles.subscriber}>{this.constructor.name}</span> also receives the <span className={patternsStyles.event}>{event.constructor.name}</span> event and reacts to it —
-                this is the same broadcast reaching a different <span className={patternsStyles.subscriber}>subscriber</span>.
+                <span className={patternsStyles.eventHandler}>{this.constructor.name}</span> also receives the <span className={patternsStyles.event}>{event.constructor.name}</span> event and reacts to it —
+                this is the same broadcast reaching a different <span className={patternsStyles.eventHandler}>subscriber</span>.
             </p>
             <p>
-                This demonstrates the zero-to-many nature of the pattern: the <span className={patternsStyles.publisher}>publisher</span> emitted
-                one <span className={patternsStyles.event}>event</span>, and both <span className={patternsStyles.subscriber}>subscribers</span> reacted independently without either knowing about the other.
+                This demonstrates the zero-to-many nature of the pattern: the <span className={patternsStyles.client}>publisher</span> emitted
+                one <span className={patternsStyles.event}>event</span>, and both <span className={patternsStyles.eventHandler}>subscribers</span> reacted independently without either knowing about the other.
             </p>
         </>
     }

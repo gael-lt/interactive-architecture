@@ -38,13 +38,13 @@ export class EventBus {
     private getDetailedExplanation(event: Event) {
         return <>
             <p>
-                The <span className={patternsStyles.eventBus}>bus</span> broadcasts the <span className={patternsStyles.event}>{event.constructor.name}</span> event to every <span className={patternsStyles.subscriber}>subscriber</span> whose subscription matches.
-                A single <span className={patternsStyles.event}>event</span> can be delivered to zero, one, or many <span className={patternsStyles.subscriber}>subscribers</span>.
+                The <span className={patternsStyles.eventBus}>bus</span> broadcasts the <span className={patternsStyles.event}>{event.constructor.name}</span> event to every <span className={patternsStyles.eventHandler}>subscriber</span> whose subscription matches.
+                A single <span className={patternsStyles.event}>event</span> can be delivered to zero, one, or many <span className={patternsStyles.eventHandler}>subscribers</span>.
             </p>
             <p>
                 This broadcast is the whole point of the pattern: publishers
-                and consumers remain fully decoupled, so new <span className={patternsStyles.subscriber}>subscribers</span> can be
-                added without the <span className={patternsStyles.publisher}>publisher</span> ever knowing.
+                and consumers remain fully decoupled, so new <span className={patternsStyles.eventHandler}>subscribers</span> can be
+                added without the <span className={patternsStyles.client}>publisher</span> ever knowing.
             </p>
         </>
     }

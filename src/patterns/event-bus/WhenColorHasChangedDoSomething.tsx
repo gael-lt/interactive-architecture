@@ -33,7 +33,7 @@ export class WhenColorHasChangedDoSomething implements EventHandler<ColorHasChan
     private getDetailedExplanation(event: ColorHasChanged) {
         return <>
             <p>
-                <span className={patternsStyles.subscriber}>{this.constructor.name}</span> receives the <span className={patternsStyles.event}>{event.constructor.name}</span> event and reacts to it —
+                <span className={patternsStyles.eventHandler}>{this.constructor.name}</span> receives the <span className={patternsStyles.event}>{event.constructor.name}</span> event and reacts to it —
                 the place where the side effect actually happens.
             </p>
             <p>

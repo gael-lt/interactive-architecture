@@ -15,10 +15,6 @@
     --commandHandler-color-rgb: var(--blue-rgb);
     --commandHandler-color-ghost: var(--blue-ghost);
 
-    --publisher-color: var(--cyan);
-    --publisher-color-rgb: var(--cyan-rgb);
-    --publisher-color-ghost: var(--cyan-ghost);
-
     --event-color: var(--blue);
     --event-color-rgb: var(--blue-rgb);
     --event-color-ghost: var(--blue-ghost);
@@ -27,7 +23,7 @@
     --eventBus-color-rgb: var(--violet-rgb);
     --eventBus-color-ghost: var(--violet-ghost);
 
-    --subscriber-color: var(--orange);
-    --subscriber-color-rgb: var(--orange-rgb);
-    --subscriber-color-ghost: var(--orange-ghost);
+    --eventHandler-color: var(--orange);
+    --eventHandler-color-rgb: var(--orange-rgb);
+    --eventHandler-color-ghost: var(--orange-ghost);
 }

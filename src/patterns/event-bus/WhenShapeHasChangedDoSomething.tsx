@@ -33,12 +33,12 @@ export class WhenShapeHasChangedDoSomething implements EventHandler<ShapeHasChan
     private getDetailedExplanation(event: ShapeHasChanged) {
         return <>
             <p>
-                <span className={patternsStyles.subscriber}>{this.constructor.name}</span> receives the <span className={patternsStyles.event}>{event.constructor.name}</span> event and reacts to it —
+                <span className={patternsStyles.eventHandler}>{this.constructor.name}</span> receives the <span className={patternsStyles.event}>{event.constructor.name}</span> event and reacts to it —
                 the place where the side effect actually happens.
             </p>
             <p>
-                Because the <span className={patternsStyles.event}>event</span> is broadcast, multiple <span className={patternsStyles.subscriber}>subscribers</span> can react independently
-                to the same occurrence. Each <span className={patternsStyles.subscriber}>subscriber</span> runs in isolation and does not know about the others.
+                Because the <span className={patternsStyles.event}>event</span> is broadcast, multiple <span className={patternsStyles.eventHandler}>subscribers</span> can react independently
+                to the same occurrence. Each <span className={patternsStyles.eventHandler}>subscriber</span> runs in isolation and does not know about the others.
             </p>
         </>
     }

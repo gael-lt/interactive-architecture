@@ -40,16 +40,6 @@
     border-radius: 2px;
 }
 
-.publisher {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--publisher-color);
-    background: var(--publisher-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
-}
-
 .event {
     font-family: var(--font-mono);
     font-size: 12px;
@@ -70,12 +60,12 @@
     border-radius: 2px;
 }
 
-.subscriber {
+.eventHandler {
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
-    color: var(--subscriber-color);
-    background: var(--subscriber-color-ghost);
+    color: var(--eventHandler-color);
+    background: var(--eventHandler-color-ghost);
     padding: 1px 4px;
     border-radius: 2px;
 }

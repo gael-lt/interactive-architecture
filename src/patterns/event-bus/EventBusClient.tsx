@@ -44,11 +44,11 @@ export class EventBusClient {
     private getDetailedExplanation(event: Event) {
         return <>
             <p>
-                The <span className={patternsStyles.publisher}>publisher</span> emits a <span className={patternsStyles.event}>{event.constructor.name}</span> event carrying the
+                The <span className={patternsStyles.client}>publisher</span> emits a <span className={patternsStyles.event}>{event.constructor.name}</span> event carrying the
                 item id and the change that occurred, then hands it to the <span className={patternsStyles.eventBus}>Event Bus</span>.
             </p>
             <p>
-                The <span className={patternsStyles.publisher}>publisher</span> never knows which <span className={patternsStyles.subscriber}>subscribers</span> will react, or even whether any will. It only
+                The <span className={patternsStyles.client}>publisher</span> never knows which <span className={patternsStyles.eventHandler}>subscribers</span> will react, or even whether any will. It only
                 knows how to describe what happened as an <span className={patternsStyles.event}>event</span> object.
             </p>
         </>
