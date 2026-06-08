@@ -30,7 +30,7 @@ export function DetailPanel({context, collapsed, onToggle, intro}: DetailPanelPr
                 onClick={onToggle}
                 aria-label={collapsed ? 'Expand details panel' : 'Collapse details panel'}
             >
-                {collapsed ? '▸' : '◂'}
+                {collapsed ? '◂' : '▸'}
             </button>
             <div className={contentClassName}>
                 {state.pausedNodeId === null
