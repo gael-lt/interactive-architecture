@@ -1,9 +1,11 @@
+@import "PatternComponentsColors.module.css";
+
 .client {
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
-    color: var(--cyan);
-    background: var(--cyan-ghost);
+    color: var(--client-color);
+    background: var(--client-color-ghost);
     padding: 1px 4px;
     border-radius: 2px;
 }
@@ -12,8 +14,8 @@
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
-    color: var(--blue);
-    background: var(--blue-ghost);
+    color: var(--command-color);
+    background: var(--command-color-ghost);
     padding: 1px 4px;
     border-radius: 2px;
 }
@@ -22,8 +24,8 @@
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
-    color: var(--violet);
-    background: var(--violet-ghost);
+    color: var(--commandBus-color);
+    background: var(--commandBus-color-ghost);
     padding: 1px 4px;
     border-radius: 2px;
 }
@@ -32,8 +34,8 @@
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
-    color: var(--blue);
-    background: var(--blue-ghost);
+    color: var(--commandHandler-color);
+    background: var(--commandHandler-color-ghost);
     padding: 1px 4px;
     border-radius: 2px;
 }
@@ -42,8 +44,8 @@
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
-    color: var(--cyan);
-    background: var(--cyan-ghost);
+    color: var(--publisher-color);
+    background: var(--publisher-color-ghost);
     padding: 1px 4px;
     border-radius: 2px;
 }
@@ -52,8 +54,8 @@
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
-    color: var(--blue);
-    background: var(--blue-ghost);
+    color: var(--event-color);
+    background: var(--event-color-ghost);
     padding: 1px 4px;
     border-radius: 2px;
 }
@@ -62,8 +64,8 @@
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
-    color: var(--violet);
-    background: var(--violet-ghost);
+    color: var(--eventBus-color);
+    background: var(--eventBus-color-ghost);
     padding: 1px 4px;
     border-radius: 2px;
 }
@@ -72,8 +74,8 @@
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
-    color: var(--orange);
-    background: var(--orange-ghost);
+    color: var(--subscriber-color);
+    background: var(--subscriber-color-ghost);
     padding: 1px 4px;
     border-radius: 2px;
 }

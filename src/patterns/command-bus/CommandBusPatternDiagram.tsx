@@ -72,7 +72,7 @@ function CommandBusPatternDiagramInner() {
         id: 'client-to-commandBus',
         source: 'client',
         target: 'commandBus',
-        data: {color: 'cyan'},
+        data: {color: 'client-color'},
       },
       {
         id: 'commandBus-to-changeShapeHandler',

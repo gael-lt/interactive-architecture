@@ -14,12 +14,12 @@
 
 .cap {
   fill: transparent;
-  stroke: var(--violet);
+  stroke: var(--eventBus-color);
   stroke-width: 1;
 }
 
 .side {
-  stroke: var(--violet);
+  stroke: var(--eventBus-color);
   stroke-width: 1;
 }
 
@@ -43,7 +43,7 @@
 
 .name {
   font-size: 10px;
-  color: var(--violet);
+  color: var(--eventBus-color);
   letter-spacing: 1px;
 }
 

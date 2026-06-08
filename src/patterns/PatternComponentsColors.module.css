@@ -1,0 +1,33 @@
+:root {
+    --client-color: var(--cyan);
+    --client-color-rgb: var(--cyan-rgb);
+    --client-color-ghost: var(--cyan-ghost);
+
+    --command-color: var(--blue);
+    --command-color-rgb: var(--blue-rgb);
+    --command-color-ghost: var(--blue-ghost);
+
+    --commandBus-color: var(--violet);
+    --commandBus-color-rgb: var(--violet-rgb);
+    --commandBus-color-ghost: var(--violet-ghost);
+
+    --commandHandler-color: var(--blue);
+    --commandHandler-color-rgb: var(--blue-rgb);
+    --commandHandler-color-ghost: var(--blue-ghost);
+
+    --publisher-color: var(--cyan);
+    --publisher-color-rgb: var(--cyan-rgb);
+    --publisher-color-ghost: var(--cyan-ghost);
+
+    --event-color: var(--blue);
+    --event-color-rgb: var(--blue-rgb);
+    --event-color-ghost: var(--blue-ghost);
+
+    --eventBus-color: var(--violet);
+    --eventBus-color-rgb: var(--violet-rgb);
+    --eventBus-color-ghost: var(--violet-ghost);
+
+    --subscriber-color: var(--orange);
+    --subscriber-color-rgb: var(--orange-rgb);
+    --subscriber-color-ghost: var(--orange-ghost);
+}
