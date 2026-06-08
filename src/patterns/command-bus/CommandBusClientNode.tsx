@@ -3,7 +3,7 @@ import styles from './CommandBusClientNode.module.css';
 import {CommandBusClient} from './CommandBusClient.tsx';
 
 export type CommandBusClientNodeData = {
-  client: CommandBusClient;
+  model: CommandBusClient;
 };
 
 type CommandBusClientNodeType = Node<CommandBusClientNodeData, 'CommandBusClient'>;
@@ -17,14 +17,14 @@ export function CommandBusClientNode({data}: NodeProps<CommandBusClientNodeType>
         <button
           type="button"
           className={styles.button}
-          onClick={() => { void data.client.onChangeShape(); }}
+          onClick={() => { void data.model.onChangeShape(); }}
         >
           Change shape
         </button>
         <button
           type="button"
           className={styles.button}
-          onClick={() => data.client.onChangeColor()}
+          onClick={() => data.model.onChangeColor()}
         >
           Change color
         </button>

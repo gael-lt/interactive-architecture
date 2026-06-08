@@ -3,7 +3,7 @@ import styles from './EventBusClientNode.module.css';
 import {EventBusClient} from './EventBusClient.tsx';
 
 export type EventBusClientNodeData = {
-  client: EventBusClient;
+  model: EventBusClient;
 };
 
 type EventBusClientNodeType = Node<EventBusClientNodeData, 'EventBusClient'>;
@@ -17,14 +17,14 @@ export function EventBusClientNode({data}: NodeProps<EventBusClientNodeType>) {
         <button
           type="button"
           className={styles.button}
-          onClick={() => { void data.client.onShapeHasChanged(); }}
+          onClick={() => { void data.model.onShapeHasChanged(); }}
         >
           Shape has changed
         </button>
         <button
           type="button"
           className={styles.button}
-          onClick={() => data.client.onColorHasChanged()}
+          onClick={() => data.model.onColorHasChanged()}
         >
           Color has changed
         </button>

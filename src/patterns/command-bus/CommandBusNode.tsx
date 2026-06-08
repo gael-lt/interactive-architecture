@@ -3,7 +3,7 @@ import styles from './CommandBusNode.module.css';
 import {CommandBus} from './CommandBus.tsx';
 
 export type CommandBusNodeData = {
-  commandBus: CommandBus;
+  model: CommandBus;
 };
 
 type CommandBusNodeType = Node<CommandBusNodeData, 'CommandBus'>;

@@ -3,7 +3,7 @@ import styles from './ChangeShapeHandlerNode.module.css';
 import {ChangeShapeHandler} from './ChangeShapeHandler.tsx';
 
 export type ChangeShapeHandlerNodeData = {
-  handler: ChangeShapeHandler;
+  model: ChangeShapeHandler;
 };
 
 type ChangeShapeHandlerNodeType = Node<ChangeShapeHandlerNodeData, 'ChangeShapeHandler'>;

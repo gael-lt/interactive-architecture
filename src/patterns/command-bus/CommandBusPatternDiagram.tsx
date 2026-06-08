@@ -45,25 +45,25 @@ function CommandBusPatternDiagramInner() {
         id: client.componentName(),
         type: client.componentName(),
         position: {x: 0, y: 0},
-        data: {client},
+        data: {model: client},
       },
       {
         id: commandBus.componentName(),
         type: commandBus.componentName(),
         position: {x: 0, y: 0},
-        data: {commandBus},
+        data: {model: commandBus},
       },
       {
         id: changeShape.componentName(),
         type: changeShape.componentName(),
         position: {x: 0, y: 0},
-        data: {handler: changeShape},
+        data: {model: changeShape},
       },
       {
         id: changeColor.componentName(),
         type: changeColor.componentName(),
         position: {x: 0, y: 0},
-        data: {handler: changeColor},
+        data: {model: changeColor},
       },
     ];
 

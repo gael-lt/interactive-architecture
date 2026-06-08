@@ -3,7 +3,7 @@ import styles from './WhenColorHasChangedDoSomethingNode.module.css';
 import {WhenColorHasChangedDoSomething} from './WhenColorHasChangedDoSomething.tsx';
 
 export type WhenColorHasChangedDoSomethingNodeData = {
-  handler: WhenColorHasChangedDoSomething;
+  model: WhenColorHasChangedDoSomething;
 };
 
 type WhenColorHasChangedDoSomethingNodeType = Node<WhenColorHasChangedDoSomethingNodeData, 'WhenColorHasChangedDoSomething'>;

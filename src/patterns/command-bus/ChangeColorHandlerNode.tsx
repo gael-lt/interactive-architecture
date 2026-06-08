@@ -3,7 +3,7 @@ import styles from './ChangeColorHandlerNode.module.css';
 import {ChangeColorHandler} from './ChangeColorHandler.tsx';
 
 export type ChangeColorHandlerNodeData = {
-  handler: ChangeColorHandler;
+  model: ChangeColorHandler;
 };
 
 type ChangeColorHandlerNodeType = Node<ChangeColorHandlerNodeData, 'ChangeColorHandler'>;

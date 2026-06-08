@@ -60,7 +60,7 @@ function EventBusPatternDiagramInner() {
         id: client.componentName(),
         type: client.componentName(),
         position: {x: 0, y: 0},
-        data: {client},
+        data: {model: client},
       },
       {
         id: eventBus.componentName(),
@@ -72,19 +72,19 @@ function EventBusPatternDiagramInner() {
         id: whenColorHasChangedDoSomething.componentName(),
         type: whenColorHasChangedDoSomething.componentName(),
         position: {x: 0, y: 0},
-        data: {handler: whenColorHasChangedDoSomething},
+        data: {model: whenColorHasChangedDoSomething},
       },
       {
         id: whenShapeHasChangedDoSomething.componentName(),
         type: whenShapeHasChangedDoSomething.componentName(),
         position: {x: 0, y: 0},
-        data: {handler: whenShapeHasChangedDoSomething},
+        data: {model: whenShapeHasChangedDoSomething},
       },
       {
         id: whenShapeHasChangedDoSomethingElse.componentName(),
         type: whenShapeHasChangedDoSomethingElse.componentName(),
         position: {x: 0, y: 0},
-        data: {handler: whenShapeHasChangedDoSomethingElse},
+        data: {model: whenShapeHasChangedDoSomethingElse},
       },
     ];
 
