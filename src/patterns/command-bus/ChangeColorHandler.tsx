@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import type {CommandHandler} from "./CommandHandler.ts";
 import {ChangeColor} from "./ChangeColor.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
@@ -24,8 +25,8 @@ export class ChangeColorHandler extends ArchitectureComponent implements Command
         console.log(command)
     }
 
-    private getTooltip(command: ChangeColor) {
-        return `The Command Handler handles the ${command.constructor.name} command.`;
+    private getTooltip(command: ChangeColor): ReactNode {
+        return <>The <span className={patternsStyles.commandHandler}>Command Handler</span> handles the <span className={patternsStyles.command}>{command.constructor.name}</span> command.</>;
     }
 
     private getDetailedExplanation(command: ChangeColor) {

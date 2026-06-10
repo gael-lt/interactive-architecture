@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import type {QueryHandler} from "./QueryHandler.ts";
 import {GetItemColorQuery} from "./GetItemColorQuery.ts";
 import type {Color} from "../Color.ts";
@@ -26,8 +27,8 @@ export class GetItemColorHandler extends ArchitectureComponent implements QueryH
         return COLORS[Math.floor(Math.random() * COLORS.length)]
     }
 
-    private getTooltip(query: GetItemColorQuery) {
-        return `The ${this.constructor.name} handles the ${query.constructor.name} query.`;
+    private getTooltip(query: GetItemColorQuery): ReactNode {
+        return <>The <span className={patternsStyles.queryHandler}>{this.constructor.name}</span> handles the <span className={patternsStyles.query}>{query.constructor.name}</span> query.</>;
     }
 
     private getDetailedExplanation(query: GetItemColorQuery) {

@@ -15,9 +15,9 @@
     --commandHandler-color-rgb: var(--blue-rgb);
     --commandHandler-color-ghost: var(--blue-ghost);
 
-    --event-color: var(--blue);
-    --event-color-rgb: var(--blue-rgb);
-    --event-color-ghost: var(--blue-ghost);
+    --event-color: var(--orange);
+    --event-color-rgb: var(--orange-rgb);
+    --event-color-ghost: var(--orange-ghost);
 
     --eventBus-color: var(--violet);
     --eventBus-color-rgb: var(--violet-rgb);

@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import {ArchitectureComponent} from "../ArchitectureComponent.ts";
 import {Query} from "./Query.ts";
 import type {QueryHandler} from "./QueryHandler.ts";
@@ -38,8 +39,8 @@ export class QueryBus extends ArchitectureComponent {
         throw new Error(`No handler found for query ${query.constructor.name}`)
     }
 
-    private getTooltip(query: Query) {
-        return `The Query Bus routes the ${query.constructor.name} query to the corresponding Query Handler.`;
+    private getTooltip(query: Query): ReactNode {
+        return <>The <span className={patternsStyles.queryBus}>Query Bus</span> routes the <span className={patternsStyles.query}>{query.constructor.name}</span> query to the corresponding <span className={patternsStyles.queryHandler}>Query Handler</span>.</>;
     }
 
     private getDetailedExplanation(query: Query) {
@@ -56,8 +57,8 @@ export class QueryBus extends ArchitectureComponent {
         </>
     }
 
-    private getReturnTooltip() {
-        return `The Query Bus forwards the result back to the client.`;
+    private getReturnTooltip(): ReactNode {
+        return <>The <span className={patternsStyles.queryBus}>Query Bus</span> forwards the <span className={patternsStyles.queryHandler}>result</span> back to the <span className={patternsStyles.client}>client</span>.</>;
     }
 
     private getReturnDetailedExplanation(query: Query) {

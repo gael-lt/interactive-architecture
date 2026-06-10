@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import type {QueryHandler} from "./QueryHandler.ts";
 import {GetItemShapeQuery} from "./GetItemShapeQuery.ts";
 import type {Shape} from "../Shape.ts";
@@ -26,8 +27,8 @@ export class GetItemShapeHandler extends ArchitectureComponent implements QueryH
         return SHAPES[Math.floor(Math.random() * SHAPES.length)]
     }
 
-    private getTooltip(query: GetItemShapeQuery) {
-        return `The ${this.constructor.name} handles the ${query.constructor.name} query.`;
+    private getTooltip(query: GetItemShapeQuery): ReactNode {
+        return <>The <span className={patternsStyles.queryHandler}>{this.constructor.name}</span> handles the <span className={patternsStyles.query}>{query.constructor.name}</span> query.</>;
     }
 
     private getDetailedExplanation(query: GetItemShapeQuery) {

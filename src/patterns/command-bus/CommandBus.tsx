@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import type {CommandHandler} from "./CommandHandler.ts";
 import {Command} from "./Command.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
@@ -31,8 +32,8 @@ export class CommandBus extends ArchitectureComponent {
     }
 
 
-    private getTooltip(command: Command) {
-        return `The Command Bus routes the ${command.constructor.name} command to the corresponding Command Handler.`;
+    private getTooltip(command: Command): ReactNode {
+        return <>The <span className={patternsStyles.commandBus}>Command Bus</span> routes the <span className={patternsStyles.command}>{command.constructor.name}</span> command to the corresponding <span className={patternsStyles.commandHandler}>Command Handler</span>.</>;
     }
 
     private getDetailedExplanation(command: Command) {

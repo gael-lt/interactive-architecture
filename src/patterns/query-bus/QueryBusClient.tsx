@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import {ArchitectureComponent} from "../ArchitectureComponent.ts";
 import {GetItemColorQuery} from "./GetItemColorQuery.ts";
 import {GetItemShapeQuery} from "./GetItemShapeQuery.ts";
@@ -50,8 +51,8 @@ export class QueryBusClient extends ArchitectureComponent {
         return result
     }
 
-    private getTooltip(query: Query) {
-        return `The client dispatches a ${query.constructor.name} query.`;
+    private getTooltip(query: Query): ReactNode {
+        return <>The <span className={patternsStyles.client}>client</span> dispatches a <span className={patternsStyles.query}>{query.constructor.name}</span> query.</>;
     }
 
     private getDetailedExplanation(query: Query) {
@@ -67,8 +68,8 @@ export class QueryBusClient extends ArchitectureComponent {
         </>
     }
 
-    private getReturnTooltip() {
-        return `The client receives the result from the Query Bus.`;
+    private getReturnTooltip(): ReactNode {
+        return <>The <span className={patternsStyles.client}>client</span> receives the <span className={patternsStyles.queryHandler}>result</span> from the <span className={patternsStyles.queryBus}>Query Bus</span>.</>;
     }
 
     private getReturnDetailedExplanation(query: Query) {

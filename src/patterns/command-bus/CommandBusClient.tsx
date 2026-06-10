@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import {CommandBus} from "./CommandBus.tsx";
 import {ChangeShape} from "./ChangeShape.ts";
 import {ChangeColor} from "./ChangeColor.ts";
@@ -25,8 +26,8 @@ export class CommandBusClient extends ArchitectureComponent {
         await this.commandBus.dispatch(changeShape);
     }
 
-    private getTooltip(command: Command) {
-        return `The client dispatches a ${command.constructor.name} command.`;
+    private getTooltip(command: Command): ReactNode {
+        return <>The <span className={patternsStyles.client}>client</span> dispatches a <span className={patternsStyles.command}>{command.constructor.name}</span> command.</>;
     }
 
     private getDetailedExplanation(command: Command) {

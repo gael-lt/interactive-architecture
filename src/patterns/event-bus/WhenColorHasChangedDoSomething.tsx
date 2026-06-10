@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import {Event} from "./Event.ts";
 import type {EventHandler} from "./EventHandler.ts";
 import {ColorHasChanged} from "./ColorHasChanged.ts";
@@ -25,8 +26,8 @@ export class WhenColorHasChangedDoSomething extends ArchitectureComponent implem
         console.log(event)
     }
 
-    private getTooltip(event: Event) {
-        return `The subscriber reacts to the ${event.constructor.name} event.`;
+    private getTooltip(event: Event): ReactNode {
+        return <>The <span className={patternsStyles.eventHandler}>subscriber</span> reacts to the <span className={patternsStyles.event}>{event.constructor.name}</span> event.</>;
     }
 
     private getDetailedExplanation(event: ColorHasChanged) {

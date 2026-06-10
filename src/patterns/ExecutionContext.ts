@@ -2,7 +2,7 @@ import type {ReactNode} from 'react';
 
 export type ExecutionState =
     | { pausedNodeId: null }
-    | { pausedNodeId: string; tooltip: string; detailedExplanation: ReactNode; isLast: boolean };
+    | { pausedNodeId: string; tooltip: ReactNode; detailedExplanation: ReactNode; isLast: boolean };
 
 export class ExecutionContext {
     private state: ExecutionState = {pausedNodeId: null};
@@ -11,7 +11,7 @@ export class ExecutionContext {
 
     public explain(
         nodeId: string,
-        tooltip: string,
+        tooltip: ReactNode,
         detailedExplanation: ReactNode,
         isLast: boolean,
     ): Promise<void> {

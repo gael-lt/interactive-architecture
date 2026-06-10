@@ -1,4 +1,4 @@
-import {useEffect, useState, useSyncExternalStore} from 'react';
+import {useEffect, useState, useSyncExternalStore, type ReactNode} from 'react';
 import {useReactFlow, useStore} from '@xyflow/react';
 import styles from './ExplainTooltip.module.css';
 import {ExecutionContext} from './ExecutionContext.ts';
@@ -9,7 +9,7 @@ type ExplainTooltipProps = {
 
 type TooltipSnapshot = {
     nodeId: string;
-    text: string;
+    content: ReactNode;
     isLast: boolean;
 };
 
@@ -26,7 +26,7 @@ export function ExplainTooltip({context}: ExplainTooltipProps) {
         if (state.pausedNodeId !== null) {
             setSnapshot({
                 nodeId: state.pausedNodeId,
-                text: state.tooltip,
+                content: state.tooltip,
                 isLast: state.isLast,
             });
             setHasAppeared(false);
@@ -67,7 +67,7 @@ export function ExplainTooltip({context}: ExplainTooltipProps) {
                 }
             }}
         >
-            <span>{snapshot.text}</span>
+            <span>{snapshot.content}</span>
             <button
                 type="button"
                 className={styles.button}

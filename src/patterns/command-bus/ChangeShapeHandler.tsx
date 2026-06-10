@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import type {CommandHandler} from "./CommandHandler.ts";
 import {ChangeShape} from "./ChangeShape.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
@@ -24,8 +25,8 @@ export class ChangeShapeHandler extends ArchitectureComponent implements Command
         console.log(command)
     }
 
-    private getTooltip(command: ChangeShape) {
-        return `The Command Handler handles the ${command.constructor.name} command.`;
+    private getTooltip(command: ChangeShape): ReactNode {
+        return <>The <span className={patternsStyles.commandHandler}>Command Handler</span> handles the <span className={patternsStyles.command}>{command.constructor.name}</span> command.</>;
     }
 
     private getDetailedExplanation(command: ChangeShape) {

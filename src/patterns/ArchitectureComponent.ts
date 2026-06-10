@@ -11,6 +11,6 @@ export abstract class ArchitectureComponent {
     }
 
     protected explain =
-        (tooltip: string, detailedExplanation: ReactNode, isLast: boolean) => this.context.explain(this.componentName(), tooltip, detailedExplanation, isLast)
+        (tooltip: ReactNode, detailedExplanation: ReactNode, isLast: boolean) => this.context.explain(this.componentName(), tooltip, detailedExplanation, isLast)
 
 }

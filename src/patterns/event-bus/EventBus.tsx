@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import {ArchitectureComponent} from "../ArchitectureComponent.ts";
 import type {EventHandler} from "./EventHandler.ts";
 import {Event} from "./Event.ts";
@@ -30,8 +31,8 @@ export class EventBus extends ArchitectureComponent {
         }
     }
 
-    private getTooltip(event: Event) {
-        return `The Event Bus broadcasts the ${event.constructor.name} event to every matching subscriber.`;
+    private getTooltip(event: Event): ReactNode {
+        return <>The <span className={patternsStyles.eventBus}>Event Bus</span> broadcasts the <span className={patternsStyles.event}>{event.constructor.name}</span> event to every matching <span className={patternsStyles.eventHandler}>subscriber</span>.</>;
     }
 
     private getDetailedExplanation(event: Event) {

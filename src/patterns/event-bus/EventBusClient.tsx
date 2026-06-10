@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import {Event} from "./Event.ts";
 import {EventBus} from "./EventBus.tsx";
 import {ShapeHasChanged} from "./ShapeHasChanged.ts";
@@ -35,8 +36,8 @@ export class EventBusClient extends ArchitectureComponent {
         await this.eventBus.dispatch(colorHasChanged);
     }
 
-    private getTooltip(event: Event) {
-        return `The publisher emits a ${event.constructor.name} event.`;
+    private getTooltip(event: Event): ReactNode {
+        return <>The <span className={patternsStyles.client}>publisher</span> emits a <span className={patternsStyles.event}>{event.constructor.name}</span> event.</>;
     }
 
     private getDetailedExplanation(event: Event) {
