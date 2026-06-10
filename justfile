@@ -44,6 +44,6 @@ lint:
 fmt:
     npm run fmt
 
-# 🛡️  Run all checks (typecheck + lint + tests) — use before committing
-check: typecheck lint test-ci
+# 🛡️  Run all checks (build + typecheck + lint + tests) — use before committing
+check: build typecheck lint test-ci
     @echo "✅ All checks passed."

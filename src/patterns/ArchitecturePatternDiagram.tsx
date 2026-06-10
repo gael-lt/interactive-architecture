@@ -12,7 +12,6 @@ import {type ReactNode, useMemo, useState, useSyncExternalStore} from "react";
 export type PatternEdgeDescriptor = {
   source: ArchitectureComponent;
   target: ArchitectureComponent;
-  return: boolean;
 };
 
 export type PatternConfig = {
@@ -38,8 +37,6 @@ function buildEdges(edges: PatternEdgeDescriptor[]): Edge<DiagramEdge>[] {
     id: `${edge.source.componentName()}-to-${edge.target.componentName()}`,
     source: edge.source.componentName(),
     target: edge.target.componentName(),
-    sourceHandle: edge.return ? "backward-source" : "forward-source",
-    targetHandle: edge.return ? "backward-target" : "forward-target",
     data: {color: 'white'},
   }));
 }

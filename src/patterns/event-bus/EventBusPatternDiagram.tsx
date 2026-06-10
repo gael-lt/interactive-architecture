@@ -1,4 +1,8 @@
-import {ArchitecturePatternDiagram, type PatternConfig} from '../ArchitecturePatternDiagram.tsx';
+import {
+  ArchitecturePatternDiagram,
+  type PatternConfig,
+  type PatternEdgeDescriptor
+} from '../ArchitecturePatternDiagram.tsx';
 import {EventBus} from './EventBus.tsx';
 import {EventBusClient} from './EventBusClient.tsx';
 import {EventBusClientNode} from './EventBusClientNode.tsx';
@@ -10,6 +14,7 @@ import {WhenShapeHasChangedDoSomethingNode} from './WhenShapeHasChangedDoSomethi
 import {WhenShapeHasChangedDoSomethingElse} from './WhenShapeHasChangedDoSomethingElse.tsx';
 import {WhenShapeHasChangedDoSomethingElseNode} from './WhenShapeHasChangedDoSomethingElseNode.tsx';
 import {eventPatternIntro} from './EventBusPatternIntro.tsx';
+import type {ArchitectureComponent} from "../ArchitectureComponent.ts";
 
 const nodeTypes = {
   EventBusClient: EventBusClientNode,
@@ -36,13 +41,13 @@ const createPattern: PatternConfig['createPattern'] = (context) => {
       whenColorHasChangedDoSomething,
       whenShapeHasChangedDoSomething,
       whenShapeHasChangedDoSomethingElse,
-    ],
+    ] as ArchitectureComponent[],
     edges: [
       {source: client, target: eventBus},
       {source: eventBus, target: whenShapeHasChangedDoSomething},
       {source: eventBus, target: whenShapeHasChangedDoSomethingElse},
       {source: eventBus, target: whenColorHasChangedDoSomething},
-    ],
+    ] as PatternEdgeDescriptor[],
   };
 };
 

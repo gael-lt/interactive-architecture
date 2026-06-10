@@ -1,6 +1,6 @@
 import {
   ArchitecturePatternDiagram,
-  type PatternConfig,
+  type PatternConfig, type PatternEdgeDescriptor,
 } from '../ArchitecturePatternDiagram.tsx';
 import {ChangeShapeHandler} from './ChangeShapeHandler.tsx';
 import {ChangeShapeHandlerNode} from './ChangeShapeHandlerNode.tsx';
@@ -11,6 +11,7 @@ import {CommandBusClient} from './CommandBusClient.tsx';
 import {CommandBusClientNode} from './CommandBusClientNode.tsx';
 import {CommandBusNode} from './CommandBusNode.tsx';
 import {commandBusPatternIntro} from './CommandBusPatternIntro.tsx';
+import type {ArchitectureComponent} from "../ArchitectureComponent.ts";
 
 const nodeTypes = {
   CommandBusClient: CommandBusClientNode,
@@ -28,12 +29,12 @@ const createPattern: PatternConfig['createPattern'] = (context) => {
   const client = new CommandBusClient(context, commandBus);
 
   return {
-    components: [client, commandBus, changeShape, changeColor],
+    components: [client, commandBus, changeShape, changeColor] as ArchitectureComponent[],
     edges: [
       {source: client, target: commandBus},
       {source: commandBus, target: changeShape},
       {source: commandBus, target: changeColor},
-    ],
+    ] as PatternEdgeDescriptor[],
   };
 };
 
