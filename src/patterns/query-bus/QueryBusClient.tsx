@@ -24,7 +24,14 @@ export class QueryBusClient extends ArchitectureComponent {
             this.getDetailedExplanation(query),
             false,
         );
-        return this.queryBus.dispatch<Color>(query);
+
+        const result = await this.queryBus.dispatch<Color>(query);
+        await this.explain(
+            this.getReturnTooltip(),
+            this.getReturnDetailedExplanation(query),
+            true,
+        );
+        return result
     }
 
     async onGetItemShape(): Promise<Shape> {
@@ -34,7 +41,13 @@ export class QueryBusClient extends ArchitectureComponent {
             this.getDetailedExplanation(query),
             false,
         );
-        return this.queryBus.dispatch<Shape>(query);
+        const result = await this.queryBus.dispatch<Shape>(query);
+        await this.explain(
+            this.getReturnTooltip(),
+            this.getReturnDetailedExplanation(query),
+            true,
+        );
+        return result
     }
 
     private getTooltip(query: Query) {
@@ -50,6 +63,21 @@ export class QueryBusClient extends ArchitectureComponent {
             <p>
                 The <span className={patternsStyles.client}>client</span> never knows which <span className={patternsStyles.queryHandler}>handler</span> will run. It only knows how to
                 describe the read request as a <span className={patternsStyles.query}>query</span> object.
+            </p>
+        </>
+    }
+
+    private getReturnTooltip() {
+        return `The client receives the result from the Query Bus.`;
+    }
+
+    private getReturnDetailedExplanation(query: Query) {
+        return <>
+            <p>
+                The <span className={patternsStyles.client}>client</span> has received the answer to its <span className={patternsStyles.query}>{query.constructor.name}</span>.
+            </p>
+            <p>
+                The data travelled through the <span className={patternsStyles.queryBus}>Query Bus</span> and back, without the client ever knowing which <span className={patternsStyles.queryHandler}>handler</span> produced it.
             </p>
         </>
     }

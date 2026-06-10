@@ -21,7 +21,7 @@ export class GetItemColorHandler extends ArchitectureComponent implements QueryH
         await this.explain(
             this.getTooltip(query),
             this.getDetailedExplanation(query),
-            true,
+            false,
         );
         return COLORS[Math.floor(Math.random() * COLORS.length)]
     }

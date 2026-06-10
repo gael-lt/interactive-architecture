@@ -33,8 +33,6 @@ const createPattern: PatternConfig['createPattern'] = (context) => {
       {source: client, target: queryBus, return: false},
       {source: queryBus, target: getItemColorHandler, return: false},
       {source: queryBus, target: getItemShapeHandler, return: false},
-      {source: getItemColorHandler, target: queryBus, return: true},
-      {source: getItemShapeHandler, target: queryBus, return: true},
     ],
   };
 };

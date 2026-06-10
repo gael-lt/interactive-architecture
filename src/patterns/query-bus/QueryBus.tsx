@@ -25,7 +25,13 @@ export class QueryBus extends ArchitectureComponent {
 
         for (const handler of this.handlers) {
             if (handler.shouldHandle(query)) {
-                return handler.handle(query) as Promise<ResultType>
+                const result = await handler.handle(query) as Promise<ResultType>
+                await this.explain(
+                    this.getReturnTooltip(),
+                    this.getReturnDetailedExplanation(query),
+                    false,
+                )
+                return result
             }
         }
 
@@ -46,6 +52,21 @@ export class QueryBus extends ArchitectureComponent {
                 This indirection is the whole point of the pattern: producers
                 and consumers remain fully decoupled, so either side can evolve
                 independently without affecting the other.
+            </p>
+        </>
+    }
+
+    private getReturnTooltip() {
+        return `The Query Bus forwards the result back to the client.`;
+    }
+
+    private getReturnDetailedExplanation(query: Query) {
+        return <>
+            <p>
+                The <span className={patternsStyles.queryHandler}>handler</span> has finished answering the <span className={patternsStyles.query}>{query.constructor.name}</span>. The <span className={patternsStyles.queryBus}>bus</span> now carries the result back to the <span className={patternsStyles.client}>client</span> that asked for it.
+            </p>
+            <p>
+                The client receives the data without ever knowing which handler produced it, keeping producer and consumer decoupled on both the outbound and the return path.
             </p>
         </>
     }

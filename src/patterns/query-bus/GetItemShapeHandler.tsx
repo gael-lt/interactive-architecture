@@ -21,7 +21,7 @@ export class GetItemShapeHandler extends ArchitectureComponent implements QueryH
         await this.explain(
             this.getTooltip(query),
             this.getDetailedExplanation(query),
-            true,
+            false,
         );
         return SHAPES[Math.floor(Math.random() * SHAPES.length)]
     }
