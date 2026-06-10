@@ -1,8 +1,10 @@
 import {ArchitectureComponent} from "../ArchitectureComponent.ts";
-import {GetItemQuery} from "./GetItemQuery.ts";
+import {GetItemColorQuery} from "./GetItemColorQuery.ts";
+import {GetItemShapeQuery} from "./GetItemShapeQuery.ts";
 import {QueryBus} from "./QueryBus.tsx";
 import type {Query} from "./Query.ts";
-import type {ItemResult} from "./ItemResult.ts";
+import type {Color} from "../Color.ts";
+import type {Shape} from "../Shape.ts";
 import {ExecutionContext} from "../ExecutionContext.ts";
 import patternsStyles from "../Explanation.module.css";
 
@@ -15,14 +17,24 @@ export class QueryBusClient extends ArchitectureComponent {
         this.queryBus = queryBus;
     }
 
-    async onGetItem(): Promise<ItemResult> {
-        const query = new GetItemQuery('item-1');
+    async onGetItemColor(): Promise<Color> {
+        const query = new GetItemColorQuery('item-1');
         await this.explain(
             this.getTooltip(query),
             this.getDetailedExplanation(query),
             false,
         );
-        return this.queryBus.dispatch<ItemResult>(query);
+        return this.queryBus.dispatch<Color>(query);
+    }
+
+    async onGetItemShape(): Promise<Shape> {
+        const query = new GetItemShapeQuery('item-1');
+        await this.explain(
+            this.getTooltip(query),
+            this.getDetailedExplanation(query),
+            false,
+        );
+        return this.queryBus.dispatch<Shape>(query);
     }
 
     private getTooltip(query: Query) {

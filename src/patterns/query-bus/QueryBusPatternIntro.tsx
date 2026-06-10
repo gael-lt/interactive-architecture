@@ -12,11 +12,14 @@ export const queryBusPatternIntro: ReactNode =
                 answer each kind.
             </p>
             <p className={styles.body}>
+                In this example, the bus has two handlers registered: one for colors and one for shapes. Each query is routed to its matching handler, which returns the requested data back through the bus.
+            </p>
+            <p className={styles.body}>
                 Unlike commands and events, queries <strong>return data</strong>. The <span className={patternsStyles.queryBus}>bus</span> forwards the result back to the <span className={patternsStyles.client}>client</span>,
                 so producers stay decoupled from consumers while still receiving the information they need.
             </p>
             <p className={styles.hint}>
-                Click the button on the diagram to step through a query dispatch.
+                Click a button on the diagram to step through a query dispatch.
             </p>
         </div>
     </>;

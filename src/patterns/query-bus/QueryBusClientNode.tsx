@@ -2,7 +2,6 @@ import {Handle, type Node, type NodeProps, Position} from '@xyflow/react';
 import {useState} from 'react';
 import styles from './QueryBusClientNode.module.css';
 import {QueryBusClient} from './QueryBusClient.tsx';
-import type {ItemResult} from './ItemResult.ts';
 
 export type QueryBusClientNodeData = {
   model: QueryBusClient;
@@ -11,11 +10,16 @@ export type QueryBusClientNodeData = {
 type QueryBusClientNodeType = Node<QueryBusClientNodeData, 'QueryBusClient'>;
 
 export function QueryBusClientNode({data}: NodeProps<QueryBusClientNodeType>) {
-  const [result, setResult] = useState<ItemResult | null>(null);
+  const [lastResult, setLastResult] = useState<{ label: string; value: string } | null>(null);
 
-  const handleClick = async () => {
-    const itemResult = await data.model.onGetItem();
-    setResult(itemResult);
+  const handleGetColor = async () => {
+    const color = await data.model.onGetItemColor();
+    setLastResult({ label: 'color', value: color });
+  };
+
+  const handleGetShape = async () => {
+    const shape = await data.model.onGetItemShape();
+    setLastResult({ label: 'shape', value: shape });
   };
 
   return (
@@ -26,15 +30,22 @@ export function QueryBusClientNode({data}: NodeProps<QueryBusClientNodeType>) {
         <button
           type="button"
           className={styles.button}
-          onClick={() => { void handleClick(); }}
+          onClick={() => { void handleGetColor(); }}
         >
-          Get item
+          Get color
+        </button>
+        <button
+          type="button"
+          className={styles.button}
+          onClick={() => { void handleGetShape(); }}
+        >
+          Get shape
         </button>
       </div>
-      {result !== null && (
+      {lastResult !== null && (
         <div className={styles.result}>
           <span className={styles.resultLabel}>Result:</span>
-          <span className={styles.resultValue}>shape={result.shape}, color={result.color}</span>
+          <span className={styles.resultValue}>{lastResult.label}={lastResult.value}</span>
         </div>
       )}
       <Handle type="source" position={Position.Right} id="forward-source" />
