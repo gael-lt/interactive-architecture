@@ -69,3 +69,33 @@
     padding: 1px 4px;
     border-radius: 2px;
 }
+
+.queryBus {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--queryBus-color);
+    background: var(--queryBus-color-ghost);
+    padding: 1px 4px;
+    border-radius: 2px;
+}
+
+.query {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--query-color);
+    background: var(--query-color-ghost);
+    padding: 1px 4px;
+    border-radius: 2px;
+}
+
+.queryHandler {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--queryHandler-color);
+    background: var(--queryHandler-color-ghost);
+    padding: 1px 4px;
+    border-radius: 2px;
+}

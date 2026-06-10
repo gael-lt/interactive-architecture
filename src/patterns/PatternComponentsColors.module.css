@@ -26,4 +26,16 @@
     --eventHandler-color: var(--orange);
     --eventHandler-color-rgb: var(--orange-rgb);
     --eventHandler-color-ghost: var(--orange-ghost);
+
+    --queryBus-color: var(--orange);
+    --queryBus-color-rgb: var(--orange-rgb);
+    --queryBus-color-ghost: var(--orange-ghost);
+
+    --query-color: var(--blue);
+    --query-color-rgb: var(--blue-rgb);
+    --query-color-ghost: var(--blue-ghost);
+
+    --queryHandler-color: var(--orange);
+    --queryHandler-color-rgb: var(--orange-rgb);
+    --queryHandler-color-ghost: var(--orange-ghost);
 }
