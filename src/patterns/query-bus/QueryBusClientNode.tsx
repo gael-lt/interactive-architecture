@@ -42,12 +42,14 @@ export function QueryBusClientNode({data}: NodeProps<QueryBusClientNodeType>) {
           Get shape
         </button>
       </div>
-      {lastResult !== null && (
         <div className={styles.result}>
           <span className={styles.resultLabel}>Result:</span>
-          <span className={styles.resultValue}>{lastResult.label}={lastResult.value}</span>
+          {lastResult !== null ? (
+            <span className={styles.resultValue}>{lastResult.label}={lastResult.value}</span>
+          ) : (
+            <span className={styles.resultValue}>No result</span>
+          )}
         </div>
-      )}
       <Handle type="source" position={Position.Right}/>
     </div>
   );
