@@ -1,6 +1,6 @@
 import {type NodeTypes, type Edge, type Node, ReactFlow, ReactFlowProvider} from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import {type DiagramEdge, useAnimatedEdge} from '../components/DiagramEdge.ts';
+import {type DiagramEdge, useAnimatedEdge} from './DiagramEdge.ts';
 import {useElkLayout} from '../components/useElkLayout.ts';
 import {ExecutionContext} from './ExecutionContext.ts';
 import {ArchitectureComponent} from './ArchitectureComponent.ts';
