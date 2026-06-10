@@ -9,7 +9,7 @@
 /* ── Sidebar ── */
 
 .sidebar {
-  width: 72px;
+  width: 160px;
   background: var(--bg-surface);
   border-right: 1px solid var(--border);
   display: flex;
@@ -40,13 +40,12 @@
 
 .navItem {
   position: relative;
-  padding: 10px 0;
+  padding: 12px 20px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 4px;
   text-decoration: none;
-  color: var(--nav-accent);
+  color: var(--cyan);
   transition: background 150ms ease;
 }
 
@@ -55,7 +54,7 @@
 }
 
 .navItem.active {
-  background: rgba(var(--nav-accent-rgb), 0.08);
+  background: rgba(var(--cyan-rgb), 0.08);
 }
 
 .navItem.active::before {
@@ -65,26 +64,13 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: var(--nav-accent);
-  box-shadow: 0 0 6px var(--nav-accent);
-}
-
-/* Inject per-pattern accent via data-accent */
-.navItem[data-accent="cyan"]   { --nav-accent: var(--cyan);   --nav-accent-rgb: var(--cyan-rgb); }
-.navItem[data-accent="blue"]   { --nav-accent: var(--blue);   --nav-accent-rgb: var(--blue-rgb); }
-.navItem[data-accent="orange"] { --nav-accent: var(--orange); --nav-accent-rgb: var(--orange-rgb); }
-.navItem[data-accent="violet"] { --nav-accent: var(--violet); --nav-accent-rgb: var(--violet-rgb); }
-
-.navIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
 }
 
 .navLabel {
-  font-size: 7px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 500;
   font-family: var(--font-mono);
 }
 
