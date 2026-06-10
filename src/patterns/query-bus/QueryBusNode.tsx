@@ -12,8 +12,7 @@ type QueryBusNodeType = Node<QueryBusNodeData, 'QueryBus'>;
 export function QueryBusNode(_props: NodeProps<QueryBusNodeType>) {
   return (
     <div className={styles.node}>
-      <Handle type="target" position={Position.Left} style={{left: 8}} id="forward-target"/>
-      <Handle type="source" position={Position.Left} style={{left: 8}} id="backward-source"/>
+      <Handle type="target" position={Position.Left} style={{left: 8}}/>
       <svg
         className={styles.cylinder}
         viewBox="0 0 200 80"
@@ -29,8 +28,7 @@ export function QueryBusNode(_props: NodeProps<QueryBusNodeType>) {
         <span className={styles.typeLabel}>QUERY BUS</span>
         <span className={styles.name}>QueryBus</span>
       </div>
-      <Handle type="source" position={Position.Right} style={{right: 8}} id="forward-source" />
-      <Handle type="target" position={Position.Right} style={{right: 8}} id="backward-target" />
+      <Handle type="source" position={Position.Right} style={{right: 8}}/>
     </div>
   );
 }

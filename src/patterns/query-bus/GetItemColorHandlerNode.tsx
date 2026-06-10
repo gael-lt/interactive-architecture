@@ -12,8 +12,7 @@ type GetItemColorHandlerNodeType = Node<GetItemColorHandlerNodeData, 'GetItemCol
 export function GetItemColorHandlerNode(_props: NodeProps<GetItemColorHandlerNodeType>) {
   return (
     <div className={styles.node}>
-      <Handle type="target" position={Position.Left} id="forward-target" />
-      <Handle type="source" position={Position.Left} id="backward-source" />
+      <Handle type="target" position={Position.Left}/>
       <span className={styles.typeLabel}>HANDLER</span>
       <span className={styles.name}>GetItemColorHandler</span>
     </div>

@@ -29,7 +29,7 @@ export function CommandBusClientNode({data}: NodeProps<CommandBusClientNodeType>
           Change color
         </button>
       </div>
-      <Handle type="source" position={Position.Right} id="forward-source" />
+      <Handle type="source" position={Position.Right}/>
     </div>
   );
 }

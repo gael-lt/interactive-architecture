@@ -48,8 +48,7 @@ export function QueryBusClientNode({data}: NodeProps<QueryBusClientNodeType>) {
           <span className={styles.resultValue}>{lastResult.label}={lastResult.value}</span>
         </div>
       )}
-      <Handle type="source" position={Position.Right} id="forward-source" />
-      <Handle type="target" position={Position.Right} id="backward-target" />
+      <Handle type="source" position={Position.Right}/>
     </div>
   );
 }

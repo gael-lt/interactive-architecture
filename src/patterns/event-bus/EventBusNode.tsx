@@ -12,7 +12,7 @@ type EventBusNodeType = Node<EventBusNodeData, 'EventBus'>;
 export function EventBusNode(_props: NodeProps<EventBusNodeType>) {
   return (
     <div className={styles.node}>
-      <Handle type="target" position={Position.Left} style={{left: 8}} id="forward-target" />
+      <Handle type="target" position={Position.Left} style={{left: 8}}/>
       <svg
         className={styles.cylinder}
         viewBox="0 0 200 80"
@@ -28,7 +28,7 @@ export function EventBusNode(_props: NodeProps<EventBusNodeType>) {
         <span className={styles.typeLabel}>EVENT BUS</span>
         <span className={styles.name}>EventBus</span>
       </div>
-      <Handle type="source" position={Position.Right} style={{right: 8}} id="forward-source" />
+      <Handle type="source" position={Position.Right} style={{right: 8}}/>
     </div>
   );
 }
