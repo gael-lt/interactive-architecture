@@ -1,5 +1,5 @@
-import {PatternDiagram} from "../components/PatternDiagram";
+import {QueryBusPatternDiagram} from "../patterns/query-bus/QueryBusPatternDiagram.tsx";
 
 export function QueryBusPage() {
-  return <PatternDiagram />;
+  return <QueryBusPatternDiagram />;
 }
