@@ -29,7 +29,7 @@ export function EventBusClientNode({data}: NodeProps<EventBusClientNodeType>) {
           Color has changed
         </button>
       </div>
-      <Handle type="source" position={Position.Right} />
+      <Handle type="source" position={Position.Right} id="forward-source" />
     </div>
   );
 }

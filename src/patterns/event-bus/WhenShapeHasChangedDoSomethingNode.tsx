@@ -12,7 +12,7 @@ type WhenShapeHasChangedDoSomethingNodeType = Node<WhenShapeHasChangedDoSomethin
 export function WhenShapeHasChangedDoSomethingNode(_props: NodeProps<WhenShapeHasChangedDoSomethingNodeType>) {
   return (
     <div className={styles.node}>
-      <Handle type="target" position={Position.Left} />
+      <Handle type="target" position={Position.Left} id="forward-target" />
       <span className={styles.typeLabel}>HANDLER</span>
       <span className={styles.name}>WhenShapeHasChangedDoSomethingNode</span>
     </div>

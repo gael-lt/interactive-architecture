@@ -25,9 +25,9 @@ const createPattern: PatternConfig['createPattern'] = (context) => {
   return {
     components: [client, queryBus, getItemHandler],
     edges: [
-      {source: client, target: queryBus},
-      {source: queryBus, target: getItemHandler},
-      {source: getItemHandler, target: queryBus},
+      {source: client, target: queryBus, return: false},
+      {source: queryBus, target: getItemHandler, return: false},
+      {source: getItemHandler, target: queryBus, return: true},
     ],
   };
 };

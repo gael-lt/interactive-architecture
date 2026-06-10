@@ -12,10 +12,10 @@ type GetItemHandlerNodeType = Node<GetItemHandlerNodeData, 'GetItemHandler'>;
 export function GetItemHandlerNode(_props: NodeProps<GetItemHandlerNodeType>) {
   return (
     <div className={styles.node}>
-      <Handle type="target" position={Position.Left} />
+      <Handle type="target" position={Position.Left} id="forward-target" />
+      <Handle type="source" position={Position.Left} id="backward-source" />
       <span className={styles.typeLabel}>HANDLER</span>
       <span className={styles.name}>GetItemHandler</span>
-      <Handle type="source" position={Position.Right} />
     </div>
   );
 }
