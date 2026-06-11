@@ -19,6 +19,10 @@ const PATTERNS: PatternConfig[] = [
     path: '/query-bus',
     label: 'Query Bus',
   },
+  {
+    path: '/transaction-script',
+    label: 'Transaction Script',
+  },
 ];
 
 function getPageTitle(pathname: string): string {
