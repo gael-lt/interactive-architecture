@@ -86,3 +86,10 @@
   color: var(--text-muted);
   font-style: italic;
 }
+
+.cyan { color: var(--cyan); }
+.violet { color: var(--violet); }
+.orange { color: var(--orange); }
+.green { color: var(--green); }
+.blue { color: var(--blue); }
+.yellow { color: var(--yellow); }

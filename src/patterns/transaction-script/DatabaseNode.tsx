@@ -56,7 +56,7 @@ export function DatabaseNode({data}: NodeProps<DatabaseNodeType>) {
                                 <tr key={item.id}>
                                     <td>{item.id}</td>
                                     <td>{item.shape}</td>
-                                    <td style={{color: `var(--${item.color})`}}>{item.color}</td>
+                                    <td className={styles[item.color]}>{item.color}</td>
                                 </tr>
                             ))}
                         </tbody>
