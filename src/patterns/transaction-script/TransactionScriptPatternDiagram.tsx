@@ -31,9 +31,12 @@ const createPattern: PatternConfig['createPattern'] = (context) => {
         {id: 'item-2', shape: 'triangle', color: 'violet'},
         {id: 'item-3', shape: 'circle', color: 'orange'},
     ];
+
+    context.autoResume = true;
     for (const item of initialItems) {
         void database.save(item);
     }
+    context.autoResume = false;
 
     return {
         components: [client, updateController, readController, database],

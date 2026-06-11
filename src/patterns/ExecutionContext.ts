@@ -9,12 +9,18 @@ export class ExecutionContext {
     private readonly listeners = new Set<() => void>();
     private pendingResolve: (() => void) | null = null;
 
+    public autoResume: boolean = false;
+
     public explain(
         nodeId: string,
         tooltip: ReactNode,
         detailedExplanation: ReactNode,
         isLast: boolean,
     ): Promise<void> {
+        if (this.autoResume) {
+            return Promise.resolve()
+        }
+
         if (this.state.pausedNodeId !== null) {
             throw new Error('ExecutionContext is already paused');
         }
