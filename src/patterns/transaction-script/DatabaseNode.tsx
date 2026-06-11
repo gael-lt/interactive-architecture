@@ -24,17 +24,17 @@ export function DatabaseNode({data}: NodeProps<DatabaseNodeType>) {
     return (
         <div className={styles.node}>
             <div className={styles.cylinderSection}>
-                <Handle type="target" position={Position.Left} style={{left: 8}}/>
+                <Handle type="target" position={Position.Left} style={{left: 4}}/>
                 <svg
                     className={styles.cylinder}
-                    viewBox="0 0 200 80"
+                    viewBox="0 0 80 140"
                     preserveAspectRatio="none"
                     aria-hidden="true"
                 >
-                    <path d="M 20 4 A 12 36 0 0 0 20 76" className={styles.cap} />
-                    <line x1="20" y1="4" x2="180" y2="4" className={styles.side} />
-                    <line x1="20" y1="76" x2="180" y2="76" className={styles.side} />
-                    <ellipse cx="180" cy="40" rx="12" ry="36" className={styles.cap} />
+                    <ellipse cx="40" cy="20" rx="36" ry="12" className={styles.cap} />
+                    <line x1="4" y1="20" x2="4" y2="120" className={styles.side} />
+                    <line x1="76" y1="20" x2="76" y2="120" className={styles.side} />
+                    <path d="M 4 120 A 36 12 0 0 0 76 120" className={styles.cap} />
                 </svg>
                 <div className={styles.label}>
                     <span className={styles.typeLabel}>DATABASE</span>
