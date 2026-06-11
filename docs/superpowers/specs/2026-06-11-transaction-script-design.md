@@ -102,12 +102,12 @@ React Flow edges (all `return: false` — simple arrows, no return edges):
 
 | File | Change |
 |------|--------|
-| `src/App.tsx` | Add route `*/transaction-script` |
-| `src/pages/` (or existing routing) | Add `TransactionScriptPage` component |
+| `src/App.tsx` | Add route `/transaction-script` → `TransactionScriptPage` |
+| `src/pages/TransactionScriptPage.tsx` | New page component, wraps `TransactionScriptPatternDiagram` |
 | `src/patterns/PatternComponentsColors.module.css` | Add `--transactionClient`, `--controller`, `--database` color variables |
 | `src/patterns/Explanation.module.css` | Add `.transactionClient`, `.controller`, `.database` class rules |
 | `src/patterns/PatternIntro.module.css` | Add intro CSS classes if needed |
-| `src/patterns/Layout.tsx` | Register `/transaction-script` in sidebar |
+| `src/components/Layout.tsx` | Add `Transaction Script` to `PATTERNS` sidebar array |
 
 ---
 
@@ -178,7 +178,7 @@ A vertical cylinder (hand-crafted SVG, same technique as `QueryBusNode`) with a 
 - The cylinder uses `--database-color` for its stroke and fill.
 - The table borders use `--database-color` at reduced opacity.
 - Table cells are small, monospace text. Shapes rendered as small geometric characters (■, ▲, ●, ⬡) alongside the text name.
-- Table updates immediately on `save()` via React re-render (the Database node receives `data` prop from the React Flow node).
+- Table updates immediately on `save()` via React re-render. The node receives the `Database` component instance as `data.model` (same mechanism as existing patterns), so it can read `data.model.items` for rendering.
 - The table is always visible — not a tooltip or conditional panel.
 
 ### 5.2 Client Node
