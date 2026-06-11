@@ -1,5 +1,5 @@
 import {Handle, type Node, type NodeProps, Position} from '@xyflow/react';
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import styles from './TransactionScriptClientNode.module.css';
 import {TransactionScriptClient} from './TransactionScriptClient.tsx';
 import {COLORS} from '../Color.ts';
@@ -18,11 +18,16 @@ export function TransactionScriptClientNode({data}: NodeProps<TransactionScriptC
     const [selectedShape, setSelectedShape] = useState('square');
     const [selectedColor, setSelectedColor] = useState('cyan');
 
+    useEffect(() => {
+        if (!confirmation) return;
+        const id = setTimeout(() => setConfirmation(false), 2000);
+        return () => clearTimeout(id);
+    }, [confirmation]);
+
     const handleUpdate = async () => {
         await data.model.updateItem(selectedId, selectedShape as typeof SHAPES[number], selectedColor as typeof COLORS[number]);
         setConfirmation(true);
         setLastResult(null);
-        setTimeout(() => setConfirmation(false), 2000);
     };
 
     const handleGetItem = async () => {
@@ -32,7 +37,6 @@ export function TransactionScriptClientNode({data}: NodeProps<TransactionScriptC
         } else {
             setLastResult({shape: 'not found', color: 'not found'});
         }
-        setConfirmation(false);
     };
 
     return (
@@ -98,14 +102,15 @@ export function TransactionScriptClientNode({data}: NodeProps<TransactionScriptC
                 </button>
             </div>
 
-            {lastResult !== null && (
-                <div className={styles.result}>
-                    <span className={styles.resultLabel}>Result:</span>
-                    <span className={styles.resultValue}>
-                        {lastResult.shape === 'not found' ? 'Not found' : `${lastResult.shape} / ${lastResult.color}`}
-                    </span>
-                </div>
-            )}
+            <div className={styles.result}>
+                <span className={styles.resultLabel}>Result:</span>
+                <span className={styles.resultValue}>
+                    {lastResult !== null
+                        ? (lastResult.shape === 'not found' ? 'Not found' : `${lastResult.shape} / ${lastResult.color}`)
+                        : 'No result'
+                    }
+                </span>
+            </div>
 
             {confirmation && (
                 <div className={styles.confirmation}>
