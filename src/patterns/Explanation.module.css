@@ -99,3 +99,33 @@
     padding: 1px 4px;
     border-radius: 2px;
 }
+
+.database {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--database-color);
+    background: var(--database-color-ghost);
+    padding: 1px 4px;
+    border-radius: 2px;
+}
+
+.controller {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--controller-color);
+    background: var(--controller-color-ghost);
+    padding: 1px 4px;
+    border-radius: 2px;
+}
+
+.transactionClient {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--transactionClient-color);
+    background: var(--transactionClient-color-ghost);
+    padding: 1px 4px;
+    border-radius: 2px;
+}

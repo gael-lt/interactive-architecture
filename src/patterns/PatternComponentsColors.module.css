@@ -38,4 +38,16 @@
     --queryHandler-color: var(--green);
     --queryHandler-color-rgb: var(--green-rgb);
     --queryHandler-color-ghost: var(--green-ghost);
+
+    --database-color: var(--green);
+    --database-color-rgb: var(--green-rgb);
+    --database-color-ghost: var(--green-ghost);
+
+    --controller-color: var(--violet);
+    --controller-color-rgb: var(--violet-rgb);
+    --controller-color-ghost: var(--violet-ghost);
+
+    --transactionClient-color: var(--cyan);
+    --transactionClient-color-rgb: var(--cyan-rgb);
+    --transactionClient-color-ghost: var(--cyan-ghost);
 }
