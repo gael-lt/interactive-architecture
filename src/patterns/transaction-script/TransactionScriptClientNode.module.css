@@ -1,0 +1,111 @@
+.node {
+  padding: 10px 12px;
+  border: 1px solid var(--transactionClient-color);
+  background: transparent;
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+}
+
+.typeLabel {
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.name {
+  font-size: 10px;
+  color: var(--transactionClient-color);
+  letter-spacing: 1px;
+}
+
+.selectors {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.selectLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9px;
+  color: var(--text-dim);
+}
+
+.select {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--transactionClient-color);
+  background: transparent;
+  border: 1px solid rgba(var(--transactionClient-color-rgb), 0.4);
+  padding: 2px 4px;
+  cursor: pointer;
+  min-width: 100px;
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--transactionClient-color);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.button {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--transactionClient-color);
+  background: transparent;
+  border: 1px solid rgba(var(--transactionClient-color-rgb), 0.5);
+  padding: 4px 8px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  text-align: left;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.button:hover {
+  background: rgba(var(--transactionClient-color-rgb), 0.08);
+  border-color: var(--transactionClient-color);
+}
+
+.result {
+  margin-top: 4px;
+  padding: 4px 6px;
+  border: 1px solid rgba(var(--transactionClient-color-rgb), 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resultLabel {
+  font-size: 8px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.resultValue {
+  font-size: 9px;
+  color: var(--transactionClient-color);
+}
+
+.confirmation {
+  margin-top: 4px;
+  padding: 4px 6px;
+  border: 1px solid rgba(var(--green-rgb), 0.3);
+}
+
+.confirmationValue {
+  font-size: 9px;
+  color: var(--green);
+}
