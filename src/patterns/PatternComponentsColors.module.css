@@ -39,9 +39,9 @@
     --queryHandler-color-rgb: var(--green-rgb);
     --queryHandler-color-ghost: var(--green-ghost);
 
-    --database-color: var(--green);
-    --database-color-rgb: var(--green-rgb);
-    --database-color-ghost: var(--green-ghost);
+    --database-color: var(--blue);
+    --database-color-rgb: var(--blue-rgb);
+    --database-color-ghost: var(--blue-ghost);
 
     --controller-color: var(--violet);
     --controller-color-rgb: var(--violet-rgb);
