@@ -1,5 +1,5 @@
 import {Handle, type Node, type NodeProps, Position} from '@xyflow/react';
-import {useEffect, useState} from 'react';
+import {useSyncExternalStore} from 'react';
 import styles from './DatabaseNode.module.css';
 import {Database} from './Database.tsx';
 
@@ -10,16 +10,10 @@ export type DatabaseNodeData = {
 type DatabaseNodeType = Node<DatabaseNodeData, 'Database'>;
 
 export function DatabaseNode({data}: NodeProps<DatabaseNodeType>) {
-    const [, setTick] = useState(0);
-
-    useEffect(() => {
-        const itemsChanged = () => {
-            setTick((t) => t + 1);
-        };
-        return data.model.subscribe(itemsChanged);
-    }, [data.model]);
-
-    const items = data.model.getAllItems();
+    const items = useSyncExternalStore(
+        (cb) => data.model.subscribe(cb),
+        () => data.model.getAllItems(),
+    );
 
     return (
         <div className={styles.node}>

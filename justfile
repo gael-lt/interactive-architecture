@@ -24,6 +24,10 @@ preview:
 test:
     npm run test
 
+# 🧪 Run e2e tests
+test-e2e:
+    npx playwright test
+
 # ✅ Run tests once (CI mode)
 test-ci:
     npm run test:ci
@@ -45,5 +49,5 @@ fmt:
     npm run fmt
 
 # 🛡️  Run all checks (build + typecheck + lint + tests) — use before committing
-check: build typecheck lint test-ci
+check: build typecheck lint test-ci test-e2e
     @echo "✅ All checks passed."

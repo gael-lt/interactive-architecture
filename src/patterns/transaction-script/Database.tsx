@@ -18,6 +18,7 @@ export class Database extends ArchitectureComponent {
     public componentName = () => Database.name;
     private readonly items = new Map<ItemId, ItemEntity>();
     private readonly listeners: ItemsChangedListener[] = [];
+    private snapshot: ItemEntity[] = [];
 
     constructor(context: ExecutionContext) {
         super(context);
@@ -46,6 +47,7 @@ export class Database extends ArchitectureComponent {
             false,
         );
         this.items.set(item.id, item);
+        this.snapshot = [];
         this.notify();
     }
 
@@ -64,7 +66,10 @@ export class Database extends ArchitectureComponent {
     }
 
     getAllItems(): ItemEntity[] {
-        return Array.from(this.items.values());
+        if (this.snapshot.length === 0) {
+            this.snapshot = Array.from(this.items.values());
+        }
+        return this.snapshot;
     }
 
     private getSaveTooltip(item: ItemEntity): ReactNode {
