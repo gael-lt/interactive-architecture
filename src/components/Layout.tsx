@@ -8,6 +8,10 @@ type PatternConfig = {
 
 const PATTERNS: PatternConfig[] = [
   {
+    path: '/transaction-script',
+    label: 'Transaction Script',
+  },
+  {
     path: '/command-bus',
     label: 'Command Bus',
   },
@@ -18,10 +22,6 @@ const PATTERNS: PatternConfig[] = [
   {
     path: '/query-bus',
     label: 'Query Bus',
-  },
-  {
-    path: '/transaction-script',
-    label: 'Transaction Script',
   },
 ];
 
