@@ -7,11 +7,7 @@ import {TransactionScriptClient} from "./TransactionScriptClient.tsx";
 
 function autoResumingContext(): ExecutionContext {
     const context = new ExecutionContext();
-    context.subscribe(() => {
-        if (context.getState().pausedNodeId !== null) {
-            context.resume();
-        }
-    });
+    context.autoResume = true;
     return context;
 }
 
