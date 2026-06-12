@@ -1,4 +1,4 @@
-import {describe, expect, it, vi} from 'vitest';
+import {describe, expect, it} from 'vitest';
 import {ExecutionContext} from './ExecutionContext.ts';
 
 describe('ExecutionContext', () => {
@@ -61,24 +61,26 @@ describe('ExecutionContext', () => {
 
     it('notifies subscribers on explain and on resume', () => {
         const context = new ExecutionContext();
-        const listener = vi.fn();
+        let callCount = 0;
+        const listener = () => { callCount++; };
         context.subscribe(listener);
 
         context.explain('client', 'first', null, false);
         context.resume();
 
-        expect(listener).toHaveBeenCalledTimes(2);
+        expect(callCount).toBe(2);
     });
 
     it('stops notifying after unsubscribe', () => {
         const context = new ExecutionContext();
-        const listener = vi.fn();
+        let called = false;
+        const listener = () => { called = true; };
         const unsubscribe = context.subscribe(listener);
 
         unsubscribe();
         context.explain('client', 'first', null, false);
 
-        expect(listener).not.toHaveBeenCalled();
+        expect(called).toBe(false);
     });
 
     it('throws when explain is called while already paused', () => {

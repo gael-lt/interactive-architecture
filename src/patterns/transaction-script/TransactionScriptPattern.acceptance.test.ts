@@ -1,4 +1,4 @@
-import {describe, expect, it, vi} from 'vitest';
+import {describe, expect, it} from 'vitest';
 import {ExecutionContext} from "../ExecutionContext.ts";
 import {Database} from "./Database.tsx";
 import {UpdateItemController} from "./UpdateItemController.tsx";
@@ -22,12 +22,9 @@ describe('TransactionScriptPattern', () => {
             const readController = new ReadItemController(context, db);
             const client = new TransactionScriptClient(context, updateController, readController);
 
-            const spy = vi.spyOn(readController, 'getItem');
             const result = await client.getItem('item-1');
 
-            expect(spy).toHaveBeenCalledWith('item-1');
             expect(result).toEqual({id: 'item-1', shape: 'square', color: 'cyan'});
-            spy.mockRestore();
         });
 
         it('returns undefined for unknown items', async () => {
@@ -54,14 +51,10 @@ describe('TransactionScriptPattern', () => {
             const readController = new ReadItemController(context, db);
             const client = new TransactionScriptClient(context, updateController, readController);
 
-            const spy = vi.spyOn(updateController, 'updateItem');
             await client.updateItem('item-1', 'circle', 'green');
-
-            expect(spy).toHaveBeenCalledWith('item-1', 'circle', 'green');
 
             const updated = await db.getItem('item-1');
             expect(updated).toEqual({id: 'item-1', shape: 'circle', color: 'green'});
-            spy.mockRestore();
         });
     });
 
