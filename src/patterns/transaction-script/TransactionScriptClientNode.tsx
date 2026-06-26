@@ -4,6 +4,10 @@ import styles from './TransactionScriptClientNode.module.css';
 import {TransactionScriptClient} from './TransactionScriptClient.tsx';
 import {COLORS} from '../Color.ts';
 import {SHAPES} from '../Shape.ts';
+import {ColorPicker} from './ColorPicker';
+import type {Color} from '../Color.ts';
+import {ShapePicker} from './ShapePicker';
+import type {Shape} from '../Shape.ts';
 
 export type TransactionScriptClientNodeData = {
     model: TransactionScriptClient;
@@ -63,28 +67,18 @@ export function TransactionScriptClientNode({data}: NodeProps<TransactionScriptC
 
                 <label className={styles.selectLabel}>
                     Shape:
-                    <select
-                        className={styles.select}
-                        value={selectedShape}
-                        onChange={(e) => setSelectedShape(e.target.value)}
-                    >
-                        {SHAPES.map((shape) => (
-                            <option key={shape} value={shape}>{shape}</option>
-                        ))}
-                    </select>
+                    <ShapePicker
+                        value={selectedShape as Shape}
+                        onChange={setSelectedShape}
+                    />
                 </label>
 
                 <label className={styles.selectLabel}>
                     Color:
-                    <select
-                        className={styles.select}
-                        value={selectedColor}
-                        onChange={(e) => setSelectedColor(e.target.value)}
-                    >
-                        {COLORS.map((color) => (
-                            <option key={color} value={color}>{color}</option>
-                        ))}
-                    </select>
+                    <ColorPicker
+                        value={selectedColor as Color}
+                        onChange={setSelectedColor}
+                    />
                 </label>
 
                 <button

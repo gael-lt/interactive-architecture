@@ -1,0 +1,62 @@
+import { describe, expect, it, afterEach } from 'vitest';
+import { render, screen, cleanup } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { ColorPicker } from './ColorPicker';
+import { COLORS, type Color } from '../Color';
+
+describe('ColorPicker', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it('renders one button for every color', () => {
+    render(<ColorPicker value="cyan" onChange={() => undefined} />);
+
+    COLORS.forEach((color) => {
+      expect(screen.getByRole('option', { name: color })).toBeInTheDocument();
+    });
+  });
+
+  it('calls onChange with the clicked color', async () => {
+    const calls: Color[] = [];
+    const user = userEvent.setup();
+    render(
+      <ColorPicker value="cyan" onChange={(color) => calls.push(color)} />,
+    );
+
+    await user.click(screen.getByRole('option', { name: 'green' }));
+
+    expect(calls).toEqual(['green']);
+  });
+
+  it('does not call onChange when the already-selected color is clicked', async () => {
+    const calls: Color[] = [];
+    const user = userEvent.setup();
+    render(
+      <ColorPicker value="cyan" onChange={(color) => calls.push(color)} />,
+    );
+
+    await user.click(screen.getByRole('option', { name: 'cyan' }));
+
+    expect(calls).toEqual([]);
+  });
+
+  it.each(COLORS)(
+    'exposes the selected state of %s as a data attribute',
+    (color: Color) => {
+      render(<ColorPicker value={color} onChange={() => undefined} />);
+
+      const button = screen.getByRole('option', { name: color });
+      expect(button).toHaveAttribute('data-selected', 'true');
+    },
+  );
+
+  it('exposes unselected state as a data attribute for non-selected colors', () => {
+    render(<ColorPicker value="cyan" onChange={() => undefined} />);
+
+    COLORS.filter((color) => color !== 'cyan').forEach((color) => {
+      const button = screen.getByRole('option', { name: color });
+      expect(button).toHaveAttribute('data-selected', 'false');
+    });
+  });
+});

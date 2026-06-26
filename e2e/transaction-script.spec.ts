@@ -14,8 +14,8 @@ test.describe('Transaction Script Pattern', () => {
 
     // Change values to circle / orange
     await page.locator('select >> nth=0').selectOption('item-1');
-    await page.locator('select >> nth=1').selectOption('circle');
-    await page.locator('select >> nth=2').selectOption('orange');
+    await page.locator('button[aria-label="circle"]').click();
+    await page.locator('button[aria-label="orange"]').click();
 
     // Click Update and step through all Next/End buttons
     await page.locator('button:has-text("Update Shape & Color")').click();
