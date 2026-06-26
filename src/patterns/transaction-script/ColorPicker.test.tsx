@@ -10,7 +10,7 @@ describe('ColorPicker', () => {
   });
 
   it('renders one button for every color', () => {
-    render(<ColorPicker value="cyan" onChange={() => undefined} />);
+    render(<ColorPicker value="teal" onChange={() => undefined} />);
 
     COLORS.forEach((color) => {
       expect(screen.getByRole('option', { name: color })).toBeInTheDocument();
@@ -21,22 +21,22 @@ describe('ColorPicker', () => {
     const calls: Color[] = [];
     const user = userEvent.setup();
     render(
-      <ColorPicker value="cyan" onChange={(color) => calls.push(color)} />,
+      <ColorPicker value="teal" onChange={(color) => calls.push(color)} />,
     );
 
-    await user.click(screen.getByRole('option', { name: 'green' }));
+    await user.click(screen.getByRole('option', { name: 'emerald' }));
 
-    expect(calls).toEqual(['green']);
+    expect(calls).toEqual(['emerald']);
   });
 
   it('does not call onChange when the already-selected color is clicked', async () => {
     const calls: Color[] = [];
     const user = userEvent.setup();
     render(
-      <ColorPicker value="cyan" onChange={(color) => calls.push(color)} />,
+      <ColorPicker value="teal" onChange={(color) => calls.push(color)} />,
     );
 
-    await user.click(screen.getByRole('option', { name: 'cyan' }));
+    await user.click(screen.getByRole('option', { name: 'teal' }));
 
     expect(calls).toEqual([]);
   });
@@ -52,9 +52,9 @@ describe('ColorPicker', () => {
   );
 
   it('exposes unselected state as a data attribute for non-selected colors', () => {
-    render(<ColorPicker value="cyan" onChange={() => undefined} />);
+    render(<ColorPicker value="teal" onChange={() => undefined} />);
 
-    COLORS.filter((color) => color !== 'cyan').forEach((color) => {
+    COLORS.filter((color) => color !== 'teal').forEach((color) => {
       const button = screen.getByRole('option', { name: color });
       expect(button).toHaveAttribute('data-selected', 'false');
     });

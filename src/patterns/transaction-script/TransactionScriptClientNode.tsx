@@ -21,7 +21,7 @@ export function TransactionScriptClientNode({data}: NodeProps<TransactionScriptC
     const [lastResult, setLastResult] = useState<{shape: string; color: string} | null>(null);
     const [updateItemId, setUpdateItemId] = useState('item-1');
     const [selectedShape, setSelectedShape] = useState('square');
-    const [selectedColor, setSelectedColor] = useState('cyan');
+    const [selectedColor, setSelectedColor] = useState('teal');
     const [readItemId, setReadItemId] = useState('item-1');
 
     const handleUpdate = async () => {

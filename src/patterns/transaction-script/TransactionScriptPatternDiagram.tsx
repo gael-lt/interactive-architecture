@@ -26,10 +26,10 @@ const createPattern: PatternConfig['createPattern'] = (context) => {
     const client = new TransactionScriptClient(context, updateController, readController);
 
     // Seed the database with initial items by calling save()
-    const initialItems: Array<{id: string; shape: 'square' | 'triangle' | 'circle'; color: 'cyan' | 'violet' | 'orange'}> = [
-        {id: 'item-1', shape: 'square', color: 'cyan'},
-        {id: 'item-2', shape: 'triangle', color: 'violet'},
-        {id: 'item-3', shape: 'circle', color: 'orange'},
+    const initialItems: Array<{id: string; shape: 'square' | 'triangle' | 'circle'; color: 'teal' | 'indigo' | 'rose'}> = [
+        {id: 'item-1', shape: 'square', color: 'teal'},
+        {id: 'item-2', shape: 'triangle', color: 'indigo'},
+        {id: 'item-3', shape: 'circle', color: 'rose'},
     ];
 
     context.autoResume = true;

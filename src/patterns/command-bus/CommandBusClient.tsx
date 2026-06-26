@@ -44,7 +44,7 @@ export class CommandBusClient extends ArchitectureComponent {
     }
 
     async onChangeColor(): Promise<void> {
-        const changeColor = new ChangeColor('item-1', 'cyan');
+        const changeColor = new ChangeColor('item-1', 'teal');
         await this.explain(
             this.getTooltip(changeColor),
             this.getDetailedExplanation(changeColor),

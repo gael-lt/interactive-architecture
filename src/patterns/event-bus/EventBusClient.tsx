@@ -27,7 +27,7 @@ export class EventBusClient extends ArchitectureComponent {
     }
 
     async onColorHasChanged(): Promise<void> {
-        const colorHasChanged = new ColorHasChanged('item-1', 'cyan');
+        const colorHasChanged = new ColorHasChanged('item-1', 'teal');
         await this.explain(
             this.getTooltip(colorHasChanged),
             this.getDetailedExplanation(colorHasChanged),

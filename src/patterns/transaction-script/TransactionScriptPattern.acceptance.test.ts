@@ -16,7 +16,7 @@ describe('TransactionScriptPattern', () => {
         it('the ReadItemController is called and returns the item', async () => {
             const context = autoResumingContext();
             const db = new Database(context);
-            await db.save({id: 'item-1', shape: 'square', color: 'cyan'});
+            await db.save({id: 'item-1', shape: 'square', color: 'teal'});
 
             const updateController = new UpdateItemController(context, db);
             const readController = new ReadItemController(context, db);
@@ -24,7 +24,7 @@ describe('TransactionScriptPattern', () => {
 
             const result = await client.getItem('item-1');
 
-            expect(result).toEqual({id: 'item-1', shape: 'square', color: 'cyan'});
+            expect(result).toEqual({id: 'item-1', shape: 'square', color: 'teal'});
         });
 
         it('returns undefined for unknown items', async () => {
@@ -45,16 +45,16 @@ describe('TransactionScriptPattern', () => {
         it('the UpdateItemController is called and persists the change', async () => {
             const context = autoResumingContext();
             const db = new Database(context);
-            await db.save({id: 'item-1', shape: 'square', color: 'cyan'});
+            await db.save({id: 'item-1', shape: 'square', color: 'teal'});
 
             const updateController = new UpdateItemController(context, db);
             const readController = new ReadItemController(context, db);
             const client = new TransactionScriptClient(context, updateController, readController);
 
-            await client.updateItem('item-1', 'circle', 'green');
+            await client.updateItem('item-1', 'circle', 'emerald');
 
             const updated = await db.getItem('item-1');
-            expect(updated).toEqual({id: 'item-1', shape: 'circle', color: 'green'});
+            expect(updated).toEqual({id: 'item-1', shape: 'circle', color: 'emerald'});
         });
     });
 
@@ -63,11 +63,11 @@ describe('TransactionScriptPattern', () => {
             const context = autoResumingContext();
             const db = new Database(context);
 
-            await db.save({id: 'item-1', shape: 'square', color: 'cyan'});
-            await db.save({id: 'item-2', shape: 'triangle', color: 'violet'});
+            await db.save({id: 'item-1', shape: 'square', color: 'teal'});
+            await db.save({id: 'item-2', shape: 'triangle', color: 'indigo'});
 
             expect(db.getAllItems()).toHaveLength(2);
-            expect(await db.getItem('item-2')).toEqual({id: 'item-2', shape: 'triangle', color: 'violet'});
+            expect(await db.getItem('item-2')).toEqual({id: 'item-2', shape: 'triangle', color: 'indigo'});
         });
     });
 });

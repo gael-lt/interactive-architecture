@@ -37,7 +37,7 @@ function buildEdges(edges: PatternEdgeDescriptor[]): Edge<DiagramEdge>[] {
     id: `${edge.source.componentName()}-to-${edge.target.componentName()}`,
     source: edge.source.componentName(),
     target: edge.target.componentName(),
-    data: {color: 'white'},
+    data: {color: 'grey'},
   }));
 }
 

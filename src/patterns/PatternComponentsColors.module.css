@@ -1,53 +1,53 @@
 :root {
-    --client-color: var(--cyan);
-    --client-color-rgb: var(--cyan-rgb);
-    --client-color-ghost: var(--cyan-ghost);
+    --client-color: var(--grey);
+    --client-color-rgb: var(--grey-rgb);
+    --client-color-ghost: var(--grey-ghost);
 
-    --command-color: var(--blue);
-    --command-color-rgb: var(--blue-rgb);
-    --command-color-ghost: var(--blue-ghost);
+    --command-color: var(--sky);
+    --command-color-rgb: var(--sky-rgb);
+    --command-color-ghost: var(--sky-ghost);
 
-    --commandBus-color: var(--violet);
-    --commandBus-color-rgb: var(--violet-rgb);
-    --commandBus-color-ghost: var(--violet-ghost);
+    --commandBus-color: var(--indigo);
+    --commandBus-color-rgb: var(--indigo-rgb);
+    --commandBus-color-ghost: var(--indigo-ghost);
 
-    --commandHandler-color: var(--blue);
-    --commandHandler-color-rgb: var(--blue-rgb);
-    --commandHandler-color-ghost: var(--blue-ghost);
+    --commandHandler-color: var(--sky);
+    --commandHandler-color-rgb: var(--sky-rgb);
+    --commandHandler-color-ghost: var(--sky-ghost);
 
-    --event-color: var(--orange);
-    --event-color-rgb: var(--orange-rgb);
-    --event-color-ghost: var(--orange-ghost);
+    --event-color: var(--amber);
+    --event-color-rgb: var(--amber-rgb);
+    --event-color-ghost: var(--amber-ghost);
 
-    --eventBus-color: var(--violet);
-    --eventBus-color-rgb: var(--violet-rgb);
-    --eventBus-color-ghost: var(--violet-ghost);
+    --eventBus-color: var(--indigo);
+    --eventBus-color-rgb: var(--indigo-rgb);
+    --eventBus-color-ghost: var(--indigo-ghost);
 
-    --eventHandler-color: var(--orange);
-    --eventHandler-color-rgb: var(--orange-rgb);
-    --eventHandler-color-ghost: var(--orange-ghost);
+    --eventHandler-color: var(--amber);
+    --eventHandler-color-rgb: var(--amber-rgb);
+    --eventHandler-color-ghost: var(--amber-ghost);
 
-    --queryBus-color: var(--violet);
-    --queryBus-color-rgb: var(--violet-rgb);
-    --queryBus-color-ghost: var(--violet-ghost);
+    --queryBus-color: var(--indigo);
+    --queryBus-color-rgb: var(--indigo-rgb);
+    --queryBus-color-ghost: var(--indigo-ghost);
 
-    --query-color: var(--green);
-    --query-color-rgb: var(--green-rgb);
-    --query-color-ghost: var(--green-ghost);
+    --query-color: var(--emerald);
+    --query-color-rgb: var(--emerald-rgb);
+    --query-color-ghost: var(--emerald-ghost);
 
-    --queryHandler-color: var(--green);
-    --queryHandler-color-rgb: var(--green-rgb);
-    --queryHandler-color-ghost: var(--green-ghost);
+    --queryHandler-color: var(--emerald);
+    --queryHandler-color-rgb: var(--emerald-rgb);
+    --queryHandler-color-ghost: var(--emerald-ghost);
 
-    --database-color: var(--blue);
-    --database-color-rgb: var(--blue-rgb);
-    --database-color-ghost: var(--blue-ghost);
+    --database-color: var(--sky);
+    --database-color-rgb: var(--sky-rgb);
+    --database-color-ghost: var(--sky-ghost);
 
-    --controller-color: var(--violet);
-    --controller-color-rgb: var(--violet-rgb);
-    --controller-color-ghost: var(--violet-ghost);
+    --controller-color: var(--indigo);
+    --controller-color-rgb: var(--indigo-rgb);
+    --controller-color-ghost: var(--indigo-ghost);
 
-    --transactionClient-color: var(--cyan);
-    --transactionClient-color-rgb: var(--cyan-rgb);
-    --transactionClient-color-ghost: var(--cyan-ghost);
+    --transactionClient-color: var(--grey);
+    --transactionClient-color-rgb: var(--grey-rgb);
+    --transactionClient-color-ghost: var(--grey-ghost);
 }

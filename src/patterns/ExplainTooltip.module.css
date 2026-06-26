@@ -47,7 +47,7 @@
   align-self: flex-end;
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--cyan);
+  color: var(--teal);
   background: transparent;
   border: 1px solid var(--border-dim);
   padding: 3px 10px;
@@ -57,5 +57,5 @@
 }
 
 .button:hover {
-  background: var(--cyan-ghost);
+  background: var(--teal-ghost);
 }

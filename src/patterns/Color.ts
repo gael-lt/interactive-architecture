@@ -1,3 +1,3 @@
-export type Color = 'cyan' | 'violet' | 'orange' | 'green' | 'blue' | 'yellow'
+export type Color = 'teal' | 'indigo' | 'rose' | 'emerald' | 'sky' | 'amber'
 
-export const COLORS: Color[] = ['cyan', 'violet', 'orange', 'green', 'blue', 'yellow']
+export const COLORS: Color[] = ['teal', 'indigo', 'rose', 'emerald', 'sky', 'amber']
