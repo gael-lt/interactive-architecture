@@ -19,6 +19,7 @@ export class Database extends ArchitectureComponent {
     private readonly items = new Map<ItemId, ItemEntity>();
     private readonly listeners: ItemsChangedListener[] = [];
     private snapshot: ItemEntity[] = [];
+    private snapshotValid = false;
 
     constructor(context: ExecutionContext) {
         super(context);
@@ -47,7 +48,7 @@ export class Database extends ArchitectureComponent {
             false,
         );
         this.items.set(item.id, item);
-        this.snapshot = [];
+        this.snapshotValid = false;
         this.notify();
     }
 
@@ -66,8 +67,9 @@ export class Database extends ArchitectureComponent {
     }
 
     getAllItems(): ItemEntity[] {
-        if (this.snapshot.length === 0) {
+        if (!this.snapshotValid) {
             this.snapshot = Array.from(this.items.values());
+            this.snapshotValid = true;
         }
         return this.snapshot;
     }
