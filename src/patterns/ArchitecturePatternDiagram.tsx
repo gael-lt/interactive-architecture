@@ -1,13 +1,12 @@
 import {type NodeTypes, type Edge, type Node, ReactFlow, ReactFlowProvider} from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import {type DiagramEdge, useAnimatedEdge} from './DiagramEdge.ts';
 import {useElkLayout} from '../components/useElkLayout.ts';
 import {ExecutionContext} from './ExecutionContext.ts';
 import {ArchitectureComponent} from './ArchitectureComponent.ts';
 import {ExplainTooltip} from './ExplainTooltip.tsx';
 import {DetailPanel} from './DetailPanel.tsx';
 import styles from './PatternDiagram.module.css';
-import {type ReactNode, useMemo, useState, useSyncExternalStore} from "react";
+import {type ReactNode, useMemo, useState} from "react";
 
 export type PatternEdgeDescriptor = {
   source: ArchitectureComponent;
@@ -32,12 +31,12 @@ function buildNodes(components: ArchitectureComponent[]): Node<{model: Architect
   }));
 }
 
-function buildEdges(edges: PatternEdgeDescriptor[]): Edge<DiagramEdge>[] {
+function buildEdges(edges: PatternEdgeDescriptor[]): Edge[] {
   return edges.map((edge) => ({
     id: `${edge.source.componentName()}-to-${edge.target.componentName()}`,
     source: edge.source.componentName(),
     target: edge.target.componentName(),
-    data: {color: 'grey'},
+    style: {strokeDasharray: '5 5', stroke: 'var(--grey)'},
   }));
 }
 
@@ -53,8 +52,6 @@ function Inner({config}: {config: PatternConfig}) {
   }, [config]);
 
   const {nodes, edges, onNodesChange, onEdgesChange, laidOut} = useElkLayout(initialNodes, initialEdges);
-  const {pausedNodeId} = useSyncExternalStore(context.subscribe, context.getState);
-  const animatedEdges = useAnimatedEdge(edges as Edge<DiagramEdge>[], pausedNodeId);
 
   const [collapsed, setCollapsed] = useState(false);
   const toggleCollapsed = () => setCollapsed((value) => !value);
@@ -64,7 +61,7 @@ function Inner({config}: {config: PatternConfig}) {
       <div className={styles.diagramPane}>
         <ReactFlow
           nodes={nodes}
-          edges={animatedEdges}
+          edges={edges}
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           nodeTypes={config.nodeTypes}
