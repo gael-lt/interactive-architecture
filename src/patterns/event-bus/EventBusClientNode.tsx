@@ -1,35 +1,38 @@
-import {Handle, type Node, type NodeProps, Position} from '@xyflow/react';
-import styles from './EventBusClientNode.module.css';
-import {EventBusClient} from './EventBusClient.tsx';
+import { Handle, type Node, type NodeProps, Position } from '@xyflow/react'
+import styles from './EventBusClientNode.module.css'
 
 export type EventBusClientNodeData = {
-  model: EventBusClient;
-};
+  onShapeHasChanged: () => void
+  onColorHasChanged: () => void
+  disabled: boolean
+}
 
-type EventBusClientNodeType = Node<EventBusClientNodeData, 'EventBusClient'>;
+type EventBusClientNodeType = Node<EventBusClientNodeData, 'EventBusClient'>
 
-export function EventBusClientNode({data}: NodeProps<EventBusClientNodeType>) {
+export function EventBusClientNode({ data }: NodeProps<EventBusClientNodeType>) {
   return (
     <div className={styles.node}>
-      <span className={styles.typeLabel}>CLIENT</span>
-      <span className={styles.name}>dispatch(command)</span>
+      <span className={styles.typeLabel}>PUBLISHER</span>
+      <span className={styles.name}>publish(event)</span>
       <div className={styles.actions}>
         <button
           type="button"
           className={styles.button}
-          onClick={() => { void data.model.onShapeHasChanged(); }}
+          onClick={data.onShapeHasChanged}
+          disabled={data.disabled}
         >
           Shape has changed
         </button>
         <button
           type="button"
           className={styles.button}
-          onClick={() => data.model.onColorHasChanged()}
+          onClick={data.onColorHasChanged}
+          disabled={data.disabled}
         >
           Color has changed
         </button>
       </div>
-      <Handle type="source" position={Position.Right}/>
+      <Handle type="source" position={Position.Right} />
     </div>
-  );
+  )
 }

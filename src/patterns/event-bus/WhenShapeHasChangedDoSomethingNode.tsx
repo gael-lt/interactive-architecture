@@ -1,20 +1,12 @@
-import {Handle, type Node, type NodeProps, Position} from '@xyflow/react';
-import styles from './WhenShapeHasChangedDoSomethingNode.module.css';
-import {WhenShapeHasChangedDoSomething} from './WhenShapeHasChangedDoSomething.tsx';
+import { Handle, Position } from '@xyflow/react'
+import styles from './WhenShapeHasChangedDoSomethingNode.module.css'
 
-export type WhenShapeHasChangedDoSomethingNodeData = {
-  model: WhenShapeHasChangedDoSomething;
-};
-
-type WhenShapeHasChangedDoSomethingNodeType = Node<WhenShapeHasChangedDoSomethingNodeData, 'WhenShapeHasChangedDoSomething'>;
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function WhenShapeHasChangedDoSomethingNode(_props: NodeProps<WhenShapeHasChangedDoSomethingNodeType>) {
+export function WhenShapeHasChangedDoSomethingNode() {
   return (
     <div className={styles.node}>
-      <Handle type="target" position={Position.Left}/>
-      <span className={styles.typeLabel}>HANDLER</span>
-      <span className={styles.name}>WhenShapeHasChangedDoSomethingNode</span>
+      <Handle type="target" position={Position.Left} />
+      <span className={styles.typeLabel}>SUBSCRIBER</span>
+      <span className={styles.name}>WhenShapeHasChangedDoSomething</span>
     </div>
-  );
+  )
 }

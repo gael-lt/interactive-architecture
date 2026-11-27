@@ -1,20 +1,26 @@
+import type { EventBusFact } from '../../domain/event-bus/types.ts'
 import {
   ArchitecturePatternDiagram,
   type PatternConfig,
-  type PatternEdgeDescriptor
-} from '../ArchitecturePatternDiagram.tsx';
-import {EventBus} from './EventBus.tsx';
-import {EventBusClient} from './EventBusClient.tsx';
-import {EventBusClientNode} from './EventBusClientNode.tsx';
-import {EventBusNode} from './EventBusNode.tsx';
-import {WhenColorHasChangedDoSomething} from './WhenColorHasChangedDoSomething.tsx';
-import {WhenColorHasChangedDoSomethingNode} from './WhenColorHasChangedDoSomethingNode.tsx';
-import {WhenShapeHasChangedDoSomething} from './WhenShapeHasChangedDoSomething.tsx';
-import {WhenShapeHasChangedDoSomethingNode} from './WhenShapeHasChangedDoSomethingNode.tsx';
-import {WhenShapeHasChangedDoSomethingElse} from './WhenShapeHasChangedDoSomethingElse.tsx';
-import {WhenShapeHasChangedDoSomethingElseNode} from './WhenShapeHasChangedDoSomethingElseNode.tsx';
-import {eventPatternIntro} from './EventBusPatternIntro.tsx';
-import type {ArchitectureComponent} from "../ArchitectureComponent.ts";
+} from '../../visualization/ArchitecturePatternDiagram.tsx'
+import { EventBusClientNode } from './EventBusClientNode.tsx'
+import { EventBusNode } from './EventBusNode.tsx'
+import { eventPatternIntro } from './EventBusPatternIntro.tsx'
+import {
+  eventBusActions,
+  eventBusDefinition,
+  getEventBusExplanation,
+} from './index.ts'
+import {
+  eventBusComponentIds,
+  type EventBusEvent,
+  type EventBusGraph,
+  type EventBusSceneState,
+  type EventBusSnapshot,
+} from './types.ts'
+import { WhenColorHasChangedDoSomethingNode } from './WhenColorHasChangedDoSomethingNode.tsx'
+import { WhenShapeHasChangedDoSomethingElseNode } from './WhenShapeHasChangedDoSomethingElseNode.tsx'
+import { WhenShapeHasChangedDoSomethingNode } from './WhenShapeHasChangedDoSomethingNode.tsx'
 
 const nodeTypes = {
   EventBusClient: EventBusClientNode,
@@ -22,41 +28,32 @@ const nodeTypes = {
   WhenColorHasChangedDoSomething: WhenColorHasChangedDoSomethingNode,
   WhenShapeHasChangedDoSomething: WhenShapeHasChangedDoSomethingNode,
   WhenShapeHasChangedDoSomethingElse: WhenShapeHasChangedDoSomethingElseNode,
-};
+}
 
-const createPattern: PatternConfig['createPattern'] = (context) => {
-  const eventBus = new EventBus(context);
-  const whenColorHasChangedDoSomething = new WhenColorHasChangedDoSomething(context);
-  eventBus.register(whenColorHasChangedDoSomething);
-  const whenShapeHasChangedDoSomething = new WhenShapeHasChangedDoSomething(context);
-  eventBus.register(whenShapeHasChangedDoSomething);
-  const whenShapeHasChangedDoSomethingElse = new WhenShapeHasChangedDoSomethingElse(context);
-  eventBus.register(whenShapeHasChangedDoSomethingElse);
-  const client = new EventBusClient(context, eventBus);
-
-  return {
-    components: [
-      client,
-      eventBus,
-      whenColorHasChangedDoSomething,
-      whenShapeHasChangedDoSomething,
-      whenShapeHasChangedDoSomethingElse,
-    ] as ArchitectureComponent[],
-    edges: [
-      {source: client, target: eventBus},
-      {source: eventBus, target: whenShapeHasChangedDoSomething},
-      {source: eventBus, target: whenShapeHasChangedDoSomethingElse},
-      {source: eventBus, target: whenColorHasChangedDoSomething},
-    ] as PatternEdgeDescriptor[],
-  };
-};
-
-const config: PatternConfig = {
+const config: PatternConfig<
+  EventBusGraph,
+  EventBusFact,
+  EventBusEvent,
+  EventBusSnapshot,
+  EventBusSceneState
+> = {
+  definition: eventBusDefinition,
   nodeTypes,
-  createPattern,
   intro: eventPatternIntro,
-};
+  getExplanation: getEventBusExplanation,
+  getNodeData(componentId, { canStartAction, startAction }) {
+    if (componentId !== eventBusComponentIds.client) {
+      return {}
+    }
+
+    return {
+      disabled: !canStartAction,
+      onShapeHasChanged: () => startAction(eventBusActions.shapeHasChanged),
+      onColorHasChanged: () => startAction(eventBusActions.colorHasChanged),
+    }
+  },
+}
 
 export function EventBusPatternDiagram() {
-  return <ArchitecturePatternDiagram config={config} />;
+  return <ArchitecturePatternDiagram config={config} />
 }

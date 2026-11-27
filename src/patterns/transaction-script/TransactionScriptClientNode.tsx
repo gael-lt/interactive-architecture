@@ -1,128 +1,118 @@
-import {Handle, type Node, type NodeProps, Position} from '@xyflow/react';
-import {useState} from 'react';
-import styles from './TransactionScriptClientNode.module.css';
-import {TransactionScriptClient} from './TransactionScriptClient.tsx';
-import {COLORS} from '../Color.ts';
-import {SHAPES} from '../Shape.ts';
-import {ColorPicker} from './ColorPicker';
-import type {Color} from '../Color.ts';
-import {ShapePicker} from './ShapePicker';
-import type {Shape} from '../Shape.ts';
+import { Handle, type Node, type NodeProps, Position } from '@xyflow/react'
+import { useState } from 'react'
+import { ColorPicker } from '../../components/ColorPicker.tsx'
+import { ShapePicker } from '../../components/ShapePicker.tsx'
+import type { Color } from '../../domain/shared/Color.ts'
+import type { Shape } from '../../domain/shared/Shape.ts'
+import styles from './TransactionScriptClientNode.module.css'
+import type { TransactionScriptResult } from './types.ts'
 
 export type TransactionScriptClientNodeData = {
-    model: TransactionScriptClient;
-};
+  onUpdate: (id: string, shape: Shape, color: Color) => void
+  onRead: (id: string) => void
+  disabled: boolean
+  lastResult: TransactionScriptResult | null
+}
 
-type TransactionScriptClientNodeType = Node<TransactionScriptClientNodeData, 'TransactionScriptClient'>;
+type TransactionScriptClientNodeType = Node<
+  TransactionScriptClientNodeData,
+  'TransactionScriptClient'
+>
 
-const ITEMS = ['item-1', 'item-2', 'item-3'] as const;
+const ITEM_IDS = ['item-1', 'item-2', 'item-3'] as const
 
-export function TransactionScriptClientNode({data}: NodeProps<TransactionScriptClientNodeType>) {
-    const [lastResult, setLastResult] = useState<{shape: string; color: string} | null>(null);
-    const [updateItemId, setUpdateItemId] = useState('item-1');
-    const [selectedShape, setSelectedShape] = useState('square');
-    const [selectedColor, setSelectedColor] = useState('teal');
-    const [readItemId, setReadItemId] = useState('item-1');
+export function TransactionScriptClientNode({
+  data,
+}: NodeProps<TransactionScriptClientNodeType>) {
+  const [updateItemId, setUpdateItemId] = useState('item-1')
+  const [selectedShape, setSelectedShape] = useState<Shape>('square')
+  const [selectedColor, setSelectedColor] = useState<Color>('teal')
+  const [readItemId, setReadItemId] = useState('item-1')
 
-    const handleUpdate = async () => {
-        await data.model.updateItem(
-            updateItemId,
-            selectedShape as typeof SHAPES[number],
-            selectedColor as typeof COLORS[number],
-        );
-        setLastResult(null);
-    };
+  return (
+    <div className={styles.node}>
+      <span className={styles.typeLabel}>CLIENT</span>
+      <span className={styles.name}>TransactionScriptClient</span>
 
-    const handleGetItem = async () => {
-        const result = await data.model.getItem(readItemId);
-        if (result) {
-            setLastResult({shape: result.shape, color: result.color});
-        } else {
-            setLastResult({shape: 'not found', color: 'not found'});
-        }
-    };
+      <div className={styles.section}>
+        <span className={styles.sectionLabel}>Update Item</span>
+        <label className={styles.selectLabel}>
+          Item:
+          <select
+            className={styles.select}
+            aria-label="Update item"
+            value={updateItemId}
+            onChange={(event) => setUpdateItemId(event.target.value)}
+            disabled={data.disabled}
+          >
+            {ITEM_IDS.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+        </label>
+        <label className={styles.selectLabel}>
+          Shape:
+          <ShapePicker
+            value={selectedShape}
+            onChange={setSelectedShape}
+            disabled={data.disabled}
+          />
+        </label>
+        <label className={styles.selectLabel}>
+          Color:
+          <ColorPicker
+            value={selectedColor}
+            onChange={setSelectedColor}
+            disabled={data.disabled}
+          />
+        </label>
+        <button
+          type="button"
+          className={styles.button}
+          onClick={() => data.onUpdate(updateItemId, selectedShape, selectedColor)}
+          disabled={data.disabled}
+        >
+          Update Shape & Color
+        </button>
+      </div>
 
-    const renderItemOptions = () =>
-        ITEMS.map((item) => (
-            <option key={item} value={item}>{item}</option>
-        ));
-
-    return (
-        <div className={styles.node}>
-            <span className={styles.typeLabel}>CLIENT</span>
-            <span className={styles.name}>TransactionScriptClient</span>
-
-            <div className={styles.section}>
-                <span className={styles.sectionLabel}>Update Item</span>
-                <label className={styles.selectLabel}>
-                    Item:
-                    <select
-                        className={styles.select}
-                        value={updateItemId}
-                        onChange={(e) => setUpdateItemId(e.target.value)}
-                    >
-                        {renderItemOptions()}
-                    </select>
-                </label>
-
-                <label className={styles.selectLabel}>
-                    Shape:
-                    <ShapePicker
-                        value={selectedShape as Shape}
-                        onChange={setSelectedShape}
-                    />
-                </label>
-
-                <label className={styles.selectLabel}>
-                    Color:
-                    <ColorPicker
-                        value={selectedColor as Color}
-                        onChange={setSelectedColor}
-                    />
-                </label>
-
-                <button
-                    type="button"
-                    className={styles.button}
-                    onClick={() => void handleUpdate()}
-                >
-                    Update Shape & Color
-                </button>
-            </div>
-
-            <div className={styles.section}>
-                <span className={styles.sectionLabel}>Read Item</span>
-                <label className={styles.selectLabel}>
-                    Item:
-                    <select
-                        className={styles.select}
-                        value={readItemId}
-                        onChange={(e) => setReadItemId(e.target.value)}
-                    >
-                        {renderItemOptions()}
-                    </select>
-                </label>
-
-                <button
-                    type="button"
-                    className={styles.button}
-                    onClick={() => void handleGetItem()}
-                >
-                    Get Item
-                </button>
-
-                <div className={styles.result}>
-                    <span className={styles.resultLabel}>Result:</span>
-                    <span className={styles.resultValue}>
-                        {lastResult !== null
-                            ? (lastResult.shape === 'not found' ? 'Not found' : `${lastResult.shape} / ${lastResult.color}`)
-                            : 'No result'
-                        }
-                    </span>
-                </div>
-            </div>
-
-            <Handle type="source" position={Position.Right}/>
+      <div className={styles.section}>
+        <span className={styles.sectionLabel}>Read Item</span>
+        <label className={styles.selectLabel}>
+          Item:
+          <select
+            className={styles.select}
+            aria-label="Read item"
+            value={readItemId}
+            onChange={(event) => setReadItemId(event.target.value)}
+            disabled={data.disabled}
+          >
+            {ITEM_IDS.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+        </label>
+        <button
+          type="button"
+          className={styles.button}
+          onClick={() => data.onRead(readItemId)}
+          disabled={data.disabled}
+        >
+          Get Item
+        </button>
+        <div className={styles.result}>
+          <span className={styles.resultLabel}>Result:</span>
+          <span className={styles.resultValue}>{formatResult(data.lastResult)}</span>
         </div>
-    );
+      </div>
+
+      <Handle type="source" position={Position.Right} />
+    </div>
+  )
+}
+
+function formatResult(result: TransactionScriptResult | null): string {
+  if (!result) {
+    return 'No result'
+  }
+  if (result.status === 'not-found') {
+    return 'Not found'
+  }
+  return `${result.item.shape} / ${result.item.color}`
 }

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project is
 
-Interactive architecture is an interactive SPA that explains software architecture patterns by running real TypeScript implementations in the browser. The user clicks **Next** to step through execution one observable method call at a time, while a diagram animates in sync. The global graphical style is technical dark blueprint.
+Interactive architecture is an interactive SPA that explains software architecture patterns by running real TypeScript implementations in the browser. Each user action executes once and emits domain facts, which become semantic events on a deterministic timeline. The user clicks **Next** through each observable step and **End** at the final step while a diagram, explanations, and event history stay in sync. The graphical style is technical blueprint.
 
 ## Commands
 
@@ -16,9 +16,23 @@ just dev                    # start dev server
 just test                   # Vitest watch mode
 just test-file <path>       # run a single test file
 just test-ci                # single run (CI)
-just typecheck              # tsc --noEmit
-just check                  # typecheck + lint + test-ci
+just test-e2e-install       # install Playwright browser engines
+just test-e2e               # browser matrix with managed dev server
+just typecheck              # strict project-reference typecheck
+just lint                   # ESLint
+just build                  # production build
+just check                  # build + typecheck + lint + test-ci
 ```
+## Architecture
+
+- `src/domain/`: pure TypeScript behavior and observed domain facts; no React, CSS, or browser-rendering imports.
+- `src/simulation/`: semantic events, logical timelines, and framework-independent playback.
+- `src/patterns/`: scenario wiring, actions, adapters, pure projections, explanations, custom nodes, and the route registry.
+- `src/components/`: application shell, cumulative `PlaybackSession`, and shared UI.
+- `src/visualization/`: generic React Flow/ELK renderer and semantic-event tooltip.
+
+Playback must never re-execute domain actions. New actions append to the cumulative recording only at its live end. The interface intentionally exposes manual Next/End stepping rather than autoplay or seek controls. See `docs/architecture.md` and `docs/simulation.md`.
+
 ## Code style and design principles
 
 ### Functional programming
@@ -43,7 +57,7 @@ just check                  # typecheck + lint + test-ci
 - Keep files small and focused; a file growing large is a signal it does too much
 
 ### SOLID
-- **S** — every class/module has one reason to change; `ExecutionContext` holds state, `Player` drives UI, `runStep` gates execution — keep them separate
+- **S** — every class/module has one reason to change; `PlaybackController` advances logical time, `PlaybackSession` coordinates recording, and pattern projectors derive scene state — keep them separate
 - **O** — extend by adding new primitives or patterns, not by modifying base classes
 - **L** — subclasses of `Handler`, `Store`, `Bus` must honour the base contract; `execute()` must not bypass the step machinery
 - **I** — prefer narrow interfaces over fat ones; callers should not depend on methods they don't use
@@ -51,7 +65,7 @@ just check                  # typecheck + lint + test-ci
 
 ### CSS approach
 
-Global design tokens live in `src/styles/blueprint.css` (colors, font stacks, animation durations as CSS custom properties). Component styles use **CSS Modules** (`.module.css` co-located with the component). No Tailwind, no inline styles in components.
+Global design tokens live in `src/styles/main.css` (colors, font stacks, animation durations as CSS custom properties). Component styles use **CSS Modules** (`.module.css` co-located with the component). No Tailwind. Keep visual values in CSS; inline styles are limited to dynamic React Flow positioning and picker custom properties.
 
 ## Git
 

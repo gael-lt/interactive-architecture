@@ -1,18 +1,10 @@
-import {Handle, type Node, type NodeProps, Position} from '@xyflow/react';
-import styles from './CommandBusNode.module.css';
-import {CommandBus} from './CommandBus.tsx';
+import { Handle, Position } from '@xyflow/react'
+import styles from './CommandBusNode.module.css'
 
-export type CommandBusNodeData = {
-  model: CommandBus;
-};
-
-type CommandBusNodeType = Node<CommandBusNodeData, 'CommandBus'>;
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function CommandBusNode(_props: NodeProps<CommandBusNodeType>) {
+export function CommandBusNode() {
   return (
     <div className={styles.node}>
-      <Handle type="target" position={Position.Left} style={{left: 8}}/>
+      <Handle type="target" position={Position.Left} style={{ left: 8 }} />
       <svg
         className={styles.cylinder}
         viewBox="0 0 200 80"
@@ -28,7 +20,7 @@ export function CommandBusNode(_props: NodeProps<CommandBusNodeType>) {
         <span className={styles.typeLabel}>COMMAND BUS</span>
         <span className={styles.name}>CommandBus</span>
       </div>
-      <Handle type="source" position={Position.Right} style={{right: 8}}/>
+      <Handle type="source" position={Position.Right} style={{ right: 8 }} />
     </div>
-  );
+  )
 }

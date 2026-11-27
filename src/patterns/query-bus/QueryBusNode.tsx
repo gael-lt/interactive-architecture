@@ -1,18 +1,10 @@
-import {Handle, type Node, type NodeProps, Position} from '@xyflow/react';
-import styles from './QueryBusNode.module.css';
-import {QueryBus} from './QueryBus.tsx';
+import { Handle, Position } from '@xyflow/react'
+import styles from './QueryBusNode.module.css'
 
-export type QueryBusNodeData = {
-  model: QueryBus;
-};
-
-type QueryBusNodeType = Node<QueryBusNodeData, 'QueryBus'>;
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function QueryBusNode(_props: NodeProps<QueryBusNodeType>) {
+export function QueryBusNode() {
   return (
     <div className={styles.node}>
-      <Handle type="target" position={Position.Left} style={{left: 8}}/>
+      <Handle type="target" position={Position.Left} style={{ left: 8 }} />
       <svg
         className={styles.cylinder}
         viewBox="0 0 200 80"
@@ -28,7 +20,7 @@ export function QueryBusNode(_props: NodeProps<QueryBusNodeType>) {
         <span className={styles.typeLabel}>QUERY BUS</span>
         <span className={styles.name}>QueryBus</span>
       </div>
-      <Handle type="source" position={Position.Right} style={{right: 8}}/>
+      <Handle type="source" position={Position.Right} style={{ right: 8 }} />
     </div>
-  );
+  )
 }

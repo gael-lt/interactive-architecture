@@ -1,15 +1,26 @@
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from 'vitest'
+import {
+  defaultPatternPath,
+  findPatternByPath,
+  patternRegistry,
+} from '../patterns/registry.ts'
 
-describe("Routing", () => {
-  it("should define command-bus route", () => {
-    expect("/command-bus").toBeDefined();
-  });
+describe('pattern registry routing', () => {
+  it('preserves every public pattern URL', () => {
+    expect(patternRegistry.map((pattern) => pattern.path)).toEqual([
+      '/transaction-script',
+      '/command-bus',
+      '/event-bus',
+      '/query-bus',
+    ])
+  })
 
-  it("should define event-bus route", () => {
-    expect("/event-bus").toBeDefined();
-  });
+  it('uses Command Bus as the default route', () => {
+    expect(defaultPatternPath).toBe('/command-bus')
+  })
 
-  it("should define query-bus route", () => {
-    expect("/query-bus").toBeDefined();
-  });
-});
+  it('resolves navigation titles from the same registry', () => {
+    expect(findPatternByPath('/event-bus')?.title).toBe('Event Bus')
+    expect(findPatternByPath('/unknown')).toBeUndefined()
+  })
+})

@@ -1,49 +1,57 @@
+import type { CommandBusFact } from '../../domain/command-bus/types.ts'
 import {
   ArchitecturePatternDiagram,
-  type PatternConfig, type PatternEdgeDescriptor,
-} from '../ArchitecturePatternDiagram.tsx';
-import {ChangeShapeHandler} from './ChangeShapeHandler.tsx';
-import {ChangeShapeHandlerNode} from './ChangeShapeHandlerNode.tsx';
-import {ChangeColorHandler} from './ChangeColorHandler.tsx';
-import {ChangeColorHandlerNode} from './ChangeColorHandlerNode.tsx';
-import {CommandBus} from './CommandBus.tsx';
-import {CommandBusClient} from './CommandBusClient.tsx';
-import {CommandBusClientNode} from './CommandBusClientNode.tsx';
-import {CommandBusNode} from './CommandBusNode.tsx';
-import {commandBusPatternIntro} from './CommandBusPatternIntro.tsx';
-import type {ArchitectureComponent} from "../ArchitectureComponent.ts";
+  type PatternConfig,
+} from '../../visualization/ArchitecturePatternDiagram.tsx'
+import { ChangeColorHandlerNode } from './ChangeColorHandlerNode.tsx'
+import { ChangeShapeHandlerNode } from './ChangeShapeHandlerNode.tsx'
+import { CommandBusClientNode } from './CommandBusClientNode.tsx'
+import { CommandBusNode } from './CommandBusNode.tsx'
+import { commandBusPatternIntro } from './CommandBusPatternIntro.tsx'
+import {
+  commandBusActions,
+  commandBusDefinition,
+  getCommandBusExplanation,
+} from './index.ts'
+import {
+  commandBusComponentIds,
+  type CommandBusEvent,
+  type CommandBusGraph,
+  type CommandBusSceneState,
+  type CommandBusSnapshot,
+} from './types.ts'
 
 const nodeTypes = {
   CommandBusClient: CommandBusClientNode,
   CommandBus: CommandBusNode,
   ChangeShapeHandler: ChangeShapeHandlerNode,
   ChangeColorHandler: ChangeColorHandlerNode,
-};
+}
 
-const createPattern: PatternConfig['createPattern'] = (context) => {
-  const changeShape = new ChangeShapeHandler(context);
-  const changeColor = new ChangeColorHandler(context);
-  const commandBus = new CommandBus(context);
-  commandBus.register(changeShape);
-  commandBus.register(changeColor);
-  const client = new CommandBusClient(context, commandBus);
-
-  return {
-    components: [client, commandBus, changeShape, changeColor] as ArchitectureComponent[],
-    edges: [
-      {source: client, target: commandBus},
-      {source: commandBus, target: changeShape},
-      {source: commandBus, target: changeColor},
-    ] as PatternEdgeDescriptor[],
-  };
-};
-
-const config: PatternConfig = {
+const config: PatternConfig<
+  CommandBusGraph,
+  CommandBusFact,
+  CommandBusEvent,
+  CommandBusSnapshot,
+  CommandBusSceneState
+> = {
+  definition: commandBusDefinition,
   nodeTypes,
-  createPattern,
   intro: commandBusPatternIntro,
-};
+  getExplanation: getCommandBusExplanation,
+  getNodeData(componentId, { canStartAction, startAction }) {
+    if (componentId !== commandBusComponentIds.client) {
+      return {}
+    }
+
+    return {
+      disabled: !canStartAction,
+      onChangeShape: () => startAction(commandBusActions.changeShape),
+      onChangeColor: () => startAction(commandBusActions.changeColor),
+    }
+  },
+}
 
 export function CommandBusPatternDiagram() {
-  return <ArchitecturePatternDiagram config={config} />;
+  return <ArchitecturePatternDiagram config={config} />
 }

@@ -1,27 +1,17 @@
-import {Handle, type Node, type NodeProps, Position} from '@xyflow/react';
-import {useState} from 'react';
-import styles from './QueryBusClientNode.module.css';
-import {QueryBusClient} from './QueryBusClient.tsx';
+import { Handle, type Node, type NodeProps, Position } from '@xyflow/react'
+import styles from './QueryBusClientNode.module.css'
+import type { QueryBusResult } from './types.ts'
 
 export type QueryBusClientNodeData = {
-  model: QueryBusClient;
-};
+  onGetColor: () => void
+  onGetShape: () => void
+  disabled: boolean
+  lastResult: QueryBusResult | null
+}
 
-type QueryBusClientNodeType = Node<QueryBusClientNodeData, 'QueryBusClient'>;
+type QueryBusClientNodeType = Node<QueryBusClientNodeData, 'QueryBusClient'>
 
-export function QueryBusClientNode({data}: NodeProps<QueryBusClientNodeType>) {
-  const [lastResult, setLastResult] = useState<{ label: string; value: string } | null>(null);
-
-  const handleGetColor = async () => {
-    const color = await data.model.onGetItemColor();
-    setLastResult({ label: 'color', value: color });
-  };
-
-  const handleGetShape = async () => {
-    const shape = await data.model.onGetItemShape();
-    setLastResult({ label: 'shape', value: shape });
-  };
-
+export function QueryBusClientNode({ data }: NodeProps<QueryBusClientNodeType>) {
   return (
     <div className={styles.node}>
       <span className={styles.typeLabel}>CLIENT</span>
@@ -30,27 +20,31 @@ export function QueryBusClientNode({data}: NodeProps<QueryBusClientNodeType>) {
         <button
           type="button"
           className={styles.button}
-          onClick={() => { void handleGetColor(); }}
+          onClick={data.onGetColor}
+          disabled={data.disabled}
         >
           Get color
         </button>
         <button
           type="button"
           className={styles.button}
-          onClick={() => { void handleGetShape(); }}
+          onClick={data.onGetShape}
+          disabled={data.disabled}
         >
           Get shape
         </button>
       </div>
-        <div className={styles.result}>
-          <span className={styles.resultLabel}>Result:</span>
-          {lastResult !== null ? (
-            <span className={styles.resultValue}>{lastResult.label}={lastResult.value}</span>
-          ) : (
-            <span className={styles.resultValue}>No result</span>
-          )}
-        </div>
-      <Handle type="source" position={Position.Right}/>
+      <div className={styles.result}>
+        <span className={styles.resultLabel}>Result:</span>
+        {data.lastResult ? (
+          <span className={styles.resultValue}>
+            {data.lastResult.label}={data.lastResult.value}
+          </span>
+        ) : (
+          <span className={styles.resultValue}>No result</span>
+        )}
+      </div>
+      <Handle type="source" position={Position.Right} />
     </div>
-  );
+  )
 }

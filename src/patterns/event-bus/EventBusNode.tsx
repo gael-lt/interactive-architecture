@@ -1,18 +1,10 @@
-import {Handle, type Node, type NodeProps, Position} from '@xyflow/react';
-import styles from './EventBusNode.module.css';
-import {EventBus} from './EventBus.tsx';
+import { Handle, Position } from '@xyflow/react'
+import styles from './EventBusNode.module.css'
 
-export type EventBusNodeData = {
-  model: EventBus;
-};
-
-type EventBusNodeType = Node<EventBusNodeData, 'EventBus'>;
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function EventBusNode(_props: NodeProps<EventBusNodeType>) {
+export function EventBusNode() {
   return (
     <div className={styles.node}>
-      <Handle type="target" position={Position.Left} style={{left: 8}}/>
+      <Handle type="target" position={Position.Left} style={{ left: 8 }} />
       <svg
         className={styles.cylinder}
         viewBox="0 0 200 80"
@@ -28,7 +20,7 @@ export function EventBusNode(_props: NodeProps<EventBusNodeType>) {
         <span className={styles.typeLabel}>EVENT BUS</span>
         <span className={styles.name}>EventBus</span>
       </div>
-      <Handle type="source" position={Position.Right} style={{right: 8}}/>
+      <Handle type="source" position={Position.Right} style={{ right: 8 }} />
     </div>
-  );
+  )
 }

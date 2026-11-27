@@ -1,33 +1,9 @@
 import {Link, Outlet, useLocation} from 'react-router-dom';
+import { findPatternByPath, patternRegistry } from '../patterns/registry.ts';
 import styles from './Layout.module.css';
 
-type PatternConfig = {
-  path: string;
-  label: string;
-};
-
-const PATTERNS: PatternConfig[] = [
-  {
-    path: '/transaction-script',
-    label: 'Transaction Script',
-  },
-  {
-    path: '/command-bus',
-    label: 'Command Bus',
-  },
-  {
-    path: '/event-bus',
-    label: 'Event Bus',
-  },
-  {
-    path: '/query-bus',
-    label: 'Query Bus',
-  },
-];
-
 function getPageTitle(pathname: string): string {
-  const pattern = PATTERNS.find((p) => p.path === pathname);
-  return pattern ? pattern.label : 'Architecture Patterns';
+  return findPatternByPath(pathname)?.title ?? 'Architecture Patterns';
 }
 
 export function LogoMark() {
@@ -91,7 +67,7 @@ export function Layout() {
           <LogoMark />
         </div>
         <ul className={styles.navList}>
-          {PATTERNS.map((pattern) => {
+          {patternRegistry.map((pattern) => {
             const isActive = location.pathname === pattern.path;
             return (
               <li key={pattern.path}>

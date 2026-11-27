@@ -24,9 +24,13 @@ preview:
 test:
     npm run test
 
+# 🧪 Install Playwright browser engines
+test-e2e-install:
+    npx playwright install
+
 # 🧪 Run e2e tests
-test-e2e:
-    npx playwright test
+test-e2e *ARGS:
+    npx playwright test {{ARGS}}
 
 # ✅ Run tests once (CI mode)
 test-ci:

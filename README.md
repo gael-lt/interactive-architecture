@@ -1,75 +1,51 @@
-# React + TypeScript + Vite
+# Interactive Architecture
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interactive Architecture is a React + TypeScript single-page application for exploring software architecture patterns. Each pattern runs a real TypeScript domain implementation in the browser while a synchronized diagram, explanation, and event history reveal what happened.
 
-Currently, two official plugins are available:
+An action executes the domain **once**. The emitted domain facts are adapted into semantic events on a deterministic timeline; manual playback then projects that recording into scene state without executing the action again.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Patterns
 
-## React Compiler
+| Pattern | What the scenario demonstrates |
+| --- | --- |
+| **Transaction Script** | A client updates or reads items through transaction controllers and an in-memory database. |
+| **Command Bus** | A client dispatches shape or color commands, and the bus routes each command to exactly one handler. |
+| **Event Bus** | A client publishes shape or color events, and the bus broadcasts them to every matching subscriber. |
+| **Query Bus** | A client asks for an item's color or shape, and one handler returns a result through the bus. |
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Choose a pattern in the sidebar and start an action from its client node. Use **Next** in the explanation tooltip to apply each step and **End** to acknowledge the final step. A new action can start only after the current action is complete.
 
-Note: This will impact Vite dev & build performances.
+## Developer workflows
 
-## Expanding the ESLint configuration
+All workflows go through [`just`](https://github.com/casey/just). Run `just` to list the available tasks.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+just init          # install dependencies
+just dev           # start the development server
+just build         # create a production build
+just preview       # preview the production build
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+just test          # run tests in watch mode
+just test-ci       # run tests once
+just test-file src/simulation/Timeline.test.ts
+just test-e2e-install # install Playwright browser engines
+just test-e2e      # run the browser matrix with a managed dev server
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+just typecheck     # type-check without emitting files
+just lint          # lint the project
+just fmt           # format source files
+just check         # build, typecheck, lint, and run tests once
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Documentation
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- [Architecture](docs/architecture.md) — layers, pattern definitions, execution pipeline, and registry.
+- [Simulation and playback](docs/simulation.md) — facts, semantic events, logical time, projections, and controls.
+- [Visualization](docs/visualization.md) — React Flow, ELK, explanations, and CSS Modules.
+- [Adding a pattern](docs/adding-a-pattern.md) — the implementation checklist for a new scenario.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Architecture decisions:
+
+- [ADR 0001: Separate domain execution from presentation](docs/adr/0001-domain-separation.md)
+- [ADR 0002: Use logical time for deterministic playback](docs/adr/0002-logical-time.md)
+- [ADR 0003: Keep cumulative recordings](docs/adr/0003-cumulative-recordings.md)
