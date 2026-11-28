@@ -2,7 +2,7 @@ pre-commit:
   parallel: true
   jobs:
     - check:
-      name: 'check'
+      name: "check"
       run: just check
       stage_fixed: true
       fail_text: "The checks does not pass"

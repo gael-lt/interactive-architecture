@@ -6,13 +6,13 @@ The application separates **what the domain did** from **how the user explores i
 
 ## Layers
 
-| Path | Responsibility |
-| --- | --- |
-| `src/domain/` | Executable pattern implementations and shared domain values. Components emit domain facts through an injected observer. |
-| `src/simulation/` | Generic semantic-event, timeline, recording, and playback types. No pattern-specific rendering logic. |
-| `src/patterns/` | Scenario wiring, actions, fact adapters, snapshots, pure scene projections, explanations, and pattern-specific nodes. |
-| `src/components/` | Application shell, shared UI, and `PlaybackSession`, which coordinates recording with playback. |
-| `src/visualization/` | Generic React Flow renderer, ELK layout, tooltip, and diagram styling. |
+| Path                 | Responsibility                                                                                                          |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `src/domain/`        | Executable pattern implementations and shared domain values. Components emit domain facts through an injected observer. |
+| `src/simulation/`    | Generic semantic-event, timeline, recording, and playback types. No pattern-specific rendering logic.                   |
+| `src/patterns/`      | Scenario wiring, actions, fact adapters, snapshots, pure scene projections, explanations, and pattern-specific nodes.   |
+| `src/components/`    | Application shell, shared UI, and `PlaybackSession`, which coordinates recording with playback.                         |
+| `src/visualization/` | Generic React Flow renderer, ELK layout, tooltip, and diagram styling.                                                  |
 
 `ObservedComponent` in `src/domain/shared/ObservedComponent.ts` supplies the observation boundary. Its protected `emit` method reports a `DomainFact`; domain components do not need to know about timelines or React.
 
@@ -43,16 +43,16 @@ The important distinction is between the **live graph**, which reflects all exec
 
 Using Command Bus as the example:
 
-| File | Role |
-| --- | --- |
-| `commandBusScenario.ts` | Build the graph, expose user actions, capture the initial snapshot. |
-| `commandBusAdapter.ts` | Convert `CommandBusFact` values into timed `CommandBusEvent` values. |
-| `commandBusSceneState.ts` | Purely project a recording at a cursor. |
-| `types.ts` | Component IDs and graph, event, snapshot, and scene types. |
-| `index.ts` | Assemble and export the `PatternDefinition`. |
-| `commandBusExplanations.tsx` | Explain each event kind and choose its tooltip anchor. |
+| File                           | Role                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| `commandBusScenario.ts`        | Build the graph, expose user actions, capture the initial snapshot.            |
+| `commandBusAdapter.ts`         | Convert `CommandBusFact` values into timed `CommandBusEvent` values.           |
+| `commandBusSceneState.ts`      | Purely project a recording at a cursor.                                        |
+| `types.ts`                     | Component IDs and graph, event, snapshot, and scene types.                     |
+| `index.ts`                     | Assemble and export the `PatternDefinition`.                                   |
+| `commandBusExplanations.tsx`   | Explain each event kind and choose its tooltip anchor.                         |
 | `CommandBusPatternDiagram.tsx` | Supply node types, intro, explanations, and node data to the generic renderer. |
-| `*Node.tsx` and `*.module.css` | Pattern-specific React Flow nodes and scoped styles. |
+| `*Node.tsx` and `*.module.css` | Pattern-specific React Flow nodes and scoped styles.                           |
 
 The other three pattern modules follow the same structure.
 

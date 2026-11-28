@@ -1,18 +1,21 @@
-import { ObservedComponent } from '../shared/ObservedComponent.ts'
-import type { Command } from './Command.ts'
-import type { CommandBus } from './CommandBus.ts'
-import type { CommandBusFact, CommandBusFactObserver } from './types.ts'
+import { ObservedComponent } from "../shared/ObservedComponent.ts";
+import type { Command } from "./Command.ts";
+import type { CommandBus } from "./CommandBus.ts";
+import type { CommandBusFact, CommandBusFactObserver } from "./types.ts";
 
 export class CommandBusClient extends ObservedComponent<CommandBusFact> {
-  private readonly commandBus: CommandBus
+	private readonly commandBus: CommandBus;
 
-  public constructor(commandBus: CommandBus, observe: CommandBusFactObserver = () => {}) {
-    super('command-bus-client', observe)
-    this.commandBus = commandBus
-  }
+	public constructor(
+		commandBus: CommandBus,
+		observe: CommandBusFactObserver = () => {},
+	) {
+		super("command-bus-client", observe);
+		this.commandBus = commandBus;
+	}
 
-  public async dispatch(command: Command): Promise<void> {
-    this.emit({ kind: 'CommandDispatched', command })
-    await this.commandBus.dispatch(command)
-  }
+	public async dispatch(command: Command): Promise<void> {
+		this.emit({ kind: "CommandDispatched", command });
+		await this.commandBus.dispatch(command);
+	}
 }

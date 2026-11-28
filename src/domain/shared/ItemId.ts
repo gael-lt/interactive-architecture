@@ -1,1 +1,1 @@
-export type ItemId = string
+export type ItemId = string;

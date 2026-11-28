@@ -1,131 +1,131 @@
 @import "PatternComponentsColors.module.css";
 
 .client {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--client-color);
-    background: var(--client-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--client-color);
+	background: var(--client-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
 }
 
 .command {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--command-color);
-    background: var(--command-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--command-color);
+	background: var(--command-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
 }
 
 .commandBus {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--commandBus-color);
-    background: var(--commandBus-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--commandBus-color);
+	background: var(--commandBus-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
 }
 
 .commandHandler {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--commandHandler-color);
-    background: var(--commandHandler-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--commandHandler-color);
+	background: var(--commandHandler-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
 }
 
 .event {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--event-color);
-    background: var(--event-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--event-color);
+	background: var(--event-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
 }
 
 .eventBus {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--eventBus-color);
-    background: var(--eventBus-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--eventBus-color);
+	background: var(--eventBus-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
 }
 
 .eventHandler {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--eventHandler-color);
-    background: var(--eventHandler-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--eventHandler-color);
+	background: var(--eventHandler-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
 }
 
 .queryBus {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--queryBus-color);
-    background: var(--queryBus-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--queryBus-color);
+	background: var(--queryBus-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
 }
 
 .query {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--query-color);
-    background: var(--query-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--query-color);
+	background: var(--query-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
 }
 
 .queryHandler {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--queryHandler-color);
-    background: var(--queryHandler-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--queryHandler-color);
+	background: var(--queryHandler-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
 }
 
 .database {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--database-color);
-    background: var(--database-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--database-color);
+	background: var(--database-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
 }
 
 .controller {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--controller-color);
-    background: var(--controller-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--controller-color);
+	background: var(--controller-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
 }
 
 .transactionClient {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--transactionClient-color);
-    background: var(--transactionClient-color-ghost);
-    padding: 1px 4px;
-    border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--transactionClient-color);
+	background: var(--transactionClient-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
 }

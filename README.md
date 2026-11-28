@@ -6,12 +6,12 @@ An action executes the domain **once**. The emitted domain facts are adapted int
 
 ## Patterns
 
-| Pattern | What the scenario demonstrates |
-| --- | --- |
-| **Transaction Script** | A client updates or reads items through transaction controllers and an in-memory database. |
-| **Command Bus** | A client dispatches shape or color commands, and the bus routes each command to exactly one handler. |
-| **Event Bus** | A client publishes shape or color events, and the bus broadcasts them to every matching subscriber. |
-| **Query Bus** | A client asks for an item's color or shape, and one handler returns a result through the bus. |
+| Pattern                | What the scenario demonstrates                                                                       |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Transaction Script** | A client updates or reads items through transaction controllers and an in-memory database.           |
+| **Command Bus**        | A client dispatches shape or color commands, and the bus routes each command to exactly one handler. |
+| **Event Bus**          | A client publishes shape or color events, and the bus broadcasts them to every matching subscriber.  |
+| **Query Bus**          | A client asks for an item's color or shape, and one handler returns a result through the bus.        |
 
 Choose a pattern in the sidebar and start an action from its client node. Use **Next** in the explanation tooltip to apply each step and **End** to acknowledge the final step. A new action can start only after the current action is complete.
 

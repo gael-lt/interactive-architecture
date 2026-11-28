@@ -1,3 +1,3 @@
 export abstract class Event {
-  public abstract readonly type: string
+	public abstract readonly type: string;
 }

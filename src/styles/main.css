@@ -1,83 +1,83 @@
 /* src/styles/main.css — light teaching theme */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 
 :root {
-  /* Backgrounds */
-  --bg-base: #f7f9fb;
-  --bg-surface: #ffffff;
-  --bg-raised: #ffffff;
-  --bg-hover: #eef2f7;
+	/* Backgrounds */
+	--bg-base: #f7f9fb;
+	--bg-surface: #ffffff;
+	--bg-raised: #ffffff;
+	--bg-hover: #eef2f7;
 
-  /* Teal */
-  --teal: #0d9488;
-  --teal-dim: #5eead4;
-  --teal-muted: #115e59;
-  --teal-ghost: rgba(13, 148, 136, 0.10);
-  --teal-rgb: 13, 148, 136;
+	/* Teal */
+	--teal: #0d9488;
+	--teal-dim: #5eead4;
+	--teal-muted: #115e59;
+	--teal-ghost: rgba(13, 148, 136, 0.1);
+	--teal-rgb: 13, 148, 136;
 
-  /* Indigo */
-  --indigo: #4f46e5;
-  --indigo-dim: #a5b4fc;
-  --indigo-muted: #3730a3;
-  --indigo-ghost: rgba(79, 70, 229, 0.10);
-  --indigo-rgb: 79, 70, 229;
+	/* Indigo */
+	--indigo: #4f46e5;
+	--indigo-dim: #a5b4fc;
+	--indigo-muted: #3730a3;
+	--indigo-ghost: rgba(79, 70, 229, 0.1);
+	--indigo-rgb: 79, 70, 229;
 
-  /* Rose */
-  --rose: #e11d48;
-  --rose-dim: #fda4af;
-  --rose-muted: #9f1239;
-  --rose-ghost: rgba(225, 29, 72, 0.10);
-  --rose-rgb: 225, 29, 72;
+	/* Rose */
+	--rose: #e11d48;
+	--rose-dim: #fda4af;
+	--rose-muted: #9f1239;
+	--rose-ghost: rgba(225, 29, 72, 0.1);
+	--rose-rgb: 225, 29, 72;
 
-  /* Emerald */
-  --emerald: #059669;
-  --emerald-dim: #6ee7b7;
-  --emerald-muted: #065f46;
-  --emerald-ghost: rgba(5, 150, 105, 0.10);
-  --emerald-rgb: 5, 150, 105;
+	/* Emerald */
+	--emerald: #059669;
+	--emerald-dim: #6ee7b7;
+	--emerald-muted: #065f46;
+	--emerald-ghost: rgba(5, 150, 105, 0.1);
+	--emerald-rgb: 5, 150, 105;
 
-  /* Sky */
-  --sky: #0284c7;
-  --sky-dim: #7dd3fc;
-  --sky-muted: #075985;
-  --sky-ghost: rgba(2, 132, 199, 0.10);
-  --sky-rgb: 2, 132, 199;
+	/* Sky */
+	--sky: #0284c7;
+	--sky-dim: #7dd3fc;
+	--sky-muted: #075985;
+	--sky-ghost: rgba(2, 132, 199, 0.1);
+	--sky-rgb: 2, 132, 199;
 
-  /* Amber */
-  --amber: #d97706;
-  --amber-dim: #fcd34d;
-  --amber-muted: #92400e;
-  --amber-ghost: rgba(217, 119, 6, 0.10);
-  --amber-rgb: 217, 119, 6;
+	/* Amber */
+	--amber: #d97706;
+	--amber-dim: #fcd34d;
+	--amber-muted: #92400e;
+	--amber-ghost: rgba(217, 119, 6, 0.1);
+	--amber-rgb: 217, 119, 6;
 
-  /* Grey (neutral — edges and clients) */
-  --grey: #64748b;
-  --grey-dim: #cbd5e1;
-  --grey-muted: #334155;
-  --grey-ghost: rgba(100, 116, 139, 0.10);
-  --grey-rgb: 100, 116, 139;
+	/* Grey (neutral — edges and clients) */
+	--grey: #64748b;
+	--grey-dim: #cbd5e1;
+	--grey-muted: #334155;
+	--grey-ghost: rgba(100, 116, 139, 0.1);
+	--grey-rgb: 100, 116, 139;
 
-  /* White */
-  --white: #ffffff;
-  --white-dim: #f8fafc;
-  --white-muted: #cbd5e1;
-  --white-ghost: rgba(255, 255, 255, 0.12);
-  --white-rgb: 255, 255, 255;
+	/* White */
+	--white: #ffffff;
+	--white-dim: #f8fafc;
+	--white-muted: #cbd5e1;
+	--white-ghost: rgba(255, 255, 255, 0.12);
+	--white-rgb: 255, 255, 255;
 
-  /* Text */
-  --text: #1e293b;
-  --text-dim: #475569;
-  --text-muted: #64748b;
+	/* Text */
+	--text: #1e293b;
+	--text-dim: #475569;
+	--text-muted: #64748b;
 
-  /* Borders */
-  --border: rgba(13, 148, 136, 0.25);
-  --border-dim: rgba(13, 148, 136, 0.10);
+	/* Borders */
+	--border: rgba(13, 148, 136, 0.25);
+	--border-dim: rgba(13, 148, 136, 0.1);
 
-  /* Semantic */
-  --error: #dc2626;
-  --warning: #ca8a04;
-  --success: #16a34a;
+	/* Semantic */
+	--error: #dc2626;
+	--warning: #ca8a04;
+	--success: #16a34a;
 
-  /* Typography */
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+	/* Typography */
+	--font-mono: "JetBrains Mono", ui-monospace, monospace;
 }

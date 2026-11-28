@@ -1,78 +1,78 @@
 .tooltip {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 180px;
-  max-width: 260px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  background: var(--bg-surface);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.5px;
-  line-height: 1.65;
-  pointer-events: auto;
-  transform-origin: bottom center;
-  animation: tooltip-enter 180ms ease-out;
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 180px;
+	max-width: 260px;
+	padding: 10px 12px;
+	border: 1px solid var(--border);
+	background: var(--bg-surface);
+	color: var(--text);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	letter-spacing: 0.5px;
+	line-height: 1.65;
+	pointer-events: auto;
+	transform-origin: bottom center;
+	animation: tooltip-enter 180ms ease-out;
 }
 
 @keyframes tooltip-enter {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
 }
 
 .arrow {
-  position: absolute;
-  left: 50%;
-  bottom: -9px;
-  width: 0;
-  height: 0;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-top: 8px solid var(--border);
-  transform: translateX(-50%);
+	position: absolute;
+	left: 50%;
+	bottom: -9px;
+	width: 0;
+	height: 0;
+	border-left: 6px solid transparent;
+	border-right: 6px solid transparent;
+	border-top: 8px solid var(--border);
+	transform: translateX(-50%);
 }
 
 .button {
-  align-self: flex-end;
-  padding: 3px 10px;
-  border: 1px solid var(--border-dim);
-  background: transparent;
-  color: var(--teal);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  transition: background 150ms ease;
-}
-
-.button:hover:not(:disabled) {
-  background: var(--teal-ghost);
+	align-self: flex-end;
+	padding: 3px 10px;
+	border: 1px solid var(--border-dim);
+	background: transparent;
+	color: var(--teal);
+	font-family: var(--font-mono);
+	font-size: 10px;
+	letter-spacing: 0.5px;
+	cursor: pointer;
+	transition: background 150ms ease;
 }
 
 .button:focus-visible {
-  outline: 2px solid var(--teal);
-  outline-offset: 2px;
+	outline: 2px solid var(--teal);
+	outline-offset: 2px;
 }
 
 .button:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
+	cursor: not-allowed;
+	opacity: 0.45;
+}
+
+.button:hover:not(:disabled) {
+	background: var(--teal-ghost);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tooltip,
-  .button {
-    animation: none;
-    transition: none;
-  }
+	.tooltip,
+	.button {
+		animation: none;
+		transition: none;
+	}
 }

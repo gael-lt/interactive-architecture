@@ -1,9 +1,9 @@
-import type { Event } from './Event.ts'
+import type { Event } from "./Event.ts";
 
 export interface EventHandler<EventType extends Event = Event> {
-  readonly subscriberId: string
+	readonly subscriberId: string;
 
-  shouldHandle(event: Event): event is EventType
+	shouldHandle(event: Event): event is EventType;
 
-  handle(event: EventType): Promise<void>
+	handle(event: EventType): Promise<void>;
 }

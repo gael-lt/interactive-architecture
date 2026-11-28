@@ -19,7 +19,7 @@ just test-ci                # single run (CI)
 just test-e2e-install       # install Playwright browser engines
 just test-e2e               # browser matrix with managed dev server
 just typecheck              # strict project-reference typecheck
-just lint                   # ESLint
+just lint                   # Biome checks
 just build                  # production build
 just check                  # build + typecheck + lint + test-ci
 ```
@@ -36,18 +36,21 @@ Playback must never re-execute domain actions. New actions append to the cumulat
 ## Code style and design principles
 
 ### Functional programming
+
 - Prefer pure functions: same inputs → same outputs, no hidden state mutations
 - Treat data as immutable — return new objects/arrays instead of mutating in place
 - Keep side effects (I/O, DOM, events) at the boundaries; pure transformation logic in the middle
 - Compose small, single-purpose functions rather than writing large procedural blocks
 
 ### Clean code
+
 - Names explain intent, not implementation — `findOrderById` not `doQuery`
 - A function does one thing; if you need "and" to describe it, split it
 - No magic numbers or strings — extract named constants
 - Prefer early returns over nested conditions
 
 ### Object calisthenics
+
 - One level of indentation per method
 - No `else` after a `return` (use guard clauses)
 - Wrap domain primitives in value objects when they carry meaning (e.g. `NodeId` not `string`)
@@ -57,6 +60,7 @@ Playback must never re-execute domain actions. New actions append to the cumulat
 - Keep files small and focused; a file growing large is a signal it does too much
 
 ### SOLID
+
 - **S** — every class/module has one reason to change; `PlaybackController` advances logical time, `PlaybackSession` coordinates recording, and pattern projectors derive scene state — keep them separate
 - **O** — extend by adding new primitives or patterns, not by modifying base classes
 - **L** — subclasses of `Handler`, `Store`, `Bus` must honour the base contract; `execute()` must not bypass the step machinery

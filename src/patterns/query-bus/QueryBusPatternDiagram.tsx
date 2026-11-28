@@ -1,58 +1,58 @@
-import type { QueryBusFact } from '../../domain/query-bus/types.ts'
+import type { QueryBusFact } from "../../domain/query-bus/types.ts";
 import {
-  ArchitecturePatternDiagram,
-  type PatternConfig,
-} from '../../visualization/ArchitecturePatternDiagram.tsx'
-import { GetItemColorHandlerNode } from './GetItemColorHandlerNode.tsx'
-import { GetItemShapeHandlerNode } from './GetItemShapeHandlerNode.tsx'
-import { QueryBusClientNode } from './QueryBusClientNode.tsx'
-import { QueryBusNode } from './QueryBusNode.tsx'
-import { queryBusPatternIntro } from './QueryBusPatternIntro.tsx'
+	ArchitecturePatternDiagram,
+	type PatternConfig,
+} from "../../visualization/ArchitecturePatternDiagram.tsx";
+import { GetItemColorHandlerNode } from "./GetItemColorHandlerNode.tsx";
+import { GetItemShapeHandlerNode } from "./GetItemShapeHandlerNode.tsx";
 import {
-  getQueryBusExplanation,
-  queryBusActions,
-  queryBusDefinition,
-} from './index.ts'
+	getQueryBusExplanation,
+	queryBusActions,
+	queryBusDefinition,
+} from "./index.ts";
+import { QueryBusClientNode } from "./QueryBusClientNode.tsx";
+import { QueryBusNode } from "./QueryBusNode.tsx";
+import { queryBusPatternIntro } from "./QueryBusPatternIntro.tsx";
 import {
-  queryBusComponentIds,
-  type QueryBusEvent,
-  type QueryBusGraph,
-  type QueryBusSceneState,
-  type QueryBusSnapshot,
-} from './types.ts'
+	type QueryBusEvent,
+	type QueryBusGraph,
+	type QueryBusSceneState,
+	type QueryBusSnapshot,
+	queryBusComponentIds,
+} from "./types.ts";
 
 const nodeTypes = {
-  QueryBusClient: QueryBusClientNode,
-  QueryBus: QueryBusNode,
-  GetItemColorHandler: GetItemColorHandlerNode,
-  GetItemShapeHandler: GetItemShapeHandlerNode,
-}
+	QueryBusClient: QueryBusClientNode,
+	QueryBus: QueryBusNode,
+	GetItemColorHandler: GetItemColorHandlerNode,
+	GetItemShapeHandler: GetItemShapeHandlerNode,
+};
 
 const config: PatternConfig<
-  QueryBusGraph,
-  QueryBusFact,
-  QueryBusEvent,
-  QueryBusSnapshot,
-  QueryBusSceneState
+	QueryBusGraph,
+	QueryBusFact,
+	QueryBusEvent,
+	QueryBusSnapshot,
+	QueryBusSceneState
 > = {
-  definition: queryBusDefinition,
-  nodeTypes,
-  intro: queryBusPatternIntro,
-  getExplanation: getQueryBusExplanation,
-  getNodeData(componentId, { canStartAction, sceneState, startAction }) {
-    if (componentId !== queryBusComponentIds.client) {
-      return {}
-    }
+	definition: queryBusDefinition,
+	nodeTypes,
+	intro: queryBusPatternIntro,
+	getExplanation: getQueryBusExplanation,
+	getNodeData(componentId, { canStartAction, sceneState, startAction }) {
+		if (componentId !== queryBusComponentIds.client) {
+			return {};
+		}
 
-    return {
-      disabled: !canStartAction,
-      lastResult: sceneState.lastResult,
-      onGetColor: () => startAction(queryBusActions.getColor),
-      onGetShape: () => startAction(queryBusActions.getShape),
-    }
-  },
-}
+		return {
+			disabled: !canStartAction,
+			lastResult: sceneState.lastResult,
+			onGetColor: () => startAction(queryBusActions.getColor),
+			onGetShape: () => startAction(queryBusActions.getShape),
+		};
+	},
+};
 
 export function QueryBusPatternDiagram() {
-  return <ArchitecturePatternDiagram config={config} />
+	return <ArchitecturePatternDiagram config={config} />;
 }

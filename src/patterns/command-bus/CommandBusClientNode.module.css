@@ -1,48 +1,50 @@
 .node {
-  padding: 10px 12px;
-  border: 1px solid var(--client-color);
-  background: transparent;
-  font-family: var(--font-mono);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 180px;
+	padding: 10px 12px;
+	border: 1px solid var(--client-color);
+	background: transparent;
+	font-family: var(--font-mono);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 180px;
 }
 
 .typeLabel {
-  font-size: 8px;
-  color: var(--text-muted);
-  letter-spacing: 1px;
-  text-transform: uppercase;
+	font-size: 8px;
+	color: var(--text-muted);
+	letter-spacing: 1px;
+	text-transform: uppercase;
 }
 
 .name {
-  font-size: 10px;
-  color: var(--client-color);
-  letter-spacing: 1px;
+	font-size: 10px;
+	color: var(--client-color);
+	letter-spacing: 1px;
 }
 
 .actions {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 4px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-top: 4px;
 }
 
 .button {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--client-color);
-  background: transparent;
-  border: 1px solid rgba(var(--client-color-rgb), 0.5);
-  padding: 4px 8px;
-  cursor: pointer;
-  letter-spacing: 0.5px;
-  text-align: left;
-  transition: background 150ms ease, border-color 150ms ease;
+	font-family: var(--font-mono);
+	font-size: 10px;
+	color: var(--client-color);
+	background: transparent;
+	border: 1px solid rgba(var(--client-color-rgb), 0.5);
+	padding: 4px 8px;
+	cursor: pointer;
+	letter-spacing: 0.5px;
+	text-align: left;
+	transition:
+		background 150ms ease,
+		border-color 150ms ease;
 }
 
 .button:hover {
-  background: rgba(var(--client-color-rgb), 0.08);
-  border-color: var(--client-color);
+	background: rgba(var(--client-color-rgb), 0.08);
+	border-color: var(--client-color);
 }

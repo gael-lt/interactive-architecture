@@ -1,9 +1,9 @@
-import type { Query } from './Query.ts'
+import type { Query } from "./Query.ts";
 
 export interface QueryHandler<QueryType extends Query<ResultType>, ResultType> {
-  readonly handlerId: string
+	readonly handlerId: string;
 
-  shouldHandle(query: Query): query is QueryType
+	shouldHandle(query: Query): query is QueryType;
 
-  handle(query: QueryType): Promise<ResultType>
+	handle(query: QueryType): Promise<ResultType>;
 }

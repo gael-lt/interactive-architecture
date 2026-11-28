@@ -1,26 +1,26 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from "vitest";
 import {
-  defaultPatternPath,
-  findPatternByPath,
-  patternRegistry,
-} from '../patterns/registry.ts'
+	defaultPatternPath,
+	findPatternByPath,
+	patternRegistry,
+} from "../patterns/registry.ts";
 
-describe('pattern registry routing', () => {
-  it('preserves every public pattern URL', () => {
-    expect(patternRegistry.map((pattern) => pattern.path)).toEqual([
-      '/transaction-script',
-      '/command-bus',
-      '/event-bus',
-      '/query-bus',
-    ])
-  })
+describe("pattern registry routing", () => {
+	it("preserves every public pattern URL", () => {
+		expect(patternRegistry.map((pattern) => pattern.path)).toEqual([
+			"/transaction-script",
+			"/command-bus",
+			"/event-bus",
+			"/query-bus",
+		]);
+	});
 
-  it('uses Command Bus as the default route', () => {
-    expect(defaultPatternPath).toBe('/command-bus')
-  })
+	it("uses Command Bus as the default route", () => {
+		expect(defaultPatternPath).toBe("/command-bus");
+	});
 
-  it('resolves navigation titles from the same registry', () => {
-    expect(findPatternByPath('/event-bus')?.title).toBe('Event Bus')
-    expect(findPatternByPath('/unknown')).toBeUndefined()
-  })
-})
+	it("resolves navigation titles from the same registry", () => {
+		expect(findPatternByPath("/event-bus")?.title).toBe("Event Bus");
+		expect(findPatternByPath("/unknown")).toBeUndefined();
+	});
+});

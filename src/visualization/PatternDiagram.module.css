@@ -1,75 +1,77 @@
 .patternShell {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  width: 100%;
-  min-height: 0;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	width: 100%;
+	min-height: 0;
 }
 
 .diagramRow {
-  display: flex;
-  flex: 1;
-  flex-direction: row;
-  width: 100%;
-  min-height: 0;
+	display: flex;
+	flex: 1;
+	flex-direction: row;
+	width: 100%;
+	min-height: 0;
 }
 
 .diagramPane {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  background-color: var(--bg-base);
-  background-image: radial-gradient(
-    circle,
-    rgba(var(--teal-rgb), 0.25) 0.5px,
-    transparent 0.5px
-  );
-  background-size: 24px 24px;
-  overflow: hidden;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	background-color: var(--bg-base);
+	background-image: radial-gradient(
+		circle,
+		rgba(var(--teal-rgb), 0.25) 0.5px,
+		transparent 0.5px
+	);
+	background-size: 24px 24px;
+	overflow: hidden;
 }
 
 .diagramPane :global(.react-flow__handle) {
-  background: transparent;
-  border: none;
+	background: transparent;
+	border: none;
 }
 
 .diagram {
-  opacity: 1;
-  transition: opacity 150ms ease;
+	opacity: 1;
+	transition: opacity 150ms ease;
 }
 
 .diagramHidden {
-  opacity: 0;
+	opacity: 0;
 }
 
 .activeNode {
-  filter: drop-shadow(0 0 5px rgba(var(--teal-rgb), 0.55));
-  transition: filter 180ms ease;
+	filter: drop-shadow(0 0 5px rgba(var(--teal-rgb), 0.55));
+	transition: filter 180ms ease;
 }
 
 .activeEdge :global(.react-flow__edge-path) {
-  stroke: var(--teal);
+	stroke: var(--teal);
 }
 
 .error {
-  padding: 8px 16px;
-  border-top: 1px solid var(--error);
-  background: var(--bg-surface);
-  color: var(--error);
-  font-family: var(--font-mono);
-  font-size: 11px;
+	padding: 8px 16px;
+	border-top: 1px solid var(--error);
+	background: var(--bg-surface);
+	color: var(--error);
+	font-family: var(--font-mono);
+	font-size: 11px;
 }
 
-.patternShell[data-reduced-motion='true'] *,
-.patternShell[data-reduced-motion='true'] *::before,
-.patternShell[data-reduced-motion='true'] *::after {
-  animation: none !important;
-  transition: none !important;
+.patternShell[data-reduced-motion="true"] *,
+.patternShell[data-reduced-motion="true"] *::before,
+.patternShell[data-reduced-motion="true"] *::after {
+	/* biome-ignore lint/complexity/noImportantStyles: Reduced motion must override all descendant animations. */
+	animation: none !important;
+	/* biome-ignore lint/complexity/noImportantStyles: Reduced motion must override all descendant transitions. */
+	transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .diagram,
-  .activeNode {
-    transition: none;
-  }
+	.diagram,
+	.activeNode {
+		transition: none;
+	}
 }

@@ -1,49 +1,48 @@
 .node {
-  position: relative;
-  width: 200px;
-  height: 80px;
-  font-family: var(--font-mono);
+	position: relative;
+	width: 200px;
+	height: 80px;
+	font-family: var(--font-mono);
 }
 
 .cylinder {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
 }
 
 .cap {
-  fill: transparent;
-  stroke: var(--commandBus-color);
-  stroke-width: 1;
+	fill: transparent;
+	stroke: var(--commandBus-color);
+	stroke-width: 1;
 }
 
 .side {
-  stroke: var(--commandBus-color);
-  stroke-width: 1;
+	stroke: var(--commandBus-color);
+	stroke-width: 1;
 }
 
 .label {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  pointer-events: none;
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	pointer-events: none;
 }
 
 .typeLabel {
-  font-size: 8px;
-  color: var(--text-muted);
-  letter-spacing: 1px;
-  text-transform: uppercase;
+	font-size: 8px;
+	color: var(--text-muted);
+	letter-spacing: 1px;
+	text-transform: uppercase;
 }
 
 .name {
-  font-size: 10px;
-  color: var(--commandBus-color);
-  letter-spacing: 1px;
+	font-size: 10px;
+	color: var(--commandBus-color);
+	letter-spacing: 1px;
 }
-

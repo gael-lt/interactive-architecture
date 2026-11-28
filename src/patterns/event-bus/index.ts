@@ -1,31 +1,31 @@
-import type { EventBusFact } from '../../domain/event-bus/types.ts'
-import type { PatternDefinition } from '../types.ts'
-import { adaptEventBusFacts } from './eventBusAdapter.ts'
+import type { EventBusFact } from "../../domain/event-bus/types.ts";
+import type { PatternDefinition } from "../types.ts";
+import { adaptEventBusFacts } from "./eventBusAdapter.ts";
 import {
-  captureEventBusSnapshot,
-  createEventBusGraph,
-} from './eventBusScenario.ts'
-import { projectEventBusScene } from './eventBusSceneState.ts'
+	captureEventBusSnapshot,
+	createEventBusGraph,
+} from "./eventBusScenario.ts";
+import { projectEventBusScene } from "./eventBusSceneState.ts";
 import type {
-  EventBusEvent,
-  EventBusGraph,
-  EventBusSceneState,
-  EventBusSnapshot,
-} from './types.ts'
+	EventBusEvent,
+	EventBusGraph,
+	EventBusSceneState,
+	EventBusSnapshot,
+} from "./types.ts";
 
 export const eventBusDefinition: PatternDefinition<
-  EventBusGraph,
-  EventBusFact,
-  EventBusEvent,
-  EventBusSnapshot,
-  EventBusSceneState
+	EventBusGraph,
+	EventBusFact,
+	EventBusEvent,
+	EventBusSnapshot,
+	EventBusSceneState
 > = {
-  createGraph: createEventBusGraph,
-  captureInitialSnapshot: captureEventBusSnapshot,
-  adapt: adaptEventBusFacts,
-  project: projectEventBusScene,
-}
+	createGraph: createEventBusGraph,
+	captureInitialSnapshot: captureEventBusSnapshot,
+	adapt: adaptEventBusFacts,
+	project: projectEventBusScene,
+};
 
-export { eventBusActions } from './eventBusScenario.ts'
-export { getEventBusExplanation } from './eventBusExplanations.tsx'
-export type { EventBusEvent, EventBusSceneState } from './types.ts'
+export { getEventBusExplanation } from "./eventBusExplanations.tsx";
+export { eventBusActions } from "./eventBusScenario.ts";
+export type { EventBusEvent, EventBusSceneState } from "./types.ts";
