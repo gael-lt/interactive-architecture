@@ -72,14 +72,6 @@ Playback must never re-execute domain actions. New actions append to the cumulat
 - No abbreviations — `ExecutionContext` not `ExCtx`, `description` not `desc`
 - Keep files small and focused; a file growing large is a signal it does too much
 
-### SOLID
-
-- **S** — every class/module has one reason to change; `PlaybackController` advances logical time, `PlaybackSession` coordinates recording, and pattern projectors derive scene state — keep them separate
-- **O** — extend by adding new primitives or patterns, not by modifying base classes
-- **L** — subclasses of `Handler`, `Store`, `Bus` must honour the base contract; `execute()` must not bypass the step machinery
-- **I** — prefer narrow interfaces over fat ones; callers should not depend on methods they don't use
-- **D** — depend on abstractions (`Bus<T>`, `Handler<T>`) not concrete implementations; inject dependencies rather than constructing them inside
-
 ### CSS approach
 
 Global design tokens live in `src/styles/main.css` (colors, font stacks, animation durations as CSS custom properties). Component styles use **CSS Modules** (`.module.css` co-located with the component). No Tailwind. Keep visual values in CSS; inline styles are limited to dynamic React Flow positioning and picker custom properties.
@@ -87,7 +79,6 @@ Global design tokens live in `src/styles/main.css` (colors, font stacks, animati
 ## Git
 
 - No `Co-Authored-By:` trailers in commits
-- Do not run `git init` or set `git config user.*` — the user controls identity
 - Use **Conventional Commits**: `type(scope): message`
   - `feat:` new feature or capability
   - `fix:` bug fix
