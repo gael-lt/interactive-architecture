@@ -1,22 +1,26 @@
 .panel {
+	--panel-width: 360px;
+	--panel-toggle-width: 28px;
+	--panel-border-width: 1px;
+
 	flex-shrink: 0;
-	width: 360px;
+	width: var(--panel-width);
 	height: 100%;
 	background: var(--bg-surface);
-	border-left: 1px solid var(--border);
+	border-left: var(--panel-border-width) solid var(--border);
 	display: flex;
 	flex-direction: row;
-	transition: width 200ms ease;
+	transition: width var(--duration-drawer) var(--ease-drawer);
 	overflow: hidden;
 }
 
 .panelCollapsed {
-	width: 28px;
+	width: var(--panel-toggle-width);
 }
 
 .toggle {
 	flex-shrink: 0;
-	width: 28px;
+	width: var(--panel-toggle-width);
 	height: 100%;
 	background: transparent;
 	border: none;
@@ -25,11 +29,13 @@
 	font-family: var(--font-mono);
 	font-size: 14px;
 	cursor: pointer;
-	transition: background 150ms ease;
+	transition: background var(--duration-fast) ease;
 }
 
-.toggle:hover {
-	background: var(--accent-ghost);
+@media (hover: hover) and (pointer: fine) {
+	.toggle:hover {
+		background: var(--accent-ghost);
+	}
 }
 
 .toggle:focus-visible {
@@ -37,17 +43,45 @@
 	outline-offset: -1px;
 }
 
+/* One glyph that turns with the panel, instead of swapping ▸ for ◂. */
+.toggleGlyph {
+	display: inline-block;
+	transition: rotate var(--duration-drawer) var(--ease-drawer);
+}
+
+.panelCollapsed .toggleGlyph {
+	rotate: 180deg;
+}
+
+/*
+ * Fixed width: the panel clips the content as it slides instead of the text
+ * rewrapping on every frame of the width transition.
+ */
 .content {
-	flex: 1;
+	flex: none;
+	width: calc(
+		var(--panel-width) -
+		var(--panel-toggle-width) -
+		var(--panel-border-width)
+	);
 	padding: 16px 18px;
 	overflow-y: auto;
 	color: var(--text);
 	font-size: 13px;
 	line-height: 1.55;
+	opacity: 1;
+	visibility: visible;
+	/* Expanding: fade in just after the panel starts opening. */
+	transition: opacity 200ms var(--ease-out) 60ms;
 }
 
-.contentHidden {
+/* Collapsing: fade out fast, then drop from the accessibility tree. */
+.panelCollapsed .content {
+	opacity: 0;
 	visibility: hidden;
+	transition:
+		opacity 120ms var(--ease-out),
+		visibility 0s linear 120ms;
 }
 
 .content :global(p) {
@@ -69,4 +103,12 @@
 
 .content :global(strong) {
 	font-weight: 600;
+}
+
+/* Reduced motion: no sliding or turning; keep the content fade. */
+@media (prefers-reduced-motion: reduce) {
+	.panel,
+	.toggleGlyph {
+		transition: none;
+	}
 }

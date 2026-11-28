@@ -130,6 +130,7 @@
 	--duration-fast: 150ms;
 	--duration-enter: 180ms;
 	--duration-travel: 240ms;
+	--duration-drawer: 260ms;
 
 	/* Typography */
 	--font-mono: "JetBrains Mono", ui-monospace, monospace;

@@ -20,9 +20,6 @@ export function DetailPanel({
 	const panelClassName = collapsed
 		? `${styles.panel} ${styles.panelCollapsed}`
 		: styles.panel;
-	const contentClassName = collapsed
-		? `${styles.content} ${styles.contentHidden}`
-		: styles.content;
 
 	return (
 		<aside
@@ -37,9 +34,11 @@ export function DetailPanel({
 					collapsed ? "Expand details panel" : "Collapse details panel"
 				}
 			>
-				{collapsed ? "◂" : "▸"}
+				<span className={styles.toggleGlyph} aria-hidden="true">
+					▸
+				</span>
 			</button>
-			<div className={contentClassName}>
+			<div className={styles.content}>
 				{explanation ? (
 					<div role="status" aria-live="polite" aria-atomic="true">
 						{explanation}
