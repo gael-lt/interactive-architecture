@@ -20,21 +20,21 @@ Choose a pattern in the sidebar and start an action from its client node. Use **
 All workflows go through [`just`](https://github.com/casey/just). Run `just` to list the available tasks.
 
 ```bash
-just init          # install dependencies
+just setup         # install tools, dependencies, and Chromium
 just dev           # start the development server
 just build         # create a production build
 just preview       # preview the production build
 
-just test          # run tests in watch mode
-just test-ci       # run tests once
-just test-file src/simulation/Timeline.test.ts
-just test-e2e-install # install Playwright browser engines
+just test          # run unit and component tests once
+just test-watch    # run tests in watch mode
+just coverage      # run tests with coverage
 just test-e2e      # run the browser matrix with a managed dev server
+just test-e2e-ui   # open Playwright UI mode
 
 just typecheck     # type-check without emitting files
-just lint          # lint the project
-just fmt           # format source files
-just check         # build, typecheck, lint, and run tests once
+just check         # check formatting, linting, and import organization
+just fix           # apply safe Biome fixes
+just verify        # run all local validation
 ```
 
 ## Documentation

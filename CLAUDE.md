@@ -12,16 +12,18 @@ All workflows go through `just`. Never document or suggest raw `npm`/`vite`/`vit
 
 ```bash
 just                        # list all tasks
+just setup                  # install tools, dependencies, and Chromium
 just dev                    # start dev server
-just test                   # Vitest watch mode
-just test-file <path>       # run a single test file
-just test-ci                # single run (CI)
-just test-e2e-install       # install Playwright browser engines
-just test-e2e               # browser matrix with managed dev server
+just check                  # Biome formatting, lint, and import checks
+just fix                    # apply safe Biome fixes
 just typecheck              # strict project-reference typecheck
-just lint                   # Biome checks
+just test                   # run unit and component tests once
+just test-watch             # Vitest watch mode
+just coverage               # run tests with coverage
+just test-e2e               # browser matrix with managed dev server
+just test-e2e-ui            # Playwright UI mode
 just build                  # production build
-just check                  # build + typecheck + lint + test-ci
+just verify                 # check + typecheck + test + e2e + build
 ```
 ## Architecture
 

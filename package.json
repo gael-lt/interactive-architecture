@@ -6,13 +6,7 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "tsc -b && vite build",
-		"preview": "vite preview",
-		"lint": "biome check .",
-		"test": "vitest",
-		"test:ci": "vitest run",
-		"test:e2e": "playwright test",
-		"typecheck": "tsc -b",
-		"fmt": "biome check --write ."
+		"preview": "vite preview"
 	},
 	"dependencies": {
 		"@xyflow/react": "^12.10.2",

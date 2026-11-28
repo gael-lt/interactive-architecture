@@ -1,57 +1,57 @@
-# Interarchi — all developer workflows live here.
+# ❓ Show available commands
+help:
+    @just --list --unsorted
 
-# 📋 List all available tasks (default)
-default:
-    @just --list
-
-# 🏁 Init the project
-init:
+# 🛠️ Install mise tools and project dependencies
+setup:
+    mise install
     bun install
+    playwright install chromium
 
-# 🚀 Start the Vite dev server
+# 🚀 Start the Vite development server
 dev:
-    bun run dev
+    vite --open
 
-# 🏗️  Build for production
+# 🏗️ Build the production application
 build:
-    bun run build
+    tsc -b && vite build
 
-# 🔍 Preview the production build locally
+# 👀 Preview the production build
 preview:
-    bun run preview
+    vite preview
 
-# 🧪 Run tests in watch mode
-test:
-    bun run test
-
-# 🧪 Install Playwright browser engines
-test-e2e-install:
-    bunx playwright install
-
-# 🧪 Run e2e tests
-test-e2e *ARGS:
-    bunx playwright test {{ARGS}}
-
-# ✅ Run tests once (CI mode)
-test-ci:
-    bun run test:ci
-
-# 🎯 Run a specific test file — usage: just test-file src/framework/runtime/events.test.ts
-test-file FILE:
-    bun run test:ci -- {{FILE}}
-
-# 🔎 Type-check without emitting
+# 🔎 Run TypeScript type checking
 typecheck:
-    bun run typecheck
+    tsc -b --pretty false
 
-# 🧹 Lint source files
-lint:
-    bun run lint
+# 🧹 Check formatting, linting, and import organization
+check:
+    biome check .
 
-# ✨ Format source files
-fmt:
-    bun run fmt
+# 🛠️ Apply safe Biome fixes
+fix:
+    biome check --write .
 
-# 🛡️  Run all checks (build + typecheck + lint + tests) — use before committing
-check: build typecheck lint test-ci
-    @echo "✅ All checks passed."
+# 🧪 Run unit and component tests
+test:
+    vitest run
+
+# 👀 Run tests in watch mode
+test-watch:
+    vitest
+
+# 📊 Run tests with coverage
+coverage:
+    vitest run --coverage
+
+# 🎭 Run Playwright browser tests
+test-e2e:
+    playwright test
+
+# 🖥️ Open Playwright UI mode
+test-e2e-ui:
+    playwright test --ui
+
+# ✅ Run all local validation
+verify: check typecheck test test-e2e build
+    @echo "✅ All checks passed!"

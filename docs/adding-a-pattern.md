@@ -90,4 +90,4 @@ Add an entry to `patternRegistry` in `src/patterns/registry.ts` and extend the e
 
 Add focused tests for domain behavior and emitted facts, adapter IDs and timing, projection at forward and backward cursors, and node interactions where useful. Preserve the central invariants: playback never re-executes actions, simultaneous events step atomically, the final event requires End, and new actions append only at the live end.
 
-Use `just test-file <path>` for a focused test and `just check` for the full project workflow.
+Use `just test` for the unit and component suite and `just verify` for the full project workflow.

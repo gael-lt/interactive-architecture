@@ -6,3 +6,6 @@ lefthook = {
     version = "2.1.8",
     postinstall = "lefthook install"
 }
+
+[env]
+_.path = ["node_modules/.bin"]
