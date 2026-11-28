@@ -2,10 +2,7 @@
 node = "26.1.0"
 bun = "1.4.5"
 just = "1.59.0"
-lefthook = {
-    version = "2.1.8",
-    postinstall = "lefthook install"
-}
+hk = "2.13.0"
 
 [env]
 _.path = ["node_modules/.bin"]

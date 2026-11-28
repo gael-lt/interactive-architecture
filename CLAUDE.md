@@ -12,7 +12,7 @@ All workflows go through `just`. Never document or suggest raw `npm`/`vite`/`vit
 
 ```bash
 just                        # list all tasks
-just setup                  # install tools, dependencies, and Chromium
+just setup                  # install tools, dependencies, and Playwright browsers
 just dev                    # start dev server
 just check                  # Biome formatting, lint, and import checks
 just fix                    # apply safe Biome fixes
@@ -25,6 +25,17 @@ just test-e2e-ui            # Playwright UI mode
 just build                  # production build
 just verify                 # check + typecheck + test + e2e + build
 ```
+
+## Git hooks and commits
+
+hk manages the hooks configured in `hk.pkl`:
+
+- Pre-commit checks cover repository hygiene, Biome, TypeScript, the production build, Vitest, and Playwright, subject to each step's file filters.
+- The commit-message hook enforces Conventional Commits.
+- Run `hk install` once after cloning if the hooks are not enabled.
+- Use `hk validate` to validate the configuration and `hk check` to run configured checks.
+- Do not bypass failing hooks. Fix the underlying issue or report it accurately.
+
 ## Architecture
 
 - `src/domain/`: pure TypeScript behavior and observed domain facts; no React, CSS, or browser-rendering imports.

@@ -20,7 +20,7 @@ Choose a pattern in the sidebar and start an action from its client node. Use **
 All workflows go through [`just`](https://github.com/casey/just). Run `just` to list the available tasks.
 
 ```bash
-just setup         # install tools, dependencies, and Chromium
+just setup         # install tools, dependencies, and Playwright browsers
 just dev           # start the development server
 just build         # create a production build
 just preview       # preview the production build
@@ -36,6 +36,12 @@ just check         # check formatting, linting, and import organization
 just fix           # apply safe Biome fixes
 just verify        # run all local validation
 ```
+
+## Git hooks
+
+Run `hk install` once after cloning to enable the Git hooks. Pre-commit checks cover repository hygiene, Biome, TypeScript, the production build, Vitest, and Playwright, subject to each step's file filters. The commit-message hook enforces Conventional Commits.
+
+Use `hk check` to run the configured checks and `hk validate` to validate `hk.pkl`.
 
 ## Documentation
 

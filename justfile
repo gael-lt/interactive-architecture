@@ -6,7 +6,7 @@ help:
 setup:
     mise install
     bun install
-    playwright install chromium
+    playwright install chromium webkit
 
 # 🚀 Start the Vite development server
 dev:
