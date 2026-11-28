@@ -4,13 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "npx vite",
+    "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "npx vite preview",
+    "preview": "vite preview",
     "lint": "eslint .",
-    "test": "npx vitest",
-    "test:ci": "npx vitest run",
-    "test:e2e": "npx playwright test",
+    "test": "vitest",
+    "test:ci": "vitest run",
+    "test:e2e": "playwright test",
     "typecheck": "tsc -b",
     "fmt": "prettier --write \"src/**/*.{ts,tsx,css}\""
   },

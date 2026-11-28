@@ -6,51 +6,51 @@ default:
 
 # 🏁 Init the project
 init:
-    npm install
+    bun install
 
 # 🚀 Start the Vite dev server
 dev:
-    npm run dev
+    bun run dev
 
 # 🏗️  Build for production
 build:
-    npm run build
+    bun run build
 
 # 🔍 Preview the production build locally
 preview:
-    npm run preview
+    bun run preview
 
 # 🧪 Run tests in watch mode
 test:
-    npm run test
+    bun run test
 
 # 🧪 Install Playwright browser engines
 test-e2e-install:
-    npx playwright install
+    bunx playwright install
 
 # 🧪 Run e2e tests
 test-e2e *ARGS:
-    npx playwright test {{ARGS}}
+    bunx playwright test {{ARGS}}
 
 # ✅ Run tests once (CI mode)
 test-ci:
-    npm run test:ci
+    bun run test:ci
 
 # 🎯 Run a specific test file — usage: just test-file src/framework/runtime/events.test.ts
 test-file FILE:
-    npm run test:ci -- {{FILE}}
+    bun run test:ci -- {{FILE}}
 
 # 🔎 Type-check without emitting
 typecheck:
-    npm run typecheck
+    bun run typecheck
 
 # 🧹 Lint source files
 lint:
-    npm run lint
+    bun run lint
 
 # ✨ Format source files
 fmt:
-    npm run fmt
+    bun run fmt
 
 # 🛡️  Run all checks (build + typecheck + lint + tests) — use before committing
 check: build typecheck lint test-ci
