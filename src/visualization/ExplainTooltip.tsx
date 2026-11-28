@@ -3,6 +3,7 @@ import { useReactFlow, useStore } from "@xyflow/react";
 import type { ReactNode } from "react";
 import type { SemanticEvent } from "../simulation/types.ts";
 import styles from "./ExplainTooltip.module.css";
+import { useAnchorTravel } from "./useAnchorTravel.ts";
 
 interface ExplainTooltipProps {
 	readonly event: SemanticEvent;
@@ -23,6 +24,7 @@ export function ExplainTooltip({
 }: ExplainTooltipProps) {
 	const reactFlow = useReactFlow();
 	const transform = useStore((store) => store.transform);
+	const { traveling, onTravelSettled } = useAnchorTravel(anchorId);
 	const node = reactFlow.getNode(anchorId);
 
 	if (!node) {
@@ -36,16 +38,20 @@ export function ExplainTooltip({
 
 	return (
 		<div
-			key={event.id}
 			className={styles.tooltip}
 			style={{
-				transform: `translate3d(${screenX}px, ${screenY}px, 0) translate(-50%, calc(-100% - 16px))`,
+				translate: `calc(${screenX}px - 50%) calc(${screenY}px - 100% - var(--tooltip-gap))`,
 			}}
 			role="group"
 			aria-label="Current step explanation"
 			data-event-id={event.id}
+			data-traveling={traveling}
+			onTransitionEnd={onTravelSettled}
+			onTransitionCancel={onTravelSettled}
 		>
-			<span className={styles.content}>{content}</span>
+			<span key={event.id} className={styles.content}>
+				{content}
+			</span>
 			<div className={styles.footer}>
 				<button
 					type="button"

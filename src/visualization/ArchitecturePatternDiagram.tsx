@@ -208,7 +208,6 @@ function Inner<
 					>
 						{currentEvent && explanation ? (
 							<ExplainTooltip
-								key={currentEvent.id}
 								event={currentEvent}
 								anchorId={explanation.anchorId}
 								content={explanation.tooltip}

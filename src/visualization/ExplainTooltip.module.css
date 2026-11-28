@@ -1,5 +1,6 @@
 .tooltip {
 	--tooltip-arrow-size: 10px;
+	--tooltip-gap: 16px;
 
 	position: absolute;
 	top: 0;
@@ -20,21 +21,44 @@
 	letter-spacing: 0.3px;
 	line-height: 1.6;
 	pointer-events: auto;
+	/* Grow out of the arrow, which points at the anchor node. */
 	transform-origin: bottom center;
-	animation: tooltip-enter 180ms ease-out;
+	opacity: 1;
+	scale: 1;
+	transition:
+		opacity var(--duration-enter) var(--ease-out),
+		scale var(--duration-enter) var(--ease-out);
+
+	@starting-style {
+		opacity: 0;
+		scale: 0.97;
+	}
 }
 
-@keyframes tooltip-enter {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
+/*
+ * Position transitions only while moving between anchors: panning and
+ * zooming must track the pointer 1:1, so the default stays untransitioned.
+ */
+.tooltip[data-traveling="true"] {
+	transition:
+		opacity var(--duration-enter) var(--ease-out),
+		scale var(--duration-enter) var(--ease-out),
+		translate var(--duration-travel) var(--ease-in-out);
 }
 
 .content {
 	padding: 10px 12px;
+	filter: blur(0);
+	opacity: 1;
+	transition:
+		filter var(--duration-travel) var(--ease-out),
+		opacity var(--duration-travel) var(--ease-out);
+
+	/* Remounted per step: the new text resolves out of a soft blur. */
+	@starting-style {
+		filter: blur(2px);
+		opacity: 0.4;
+	}
 }
 
 .footer {
@@ -71,8 +95,10 @@
 	text-transform: uppercase;
 	cursor: pointer;
 	transition:
-		background 150ms ease,
-		border-color 150ms ease;
+		background var(--duration-fast) ease,
+		border-color var(--duration-fast) ease,
+		color var(--duration-fast) ease,
+		scale var(--duration-press) var(--ease-out);
 }
 
 .button:focus-visible {
@@ -85,16 +111,45 @@
 	opacity: 0.45;
 }
 
-.button:hover:not(:disabled) {
-	border-color: var(--accent);
-	background: var(--accent);
-	color: var(--on-accent);
+.button:active:not(:disabled) {
+	scale: 0.97;
 }
 
+@media (hover: hover) and (pointer: fine) {
+	.button:hover:not(:disabled) {
+		border-color: var(--accent);
+		background: var(--accent);
+		color: var(--on-accent);
+	}
+}
+
+/* Reduced motion: keep the fades that aid reading, drop all movement. */
 @media (prefers-reduced-motion: reduce) {
 	.tooltip,
+	.tooltip[data-traveling="true"] {
+		transition: opacity var(--duration-enter) ease;
+
+		@starting-style {
+			scale: 1;
+		}
+	}
+
+	.content {
+		transition: opacity var(--duration-fast) ease;
+
+		@starting-style {
+			filter: blur(0);
+		}
+	}
+
 	.button {
-		animation: none;
-		transition: none;
+		transition:
+			background var(--duration-fast) ease,
+			border-color var(--duration-fast) ease,
+			color var(--duration-fast) ease;
+	}
+
+	.button:active:not(:disabled) {
+		scale: 1;
 	}
 }
