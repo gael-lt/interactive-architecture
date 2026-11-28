@@ -1,82 +1,126 @@
-/* src/styles/main.css — light teaching theme */
+/* src/styles/main.css — cream paper, violet ink, mint theme */
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 
 :root {
+	color-scheme: light;
+
+	/* Brand */
+	--paper: #fbefe4;
+	--paper-rgb: 251, 239, 228;
+	--ink: #212033;
+	--ink-rgb: 33, 32, 51;
+
 	/* Backgrounds */
-	--bg-base: #f7f9fb;
-	--bg-surface: #ffffff;
-	--bg-raised: #ffffff;
-	--bg-hover: #eef2f7;
+	--bg-base: var(--paper);
+	--bg-surface: #fdf6ef;
+	--bg-raised: #fffaf6;
+	--bg-hover: #f3e2d3;
 
-	/* Teal */
-	--teal: #0d9488;
-	--teal-dim: #5eead4;
-	--teal-muted: #115e59;
-	--teal-ghost: rgba(13, 148, 136, 0.1);
-	--teal-rgb: 13, 148, 136;
+	/* Accent — mint, reserved for "current or actionable".
+	   --accent is a fill: use it on ink or as a decorative bar/glow.
+	   --accent-strong is the same hue dark enough for text, lines and
+	   outlines on paper. */
+	--accent: #27d297;
+	--accent-strong: #0f7a56;
+	--accent-ghost: rgba(39, 210, 151, 0.16);
+	--accent-rgb: 39, 210, 151;
+	--on-accent: var(--ink);
 
-	/* Indigo */
-	--indigo: #4f46e5;
-	--indigo-dim: #a5b4fc;
-	--indigo-muted: #3730a3;
-	--indigo-ghost: rgba(79, 70, 229, 0.1);
-	--indigo-rgb: 79, 70, 229;
+	/* Sidebar — violet ink */
+	--sidebar-bg: var(--ink);
+	--sidebar-hover: #2e2d45;
+	--sidebar-text: var(--paper);
+	--sidebar-text-muted: #a5a3ba;
+	--sidebar-border: rgba(var(--paper-rgb), 0.1);
 
-	/* Rose */
-	--rose: #e11d48;
-	--rose-dim: #fda4af;
-	--rose-muted: #9f1239;
-	--rose-ghost: rgba(225, 29, 72, 0.1);
-	--rose-rgb: 225, 29, 72;
+	/*
+	 * Domain palette — one hue family per architectural role, spread around
+	 * the wheel and kept clear of the mint accent (159°). All sit at
+	 * 4.4–6.4:1 on paper so they read with equal weight.
+	 *   command / handler / database → sky (214°)
+	 *   bus / controller             → indigo (253°, shares the ink's family)
+	 *   event / event handler        → amber (26°)
+	 *   query / query handler        → emerald (95°)
+	 *   client                       → grey
+	 * Dim = 60% toward paper, muted = 30% darker.
+	 */
 
-	/* Emerald */
-	--emerald: #059669;
-	--emerald-dim: #6ee7b7;
-	--emerald-muted: #065f46;
-	--emerald-ghost: rgba(5, 150, 105, 0.1);
-	--emerald-rgb: 5, 150, 105;
+	/* Teal — petrol */
+	--teal: #0b6e80;
+	--teal-dim: #9bbbbc;
+	--teal-muted: #084d5a;
+	--teal-ghost: rgba(11, 110, 128, 0.14);
+	--teal-rgb: 11, 110, 128;
 
-	/* Sky */
-	--sky: #0284c7;
-	--sky-dim: #7dd3fc;
-	--sky-muted: #075985;
-	--sky-ghost: rgba(2, 132, 199, 0.1);
-	--sky-rgb: 2, 132, 199;
+	/* Indigo — violet */
+	--indigo: #5a3fc0;
+	--indigo-dim: #bba9d6;
+	--indigo-muted: #3f2c86;
+	--indigo-ghost: rgba(90, 63, 192, 0.14);
+	--indigo-rgb: 90, 63, 192;
 
-	/* Amber */
-	--amber: #d97706;
-	--amber-dim: #fcd34d;
-	--amber-muted: #92400e;
-	--amber-ghost: rgba(217, 119, 6, 0.1);
-	--amber-rgb: 217, 119, 6;
+	/* Rose — crimson */
+	--rose: #c0283f;
+	--rose-dim: #e39fa2;
+	--rose-muted: #861c2c;
+	--rose-ghost: rgba(192, 40, 63, 0.14);
+	--rose-rgb: 192, 40, 63;
+
+	/* Emerald — grass */
+	--emerald: #3f7d12;
+	--emerald-dim: #b0c190;
+	--emerald-muted: #2c580d;
+	--emerald-ghost: rgba(63, 125, 18, 0.14);
+	--emerald-rgb: 63, 125, 18;
+
+	/* Sky — royal blue */
+	--sky: #1f62b8;
+	--sky-dim: #a3b7d2;
+	--sky-muted: #164581;
+	--sky-ghost: rgba(31, 98, 184, 0.14);
+	--sky-rgb: 31, 98, 184;
+
+	/* Amber — burnt orange */
+	--amber: #b4530a;
+	--amber-dim: #dfb18d;
+	--amber-muted: #7e3a07;
+	--amber-ghost: rgba(180, 83, 10, 0.14);
+	--amber-rgb: 180, 83, 10;
 
 	/* Grey (neutral — edges and clients) */
-	--grey: #64748b;
-	--grey-dim: #cbd5e1;
-	--grey-muted: #334155;
-	--grey-ghost: rgba(100, 116, 139, 0.1);
-	--grey-rgb: 100, 116, 139;
+	--grey: #6c6a80;
+	--grey-dim: #c2babc;
+	--grey-muted: #4c4a5a;
+	--grey-ghost: rgba(108, 106, 128, 0.12);
+	--grey-rgb: 108, 106, 128;
 
 	/* White */
 	--white: #ffffff;
-	--white-dim: #f8fafc;
-	--white-muted: #cbd5e1;
+	--white-dim: #fffaf6;
+	--white-muted: #c2babc;
 	--white-ghost: rgba(255, 255, 255, 0.12);
 	--white-rgb: 255, 255, 255;
 
 	/* Text */
-	--text: #1e293b;
-	--text-dim: #475569;
-	--text-muted: #64748b;
+	--text: var(--ink);
+	--text-dim: #48465e;
+	--text-muted: #6c6a80;
 
 	/* Borders */
-	--border: rgba(13, 148, 136, 0.25);
-	--border-dim: rgba(13, 148, 136, 0.1);
+	--border: rgba(var(--ink-rgb), 0.18);
+	--border-dim: rgba(var(--ink-rgb), 0.08);
 
 	/* Semantic */
-	--error: #dc2626;
-	--warning: #ca8a04;
-	--success: #16a34a;
+	--error: #b42318;
+	--warning: var(--amber);
+	--success: var(--emerald);
+
+	/* Elevation */
+	--shadow-raised: 0 4px 16px rgba(var(--ink-rgb), 0.12);
+
+	/* Grid */
+	--grid-dot: rgba(var(--ink-rgb), 0.2);
+	--grid-size: 24px;
 
 	/* Typography */
 	--font-mono: "JetBrains Mono", ui-monospace, monospace;

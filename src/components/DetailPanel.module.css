@@ -21,7 +21,7 @@
 	background: transparent;
 	border: none;
 	border-right: 1px solid var(--border-dim);
-	color: var(--teal);
+	color: var(--accent-strong);
 	font-family: var(--font-mono);
 	font-size: 14px;
 	cursor: pointer;
@@ -29,11 +29,11 @@
 }
 
 .toggle:hover {
-	background: var(--teal-ghost);
+	background: var(--accent-ghost);
 }
 
 .toggle:focus-visible {
-	outline: 1px solid var(--teal);
+	outline: 1px solid var(--accent-strong);
 	outline-offset: -1px;
 }
 
@@ -61,8 +61,8 @@
 .content :global(code) {
 	font-family: var(--font-mono);
 	font-size: 12px;
-	color: var(--teal-dim);
-	background: var(--teal-ghost);
+	color: var(--accent-strong);
+	background: var(--accent-ghost);
 	padding: 1px 4px;
 	border-radius: 2px;
 }

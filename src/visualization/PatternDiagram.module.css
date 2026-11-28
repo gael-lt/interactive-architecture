@@ -21,10 +21,10 @@
 	background-color: var(--bg-base);
 	background-image: radial-gradient(
 		circle,
-		rgba(var(--teal-rgb), 0.25) 0.5px,
-		transparent 0.5px
+		var(--grid-dot) 0.6px,
+		transparent 0.6px
 	);
-	background-size: 24px 24px;
+	background-size: var(--grid-size) var(--grid-size);
 	overflow: hidden;
 }
 
@@ -43,12 +43,12 @@
 }
 
 .activeNode {
-	filter: drop-shadow(0 0 5px rgba(var(--teal-rgb), 0.55));
+	filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), 0.7));
 	transition: filter 180ms ease;
 }
 
 .activeEdge :global(.react-flow__edge-path) {
-	stroke: var(--teal);
+	stroke: var(--accent-strong);
 }
 
 .error {

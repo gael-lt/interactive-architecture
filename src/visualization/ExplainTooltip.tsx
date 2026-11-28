@@ -45,15 +45,17 @@ export function ExplainTooltip({
 			aria-label="Current step explanation"
 			data-event-id={event.id}
 		>
-			<span>{content}</span>
-			<button
-				type="button"
-				className={styles.button}
-				onClick={onStep}
-				disabled={disabled}
-			>
-				{isTerminalStep ? "End" : "Next →"}
-			</button>
+			<span className={styles.content}>{content}</span>
+			<div className={styles.footer}>
+				<button
+					type="button"
+					className={styles.button}
+					onClick={onStep}
+					disabled={disabled}
+				>
+					{isTerminalStep ? "End" : "Next →"}
+				</button>
+			</div>
 			<span className={styles.arrow} aria-hidden="true" />
 		</div>
 	);

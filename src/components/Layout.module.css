@@ -10,8 +10,7 @@
 
 .sidebar {
 	width: 160px;
-	background: var(--bg-surface);
-	border-right: 1px solid var(--border);
+	background: var(--sidebar-bg);
 	display: flex;
 	flex-direction: column;
 	flex-shrink: 0;
@@ -21,8 +20,8 @@
 	padding: 14px 0;
 	display: flex;
 	justify-content: center;
-	border-bottom: 1px solid var(--border-dim);
-	color: var(--teal);
+	border-bottom: 1px solid var(--sidebar-border);
+	color: var(--sidebar-text);
 }
 
 .logoMarkSvg {
@@ -45,16 +44,20 @@
 	align-items: center;
 	gap: 4px;
 	text-decoration: none;
-	color: var(--teal);
-	transition: background 150ms ease;
+	color: var(--sidebar-text-muted);
+	transition:
+		background 150ms ease,
+		color 150ms ease;
 }
 
 .navItem:hover {
-	background: var(--bg-hover);
+	background: var(--sidebar-hover);
+	color: var(--sidebar-text);
 }
 
 .navItem.active {
-	background: rgba(var(--teal-rgb), 0.08);
+	background: var(--sidebar-hover);
+	color: var(--sidebar-text);
 }
 
 .navItem.active::before {
@@ -63,9 +66,8 @@
 	left: 0;
 	top: 0;
 	bottom: 0;
-	width: 2px;
-	background: var(--teal);
-	box-shadow: 0 0 6px var(--teal);
+	width: 3px;
+	background: var(--accent);
 }
 
 .navLabel {
@@ -79,13 +81,13 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	border-top: 1px solid var(--border-dim);
+	border-top: 1px solid var(--sidebar-border);
 	gap: 1px;
 }
 
 .projectName span {
 	font-size: 7px;
-	color: var(--text-muted);
+	color: var(--sidebar-text-muted);
 	font-family: var(--font-mono);
 	letter-spacing: 1px;
 	text-transform: uppercase;
@@ -105,7 +107,7 @@
 .header {
 	height: 36px;
 	background: var(--bg-surface);
-	border-bottom: 1px solid rgba(var(--teal-rgb), 0.2);
+	border-bottom: 1px solid var(--border);
 	display: flex;
 	align-items: center;
 	padding: 0 20px;

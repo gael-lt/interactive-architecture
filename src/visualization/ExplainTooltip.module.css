@@ -1,21 +1,24 @@
 .tooltip {
+	--tooltip-arrow-size: 10px;
+
 	position: absolute;
 	top: 0;
 	left: 0;
 	z-index: 10;
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
-	min-width: 180px;
-	max-width: 260px;
-	padding: 10px 12px;
+	min-width: 200px;
+	max-width: 280px;
 	border: 1px solid var(--border);
-	background: var(--bg-surface);
+	border-top: 3px solid var(--accent);
+	border-radius: 3px;
+	background: var(--bg-raised);
+	box-shadow: var(--shadow-raised);
 	color: var(--text);
 	font-family: var(--font-mono);
 	font-size: 12px;
-	letter-spacing: 0.5px;
-	line-height: 1.65;
+	letter-spacing: 0.3px;
+	line-height: 1.6;
 	pointer-events: auto;
 	transform-origin: bottom center;
 	animation: tooltip-enter 180ms ease-out;
@@ -30,33 +33,50 @@
 	}
 }
 
+.content {
+	padding: 10px 12px;
+}
+
+.footer {
+	display: flex;
+	justify-content: flex-end;
+	padding: 8px 12px;
+	border-top: 1px solid var(--border-dim);
+	background: var(--bg-surface);
+	border-radius: 0 0 3px 3px;
+}
+
 .arrow {
 	position: absolute;
 	left: 50%;
-	bottom: -9px;
-	width: 0;
-	height: 0;
-	border-left: 6px solid transparent;
-	border-right: 6px solid transparent;
-	border-top: 8px solid var(--border);
-	transform: translateX(-50%);
+	bottom: calc(var(--tooltip-arrow-size) / -2 - 1px);
+	width: var(--tooltip-arrow-size);
+	height: var(--tooltip-arrow-size);
+	border-right: 1px solid var(--border);
+	border-bottom: 1px solid var(--border);
+	background: var(--bg-surface);
+	transform: translateX(-50%) rotate(45deg);
 }
 
 .button {
-	align-self: flex-end;
-	padding: 3px 10px;
-	border: 1px solid var(--border-dim);
-	background: transparent;
-	color: var(--teal);
+	padding: 4px 12px;
+	border: 1px solid var(--ink);
+	border-radius: 2px;
+	background: var(--ink);
+	color: var(--paper);
 	font-family: var(--font-mono);
 	font-size: 10px;
-	letter-spacing: 0.5px;
+	font-weight: 600;
+	letter-spacing: 1px;
+	text-transform: uppercase;
 	cursor: pointer;
-	transition: background 150ms ease;
+	transition:
+		background 150ms ease,
+		border-color 150ms ease;
 }
 
 .button:focus-visible {
-	outline: 2px solid var(--teal);
+	outline: 2px solid var(--accent-strong);
 	outline-offset: 2px;
 }
 
@@ -66,7 +86,9 @@
 }
 
 .button:hover:not(:disabled) {
-	background: var(--teal-ghost);
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--on-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
