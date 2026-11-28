@@ -1,3 +1,4 @@
+/* biome-ignore-all lint/a11y/useSemanticElements: The non-form explanation tooltip is intentionally exposed as a labelled group. */
 import { useReactFlow, useStore } from "@xyflow/react";
 import type { ReactNode } from "react";
 import type { SemanticEvent } from "../simulation/types.ts";
@@ -34,12 +35,13 @@ export function ExplainTooltip({
 	const screenY = panY + node.position.y * zoom;
 
 	return (
-		<section
+		<div
 			key={event.id}
 			className={styles.tooltip}
 			style={{
 				transform: `translate3d(${screenX}px, ${screenY}px, 0) translate(-50%, calc(-100% - 16px))`,
 			}}
+			role="group"
 			aria-label="Current step explanation"
 			data-event-id={event.id}
 		>
@@ -53,6 +55,6 @@ export function ExplainTooltip({
 				{isTerminalStep ? "End" : "Next →"}
 			</button>
 			<span className={styles.arrow} aria-hidden="true" />
-		</section>
+		</div>
 	);
 }
