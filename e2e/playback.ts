@@ -4,10 +4,6 @@ export function currentExplanation(page: Page) {
 	return page.getByRole("group", { name: "Current step explanation" });
 }
 
-export function eventHistory(page: Page) {
-	return page.getByRole("region", { name: "Event history" });
-}
-
 export async function completeCurrentAction(page: Page, eventCount: number) {
 	const tooltip = currentExplanation(page);
 

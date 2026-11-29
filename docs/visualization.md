@@ -21,10 +21,10 @@ The graph descriptors become React Flow nodes and dashed edges. On every relevan
 1. calls `getNodeData` for each node;
 2. marks nodes whose IDs occur in `sceneState.activeComponentIds` as active;
 3. marks an edge active when both its source and target are active, enabling its active styling and animation;
-4. derives the current explanation and applied-event history from semantic events;
+4. derives the current explanation from semantic events;
 5. passes the current semantic event and manual stepping state to `ExplainTooltip`.
 
-The current event supplies `activeComponentIds` and the explanation anchor. At completed playback, the generic renderer hides the current-event tooltip and detailed explanation, while the projected history remains available.
+The current event supplies `activeComponentIds` and the explanation anchor. At completed playback, the generic renderer hides the current-event tooltip and detailed explanation.
 
 ## React Flow and ELK
 
@@ -36,7 +36,7 @@ The renderer is wrapped in `ReactFlowProvider`. React Flow supplies the interact
 
 `ExplainTooltip` positions the current event's short explanation above its `anchorId` node using the React Flow viewport transform. It also provides the same Next/End action as the main controls.
 
-`DetailPanel` shows the pattern intro when there is no current explanation, otherwise the event's detailed explanation. `EventHistory` lists only events applied at the current cursor, with kind, logical start time, and summary. Manual stepping therefore advances the diagram and its explanatory history together.
+`DetailPanel` shows the pattern intro when there is no current explanation, otherwise the event's detailed explanation.
 
 ## Styling and motion
 

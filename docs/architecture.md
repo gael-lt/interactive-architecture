@@ -24,7 +24,7 @@ The application separates **what the domain did** from **how the user explores i
 4. **Adapt facts to semantic events.** The pattern's pure `adapt` function adds stable IDs, sequence numbers, logical times, durations, subject IDs, causality, and explanation IDs.
 5. **Append to a deterministic timeline.** The session preserves earlier events and creates a new timeline containing the old and new events. `createTimeline` validates and orders them.
 6. **Project scene state purely.** The pattern's `project` function starts from the original initial snapshot and applies the event prefix selected by the playback cursor. It does not call the domain graph.
-7. **Render the projection.** `ArchitecturePatternDiagram` maps scene state and action callbacks into node data, active components, explanations, history, and controls.
+7. **Render the projection.** `ArchitecturePatternDiagram` maps scene state and action callbacks into node data, active components, explanations, and controls.
 
 The important distinction is between the **live graph**, which reflects all executed actions, and the **projected scene**, which may show any historical cursor. Playback changes only the cursor and projection.
 

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { currentExplanation, eventHistory } from "./playback.ts";
+import { currentExplanation } from "./playback.ts";
 
 test("Query Bus reveals its deterministic result only at client receipt", async ({
 	page,
@@ -20,6 +20,4 @@ test("Query Bus reveals its deterministic result only at client receipt", async 
 	await tooltip.getByRole("button", { name: "Next →" }).click();
 	await expect(page.getByText("color=emerald", { exact: true })).toBeVisible();
 	await tooltip.getByRole("button", { name: "End" }).click();
-
-	await expect(eventHistory(page).getByRole("listitem")).toHaveCount(5);
 });

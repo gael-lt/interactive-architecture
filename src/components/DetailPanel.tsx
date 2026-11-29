@@ -1,13 +1,11 @@
 import type { ReactNode } from "react";
 import styles from "./DetailPanel.module.css";
-import { EventHistory, type EventHistoryEntry } from "./EventHistory.tsx";
 
 interface DetailPanelProps {
 	readonly collapsed: boolean;
 	readonly onToggle: () => void;
 	readonly intro: ReactNode;
 	readonly explanation?: ReactNode;
-	readonly history: readonly EventHistoryEntry[];
 }
 
 export function DetailPanel({
@@ -15,7 +13,6 @@ export function DetailPanel({
 	onToggle,
 	intro,
 	explanation,
-	history,
 }: DetailPanelProps) {
 	const panelClassName = collapsed
 		? `${styles.panel} ${styles.panelCollapsed}`
@@ -46,7 +43,6 @@ export function DetailPanel({
 				) : (
 					intro
 				)}
-				<EventHistory entries={history} />
 			</div>
 		</aside>
 	);

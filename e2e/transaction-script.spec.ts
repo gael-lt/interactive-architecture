@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { completeCurrentAction, eventHistory } from "./playback.ts";
+import { completeCurrentAction } from "./playback.ts";
 
 test("Transaction Script persists updates and reads the projected row", async ({
 	page,
@@ -28,5 +28,4 @@ test("Transaction Script persists updates and reads the projected row", async ({
 	await completeCurrentAction(page, 4);
 
 	await expect(page.getByText("circle / amber", { exact: true })).toBeVisible();
-	await expect(eventHistory(page).getByRole("listitem")).toHaveCount(9);
 });

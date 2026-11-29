@@ -1,20 +1,25 @@
 import { expect, test } from "@playwright/test";
-import { completeCurrentAction, eventHistory } from "./playback.ts";
+import { currentExplanation } from "./playback.ts";
 
-test("Event Bus records subscriber fan-out in registration order", async ({
+test("Event Bus delivers to subscribers in registration order", async ({
 	page,
 }) => {
 	await page.goto("/event-bus");
 	await page.getByRole("button", { name: "Shape has changed" }).click();
 
-	await completeCurrentAction(page, 4);
+	const tooltip = currentExplanation(page);
+	const stepDetails = page.getByRole("complementary", { name: "Step details" });
+	const next = tooltip.getByRole("button", { name: "Next →" });
 
-	const entries = eventHistory(page).getByRole("listitem");
-	await expect(entries).toHaveCount(4);
-	await expect(entries.nth(2)).toContainText(
-		"WhenShapeHasChangedDoSomething received",
+	await next.click();
+	await next.click();
+	await expect(stepDetails).toContainText(
+		"WhenShapeHasChangedDoSomething receives",
 	);
-	await expect(entries.nth(3)).toContainText(
-		"WhenShapeHasChangedDoSomethingElse received",
+	await next.click();
+	await expect(stepDetails).toContainText(
+		"WhenShapeHasChangedDoSomethingElse receives",
 	);
+	await tooltip.getByRole("button", { name: "End" }).click();
+	await expect(tooltip).toHaveCount(0);
 });

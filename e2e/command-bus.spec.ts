@@ -1,9 +1,5 @@
 import { expect, test } from "@playwright/test";
-import {
-	completeCurrentAction,
-	currentExplanation,
-	eventHistory,
-} from "./playback.ts";
+import { completeCurrentAction, currentExplanation } from "./playback.ts";
 
 test.describe("Command Bus guided playback", () => {
 	test("runs each action through tooltip Next and End controls", async ({
@@ -33,12 +29,10 @@ test.describe("Command Bus guided playback", () => {
 		await tooltip.getByRole("button", { name: "End" }).click();
 
 		await expect(tooltip).toHaveCount(0);
-		await expect(eventHistory(page).getByRole("listitem")).toHaveCount(3);
 		await expect(changeShape).toBeEnabled();
 
 		await page.getByRole("button", { name: "Change color" }).click();
 		await completeCurrentAction(page, 3);
-		await expect(eventHistory(page).getByRole("listitem")).toHaveCount(6);
 	});
 
 	test("preserves manual stepping with reduced motion", async ({ page }) => {
@@ -48,6 +42,5 @@ test.describe("Command Bus guided playback", () => {
 		await expect(page.locator('[data-reduced-motion="true"]')).toBeVisible();
 		await page.getByRole("button", { name: "Change color" }).click();
 		await completeCurrentAction(page, 3);
-		await expect(eventHistory(page).getByRole("listitem")).toHaveCount(3);
 	});
 });

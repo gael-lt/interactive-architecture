@@ -181,19 +181,6 @@ function Inner<
 		() => (currentEvent ? config.getExplanation(currentEvent) : undefined),
 		[currentEvent, config],
 	);
-	const history = useMemo(
-		() =>
-			snapshot.sceneState.history.map((event) => {
-				const eventExplanation = config.getExplanation(event);
-				return {
-					id: event.id,
-					kind: event.kind,
-					time: event.time,
-					summary: eventExplanation.summary,
-				};
-			}),
-		[snapshot.sceneState.history, config],
-	);
 
 	return (
 		<div className={styles.patternShell} data-reduced-motion={reducedMotion}>
@@ -234,7 +221,6 @@ function Inner<
 					onToggle={() => setCollapsed((value) => !value)}
 					intro={config.intro}
 					explanation={explanation?.detailed}
-					history={history}
 				/>
 			</div>
 			{snapshot.error ? (
