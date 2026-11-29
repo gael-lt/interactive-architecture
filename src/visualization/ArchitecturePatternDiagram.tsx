@@ -1,5 +1,6 @@
 import {
 	type Edge,
+	type EdgeTypes,
 	type Node,
 	type NodeTypes,
 	ReactFlow,
@@ -30,6 +31,8 @@ import type {
 import type { SemanticEvent } from "../simulation/types.ts";
 import { ExplainTooltip } from "./ExplainTooltip.tsx";
 import styles from "./PatternDiagram.module.css";
+import { SparkEdge } from "./SparkEdge.tsx";
+import { findSparkDirection } from "./sparkDirection.ts";
 import { useElkLayout } from "./useElkLayout.ts";
 
 export interface PatternNodeDataContext<TGraph, TSceneState> {
@@ -64,6 +67,8 @@ export interface PatternConfig<
 
 const NO_SPOTLIGHT_COMPONENTS: readonly string[] = [];
 
+const EDGE_TYPES: EdgeTypes = { spark: SparkEdge };
+
 function buildNodes(components: readonly PatternComponentDescriptor[]): Node[] {
 	return components.map((component) => ({
 		id: component.id,
@@ -76,6 +81,7 @@ function buildNodes(components: readonly PatternComponentDescriptor[]): Node[] {
 function buildEdges(descriptors: readonly PatternEdgeDescriptor[]): Edge[] {
 	return descriptors.map((edge) => ({
 		id: edge.id,
+		type: "spark",
 		source: edge.source,
 		target: edge.target,
 	}));
@@ -161,11 +167,14 @@ function Inner<
 					spotlightComponentIds.includes(edge.target);
 				return {
 					...edge,
-					animated: active,
 					className: active ? styles.activeEdge : undefined,
+					data: {
+						sparkDirection: findSparkDirection(edge, spotlightComponentIds),
+						sparkKey: currentEvent?.id,
+					},
 				};
 			}),
-		[layoutEdges, spotlightComponentIds],
+		[layoutEdges, spotlightComponentIds, currentEvent?.id],
 	);
 
 	const explanation = useMemo(
@@ -196,6 +205,7 @@ function Inner<
 						onNodesChange={onNodesChange}
 						onEdgesChange={onEdgesChange}
 						nodeTypes={config.nodeTypes}
+						edgeTypes={EDGE_TYPES}
 						defaultEdgeOptions={{ selectable: false }}
 						fitView
 						zoomOnScroll

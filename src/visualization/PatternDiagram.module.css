@@ -97,10 +97,6 @@
 	opacity: var(--spotlight-edge-dim-opacity);
 }
 
-.diagramPane :global(.react-flow__edge) {
-	transition: opacity var(--spotlight-enter) ease;
-}
-
 /*
  * Box nodes: a light card lifted off the paper, tinted with the role colour
  * (an opaque mix: a translucent tint over the cream reads as grey), border thickened to 2px by a
@@ -143,9 +139,6 @@
 .diagramPane :global(.react-flow__edge-path) {
 	stroke: var(--grey);
 	stroke-dasharray: 5 5;
-	transition:
-		stroke var(--spotlight-enter) ease,
-		stroke-width var(--spotlight-enter) ease;
 }
 
 .diagramPane .activeEdge :global(.react-flow__edge-path) {

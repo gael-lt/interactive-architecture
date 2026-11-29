@@ -1,0 +1,49 @@
+/*
+ * A short glint that runs from sender to receiver, rests, then runs again
+ * while the step is showing. The path is normalised to a length of 1, so the
+ * dash is a fraction of the edge whatever its length, and the gap is long
+ * enough that only one dash is ever on the path. It starts just before the
+ * path and ends just past it, so it enters and leaves rather than popping.
+ */
+.spark {
+	--spark-length: 0.14;
+	--spark-before: var(--spark-length);
+	--spark-after: -1;
+
+	fill: none;
+	stroke: var(--accent);
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-dasharray: var(--spark-length) 2;
+	stroke-dashoffset: var(--spark-before);
+	filter: drop-shadow(0 0 3px rgba(var(--accent-rgb), 0.8));
+	pointer-events: none;
+	animation: spark-run 1600ms var(--ease-in-out) infinite;
+}
+
+.spark[data-direction="reverse"] {
+	--spark-before: -1;
+	--spark-after: var(--spark-length);
+}
+
+@keyframes spark-run {
+	0% {
+		stroke-dashoffset: var(--spark-before);
+	}
+	/* Travel for the first 55% of the cycle, then rest off the path. */
+	55%,
+	100% {
+		stroke-dashoffset: var(--spark-after);
+	}
+}
+
+/* Reduced motion: no travelling glint; the mint edge alone marks the step. */
+:global([data-reduced-motion="true"]) .spark {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.spark {
+		display: none;
+	}
+}
