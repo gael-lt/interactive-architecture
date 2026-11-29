@@ -6,6 +6,15 @@
 	min-height: 0;
 }
 
+.patternShell[data-reduced-motion="true"] *,
+.patternShell[data-reduced-motion="true"] *::before,
+.patternShell[data-reduced-motion="true"] *::after {
+	/* biome-ignore lint/complexity/noImportantStyles: Reduced motion must override all descendant animations. */
+	animation: none !important;
+	/* biome-ignore lint/complexity/noImportantStyles: Reduced motion must override all descendant transitions. */
+	transition: none !important;
+}
+
 .diagramRow {
 	display: flex;
 	flex: 1;
@@ -42,13 +51,106 @@
 	opacity: 0;
 }
 
-.activeNode {
-	filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), 0.7));
-	transition: filter 180ms ease;
+/*
+ * Spotlight. While a step is showing, the components it involves are filled
+ * with their own role colour and lifted on a soft shadow of that colour, and
+ * everything else steps back. Each custom node declares --role-rgb on its
+ * root; cylinders opt out of the box treatment with data-node-shape and
+ * expose a closed body path marked data-spotlight-fill instead.
+ */
+.diagramPane {
+	--spotlight-dim-opacity: 0.45;
+	--spotlight-dim-saturation: 0.6;
+	--spotlight-edge-dim-opacity: 0.3;
+	--spotlight-tint: 10%;
+	--spotlight-shadow-alpha: 0.3;
+	--spotlight-enter: 200ms;
+	--spotlight-exit: 150ms;
 }
 
-.activeEdge :global(.react-flow__edge-path) {
+.diagramPane :global(.react-flow__node) {
+	transition:
+		opacity var(--spotlight-exit) ease,
+		filter var(--spotlight-exit) ease;
+}
+
+.diagramPane :global(.react-flow__node) > * {
+	transition:
+		background-color var(--spotlight-exit) ease,
+		box-shadow var(--spotlight-exit) var(--ease-out);
+}
+
+.diagramPane [data-spotlight-fill] {
+	fill: rgba(var(--role-rgb, var(--grey-rgb)), 0);
+	transition: fill var(--spotlight-exit) ease;
+}
+
+.diagramPane[data-spotlight="true"]
+	:global(.react-flow__node):not(.activeNode) {
+	opacity: var(--spotlight-dim-opacity);
+	filter: saturate(var(--spotlight-dim-saturation));
+	transition-duration: var(--spotlight-enter);
+}
+
+.diagramPane[data-spotlight="true"]
+	:global(.react-flow__edge):not(.activeEdge) {
+	opacity: var(--spotlight-edge-dim-opacity);
+}
+
+.diagramPane :global(.react-flow__edge) {
+	transition: opacity var(--spotlight-enter) ease;
+}
+
+/*
+ * Box nodes: a light card lifted off the paper, tinted with the role colour
+ * (an opaque mix: a translucent tint over the cream reads as grey), border thickened to 2px by a
+ * ring, and a soft shadow in the role colour.
+ */
+.activeNode > :not([data-node-shape="cylinder"]) {
+	background-color: color-mix(
+		in srgb,
+		rgb(var(--role-rgb, var(--grey-rgb))) var(--spotlight-tint),
+		var(--bg-raised)
+	);
+	box-shadow:
+		0 0 0 1px rgb(var(--role-rgb, var(--grey-rgb))),
+		0 8px 24px -6px
+		rgba(var(--role-rgb, var(--grey-rgb)), var(--spotlight-shadow-alpha));
+	transition-duration: var(--spotlight-enter);
+}
+
+/* Cylinder nodes: fill the body and thicken the outline instead. */
+.activeNode [data-spotlight-fill] {
+	fill: color-mix(
+		in srgb,
+		rgb(var(--role-rgb, var(--grey-rgb))) var(--spotlight-tint),
+		var(--bg-raised)
+	);
+	transition-duration: var(--spotlight-enter);
+}
+
+.activeNode > [data-node-shape="cylinder"] svg {
+	filter: drop-shadow(
+		0 6px 10px
+			rgba(var(--role-rgb, var(--grey-rgb)), var(--spotlight-shadow-alpha))
+	);
+}
+
+.activeNode > [data-node-shape="cylinder"] svg :is(path, line, ellipse) {
+	stroke-width: 2;
+}
+
+.diagramPane :global(.react-flow__edge-path) {
+	stroke: var(--grey);
+	stroke-dasharray: 5 5;
+	transition:
+		stroke var(--spotlight-enter) ease,
+		stroke-width var(--spotlight-enter) ease;
+}
+
+.diagramPane .activeEdge :global(.react-flow__edge-path) {
 	stroke: var(--accent-strong);
+	stroke-width: 1.5;
 }
 
 .error {
@@ -60,18 +162,8 @@
 	font-size: 11px;
 }
 
-.patternShell[data-reduced-motion="true"] *,
-.patternShell[data-reduced-motion="true"] *::before,
-.patternShell[data-reduced-motion="true"] *::after {
-	/* biome-ignore lint/complexity/noImportantStyles: Reduced motion must override all descendant animations. */
-	animation: none !important;
-	/* biome-ignore lint/complexity/noImportantStyles: Reduced motion must override all descendant transitions. */
-	transition: none !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
-	.diagram,
-	.activeNode {
+	.diagram {
 		transition: none;
 	}
 }

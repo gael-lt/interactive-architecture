@@ -3,7 +3,7 @@ import styles from "./EventBusNode.module.css";
 
 export function EventBusNode() {
 	return (
-		<div className={styles.node}>
+		<div className={styles.node} data-node-shape="cylinder">
 			<Handle type="target" position={Position.Left} style={{ left: 8 }} />
 			<svg
 				className={styles.cylinder}
@@ -11,6 +11,11 @@ export function EventBusNode() {
 				preserveAspectRatio="none"
 				aria-hidden="true"
 			>
+				<path
+					d="M 20 4 L 180 4 A 12 36 0 0 1 180 76 L 20 76 A 12 36 0 0 1 20 4 Z"
+					fill="transparent"
+					data-spotlight-fill
+				/>
 				<path d="M 20 4 A 12 36 0 0 0 20 76" className={styles.cap} />
 				<line x1="20" y1="4" x2="180" y2="4" className={styles.side} />
 				<line x1="20" y1="76" x2="180" y2="76" className={styles.side} />

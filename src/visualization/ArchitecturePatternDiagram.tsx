@@ -62,6 +62,8 @@ export interface PatternConfig<
 	) => Record<string, unknown>;
 }
 
+const NO_SPOTLIGHT_COMPONENTS: readonly string[] = [];
+
 function buildNodes(components: readonly PatternComponentDescriptor[]): Node[] {
 	return components.map((component) => ({
 		id: component.id,
@@ -76,7 +78,6 @@ function buildEdges(descriptors: readonly PatternEdgeDescriptor[]): Edge[] {
 		id: edge.id,
 		source: edge.source,
 		target: edge.target,
-		style: { strokeDasharray: "5 5", stroke: "var(--grey)" },
 	}));
 }
 
@@ -131,42 +132,42 @@ function Inner<
 		[session, snapshot.sceneState, snapshot.canStartAction],
 	);
 
+	const currentEvent =
+		snapshot.playback.status === "completed"
+			? undefined
+			: snapshot.sceneState.currentEvent;
+	const spotlightActive = currentEvent !== undefined;
+	const spotlightComponentIds = spotlightActive
+		? snapshot.sceneState.activeComponentIds
+		: NO_SPOTLIGHT_COMPONENTS;
+
 	const nodes = useMemo(
 		() =>
 			layoutNodes.map((node) => ({
 				...node,
 				data: config.getNodeData(node.id, nodeDataContext),
-				className: snapshot.sceneState.activeComponentIds.includes(node.id)
+				className: spotlightComponentIds.includes(node.id)
 					? styles.activeNode
 					: undefined,
 			})),
-		[
-			layoutNodes,
-			nodeDataContext,
-			config,
-			snapshot.sceneState.activeComponentIds,
-		],
+		[layoutNodes, nodeDataContext, config, spotlightComponentIds],
 	);
 
 	const edges = useMemo(
 		() =>
 			layoutEdges.map((edge) => {
 				const active =
-					snapshot.sceneState.activeComponentIds.includes(edge.source) &&
-					snapshot.sceneState.activeComponentIds.includes(edge.target);
+					spotlightComponentIds.includes(edge.source) &&
+					spotlightComponentIds.includes(edge.target);
 				return {
 					...edge,
 					animated: active,
 					className: active ? styles.activeEdge : undefined,
 				};
 			}),
-		[layoutEdges, snapshot.sceneState.activeComponentIds],
+		[layoutEdges, spotlightComponentIds],
 	);
 
-	const currentEvent =
-		snapshot.playback.status === "completed"
-			? undefined
-			: snapshot.sceneState.currentEvent;
 	const explanation = useMemo(
 		() => (currentEvent ? config.getExplanation(currentEvent) : undefined),
 		[currentEvent, config],
@@ -188,7 +189,7 @@ function Inner<
 	return (
 		<div className={styles.patternShell} data-reduced-motion={reducedMotion}>
 			<div className={styles.diagramRow}>
-				<div className={styles.diagramPane}>
+				<div className={styles.diagramPane} data-spotlight={spotlightActive}>
 					<ReactFlow
 						nodes={nodes}
 						edges={edges}

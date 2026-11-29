@@ -1,4 +1,6 @@
 .node {
+	--role-rgb: var(--queryHandler-color-rgb);
+
 	padding: 8px 12px;
 	border: 1px solid var(--queryHandler-color);
 	background: transparent;

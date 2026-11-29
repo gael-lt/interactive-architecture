@@ -1,4 +1,6 @@
 .node {
+	--role-rgb: var(--eventHandler-color-rgb);
+
 	padding: 8px 12px;
 	border: 1px solid var(--eventHandler-color);
 	background: transparent;

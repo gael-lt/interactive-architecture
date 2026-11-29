@@ -1,4 +1,6 @@
 .node {
+	--role-rgb: var(--database-color-rgb);
+
 	display: flex;
 	align-items: center;
 	gap: 12px;

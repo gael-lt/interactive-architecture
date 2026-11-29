@@ -1,4 +1,6 @@
 .node {
+	--role-rgb: var(--transactionClient-color-rgb);
+
 	padding: 10px 12px;
 	border: 1px solid var(--transactionClient-color);
 	background: transparent;
