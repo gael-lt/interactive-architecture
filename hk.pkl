@@ -19,6 +19,10 @@ local checks = new Mapping {
 
     // Application check
     ["biome"] = Builtins.biome
+    ["no_comments"] = new Step {
+        glob = List("**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs", "**/*.css")
+        check = "just check-comments {{files}}"
+    }
     ["tsc"] = Builtins.tsc
     ["build"] = new Step {
         check = "just build"
@@ -31,7 +35,6 @@ local checks = new Mapping {
     }
 }
 
-// Vendored agent skills stay byte-identical to skills-lock.json
 exclude = List(".agents/**", ".claude/skills/**", "skills-lock.json")
 
 steps = checks

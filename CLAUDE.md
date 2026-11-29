@@ -15,6 +15,7 @@ just                        # list all tasks
 just setup                  # install tools, dependencies, and Playwright browsers
 just dev                    # start dev server
 just check                  # Biome formatting, lint, and import checks
+just check-comments         # reject comments in source code
 just fix                    # apply safe Biome fixes
 just typecheck              # strict project-reference typecheck
 just test                   # run unit and component tests once
@@ -23,7 +24,7 @@ just coverage               # run tests with coverage
 just test-e2e               # browser matrix with managed dev server
 just test-e2e-ui            # Playwright UI mode
 just build                  # production build
-just verify                 # check + typecheck + test + e2e + build
+just verify                 # check + check-comments + typecheck + test + e2e + build
 ```
 
 ## Git hooks and commits
@@ -61,6 +62,7 @@ Playback must never re-execute domain actions. New actions append to the cumulat
 - A function does one thing; if you need "and" to describe it, split it
 - No magic numbers or strings — extract named constants
 - Prefer early returns over nested conditions
+- No comments in code — names and structure carry the intent; only `biome-ignore` directives are allowed (enforced by `just check-comments`)
 
 ### Object calisthenics
 

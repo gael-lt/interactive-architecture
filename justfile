@@ -28,6 +28,10 @@ typecheck:
 check:
     biome check .
 
+# 🚫 Reject comments in source code
+check-comments *files:
+    bun tools/check-no-comments.ts {{ files }}
+
 # 🛠️ Apply safe Biome fixes
 fix:
     biome check --write .
@@ -53,5 +57,5 @@ test-e2e-ui:
     playwright test --ui
 
 # ✅ Run all local validation
-verify: check typecheck test test-e2e build
+verify: check check-comments typecheck test test-e2e build
     @echo "✅ All checks passed!"
