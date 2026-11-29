@@ -4,12 +4,13 @@
 	--spark-after: -1;
 
 	fill: none;
-	stroke: var(--accent);
+	stroke: var(--spark-core);
 	stroke-width: 3;
 	stroke-linecap: round;
 	stroke-dasharray: var(--spark-length) 2;
 	stroke-dashoffset: var(--spark-before);
-	filter: drop-shadow(0 0 3px rgba(var(--accent-rgb), 0.8));
+	filter: drop-shadow(0 0 3px rgba(var(--spark-glow-rgb), 0.8))
+		drop-shadow(0 0 6px rgba(var(--spark-glow-rgb), 0.5));
 	pointer-events: none;
 	animation: spark-run 1600ms var(--ease-in-out) infinite;
 }

@@ -89,6 +89,18 @@
 	--grid-dot: rgba(var(--ink-rgb), 0.2);
 	--grid-size: 24px;
 
+	--button-bg: var(--ink);
+	--button-text: var(--paper);
+	--button-border: var(--ink);
+
+	--nav-active-glow: none;
+	--title-glow: none;
+
+	--spark-core: var(--accent);
+	--spark-glow-rgb: var(--accent-rgb);
+
+	--duration-theme-switch: 220ms;
+
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -99,4 +111,122 @@
 	--duration-drawer: 260ms;
 
 	--font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root[data-theme="synthwave"] {
+	color-scheme: dark;
+
+	--paper: #1a0b2e;
+	--paper-rgb: 26, 11, 46;
+	--ink: #f6e8ff;
+	--ink-rgb: 246, 232, 255;
+
+	--bg-base: var(--paper);
+	--bg-surface: #220f3d;
+	--bg-raised: #2b1450;
+	--bg-hover: #3a1d66;
+
+	--accent: #ff2bd6;
+	--accent-strong: #ff5ce1;
+	--accent-ghost: rgba(255, 43, 214, 0.18);
+	--accent-rgb: 255, 43, 214;
+	--on-accent: #12051f;
+
+	--sidebar-bg: #0e0420;
+	--sidebar-hover: #24104a;
+	--sidebar-text: #f6e8ff;
+	--sidebar-text-muted: #9c86c9;
+	--sidebar-border: rgba(185, 103, 255, 0.18);
+
+	--teal: #00f0ff;
+	--teal-dim: #1f6b80;
+	--teal-muted: #7ff7ff;
+	--teal-ghost: rgba(0, 240, 255, 0.16);
+	--teal-rgb: 0, 240, 255;
+
+	--indigo: #b967ff;
+	--indigo-dim: #5a3a8a;
+	--indigo-muted: #d9adff;
+	--indigo-ghost: rgba(185, 103, 255, 0.18);
+	--indigo-rgb: 185, 103, 255;
+
+	--rose: #ff2a6d;
+	--rose-dim: #7f2148;
+	--rose-muted: #ff8fb2;
+	--rose-ghost: rgba(255, 42, 109, 0.18);
+	--rose-rgb: 255, 42, 109;
+
+	--emerald: #05ffa1;
+	--emerald-dim: #17705a;
+	--emerald-muted: #8affd0;
+	--emerald-ghost: rgba(5, 255, 161, 0.14);
+	--emerald-rgb: 5, 255, 161;
+
+	--sky: #3d9cff;
+	--sky-dim: #284f87;
+	--sky-muted: #9dcbff;
+	--sky-ghost: rgba(61, 156, 255, 0.18);
+	--sky-rgb: 61, 156, 255;
+
+	--amber: #ffb627;
+	--amber-dim: #7d5a1f;
+	--amber-muted: #ffd98a;
+	--amber-ghost: rgba(255, 182, 39, 0.16);
+	--amber-rgb: 255, 182, 39;
+
+	--grey: #a596c9;
+	--grey-dim: #4d3f6e;
+	--grey-muted: #cfc3ea;
+	--grey-ghost: rgba(165, 150, 201, 0.14);
+	--grey-rgb: 165, 150, 201;
+
+	--white: #ffffff;
+	--white-dim: #f6e8ff;
+	--white-muted: #a596c9;
+	--white-ghost: rgba(255, 255, 255, 0.1);
+	--white-rgb: 255, 255, 255;
+
+	--text: var(--ink);
+	--text-dim: #d2bff0;
+	--text-muted: #9c86c9;
+
+	--border: rgba(185, 103, 255, 0.24);
+	--border-dim: rgba(185, 103, 255, 0.12);
+
+	--error: #ff3864;
+
+	--shadow-raised:
+		0 0 0 1px rgba(185, 103, 255, 0.18), 0 8px 24px rgba(5, 1, 12, 0.6);
+
+	--grid-dot: rgba(0, 240, 255, 0.28);
+	--grid-line: rgba(185, 103, 255, 0.12);
+	--horizon-glow: rgba(255, 43, 214, 0.14);
+
+	--button-bg: #12051f;
+	--button-text: var(--accent-strong);
+	--button-border: var(--accent);
+
+	--nav-active-glow: 0 0 8px var(--accent);
+	--title-glow: 0 0 6px rgba(var(--accent-rgb), 0.5);
+
+	--spark-core: #ffffff;
+	--spark-glow-rgb: var(--teal-rgb);
+}
+
+:root[data-theme="synthwave"] ::selection {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+	/* biome-ignore lint/complexity/noImportantStyles: theme switch must override every component transition for one frame */
+	transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: var(--duration-theme-switch);
+	animation-timing-function: ease;
 }

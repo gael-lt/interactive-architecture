@@ -147,3 +147,24 @@
 		transition: none;
 	}
 }
+
+:global(:root[data-theme="synthwave"]) .diagramPane {
+	--spotlight-tint: 18%;
+	--spotlight-shadow-alpha: 0.75;
+
+	background-image:
+		linear-gradient(var(--grid-line) 1px, transparent 1px),
+		linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+		linear-gradient(to bottom, transparent 40%, var(--horizon-glow));
+	background-size:
+		var(--grid-size) var(--grid-size),
+		var(--grid-size) var(--grid-size),
+		100% 100%;
+}
+
+:global(:root[data-theme="synthwave"])
+	.diagramPane
+	.activeEdge
+	:global(.react-flow__edge-path) {
+	filter: drop-shadow(0 0 3px rgba(var(--accent-rgb), 0.9));
+}

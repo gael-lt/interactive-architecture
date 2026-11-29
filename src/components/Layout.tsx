@@ -1,6 +1,7 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { findPatternByPath, patternRegistry } from "../patterns/registry.ts";
 import styles from "./Layout.module.css";
+import { ThemeToggle } from "./ThemeToggle.tsx";
 
 function getPageTitle(pathname: string): string {
 	return findPatternByPath(pathname)?.title ?? "Architecture Patterns";
@@ -181,6 +182,7 @@ export function Layout() {
 			<div className={styles.mainContent}>
 				<header className={styles.header}>
 					<h1>{pageTitle}</h1>
+					<ThemeToggle />
 				</header>
 				<div className={styles.diagramArea}>
 					<Outlet />
