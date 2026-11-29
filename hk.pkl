@@ -31,6 +31,9 @@ local checks = new Mapping {
     }
 }
 
+// Vendored agent skills stay byte-identical to skills-lock.json
+exclude = List(".agents/**", ".claude/skills/**", "skills-lock.json")
+
 steps = checks
 
 hooks {
