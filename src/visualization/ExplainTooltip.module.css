@@ -21,7 +21,6 @@
 	letter-spacing: 0.3px;
 	line-height: 1.6;
 	pointer-events: auto;
-	/* Grow out of the arrow, which points at the anchor node. */
 	transform-origin: bottom center;
 	opacity: 1;
 	scale: 1;
@@ -35,10 +34,6 @@
 	}
 }
 
-/*
- * Position transitions only while moving between anchors: panning and
- * zooming must track the pointer 1:1, so the default stays untransitioned.
- */
 .tooltip[data-traveling="true"] {
 	transition:
 		opacity var(--duration-enter) var(--ease-out),
@@ -54,7 +49,6 @@
 		filter var(--duration-travel) var(--ease-out),
 		opacity var(--duration-travel) var(--ease-out);
 
-	/* Remounted per step: the new text resolves out of a soft blur. */
 	@starting-style {
 		filter: blur(2px);
 		opacity: 0.4;
@@ -123,7 +117,6 @@
 	}
 }
 
-/* Reduced motion: keep the fades that aid reading, drop all movement. */
 @media (prefers-reduced-motion: reduce) {
 	.tooltip,
 	.tooltip[data-traveling="true"] {

@@ -51,13 +51,6 @@
 	opacity: 0;
 }
 
-/*
- * Spotlight. While a step is showing, the components it involves are filled
- * with their own role colour and lifted on a soft shadow of that colour, and
- * everything else steps back. Each custom node declares --role-rgb on its
- * root; cylinders opt out of the box treatment with data-node-shape and
- * expose a closed body path marked data-spotlight-fill instead.
- */
 .diagramPane {
 	--spotlight-dim-opacity: 0.45;
 	--spotlight-dim-saturation: 0.6;
@@ -97,11 +90,6 @@
 	opacity: var(--spotlight-edge-dim-opacity);
 }
 
-/*
- * Box nodes: a light card lifted off the paper, tinted with the role colour
- * (an opaque mix: a translucent tint over the cream reads as grey), border thickened to 2px by a
- * ring, and a soft shadow in the role colour.
- */
 .activeNode > :not([data-node-shape="cylinder"]) {
 	background-color: color-mix(
 		in srgb,
@@ -115,7 +103,6 @@
 	transition-duration: var(--spotlight-enter);
 }
 
-/* Cylinder nodes: fill the body and thicken the outline instead. */
 .activeNode [data-spotlight-fill] {
 	fill: color-mix(
 		in srgb,

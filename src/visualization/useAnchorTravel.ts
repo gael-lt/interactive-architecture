@@ -7,15 +7,6 @@ interface AnchorTravel {
 	readonly onTravelSettled: (event: TransitionEvent<HTMLElement>) => void;
 }
 
-/**
- * Reports whether the tooltip is moving between two anchors.
- *
- * The flag flips during render (not in an effect) so the travel transition
- * and the new position land in the same commit; otherwise the browser would
- * apply the new position before the transition exists and the tooltip would
- * snap. It clears once the position transition ends, which keeps panning and
- * zooming tracked 1:1 the rest of the time.
- */
 export function useAnchorTravel(anchorId: string): AnchorTravel {
 	const [settledAnchorId, setSettledAnchorId] = useState(anchorId);
 	const [traveling, setTraveling] = useState(false);

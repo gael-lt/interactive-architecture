@@ -14,7 +14,6 @@ export type SparkEdgeData = {
 
 export type SparkEdgeType = Edge<SparkEdgeData, "spark">;
 
-/** A bezier edge that, while a step sends a message along it, runs a spark. */
 export function SparkEdge({
 	id,
 	sourceX,

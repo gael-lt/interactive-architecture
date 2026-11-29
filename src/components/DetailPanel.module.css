@@ -43,7 +43,6 @@
 	outline-offset: -1px;
 }
 
-/* One glyph that turns with the panel, instead of swapping ▸ for ◂. */
 .toggleGlyph {
 	display: inline-block;
 	transition: rotate var(--duration-drawer) var(--ease-drawer);
@@ -53,10 +52,6 @@
 	rotate: 180deg;
 }
 
-/*
- * Fixed width: the panel clips the content as it slides instead of the text
- * rewrapping on every frame of the width transition.
- */
 .content {
 	flex: none;
 	width: calc(
@@ -71,11 +66,9 @@
 	line-height: 1.55;
 	opacity: 1;
 	visibility: visible;
-	/* Expanding: fade in just after the panel starts opening. */
 	transition: opacity 200ms var(--ease-out) 60ms;
 }
 
-/* Collapsing: fade out fast, then drop from the accessibility tree. */
 .panelCollapsed .content {
 	opacity: 0;
 	visibility: hidden;
@@ -105,7 +98,6 @@
 	font-weight: 600;
 }
 
-/* Reduced motion: no sliding or turning; keep the content fade. */
 @media (prefers-reduced-motion: reduce) {
 	.panel,
 	.toggleGlyph {

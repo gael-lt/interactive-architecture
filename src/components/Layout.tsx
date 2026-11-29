@@ -16,9 +16,7 @@ export function LogoMark() {
 			fill="none"
 			aria-hidden="true"
 		>
-			{/* Outer ring nodes and lines */}
 			<g className={styles.logoOuter}>
-				{/* Outer nodes */}
 				<circle cx="14" cy="6" r="1.5" fill="currentColor" opacity="0.7" />
 				<circle cx="21" cy="10" r="1.5" fill="currentColor" opacity="0.7" />
 				<circle cx="21" cy="18" r="1.5" fill="currentColor" opacity="0.7" />
@@ -26,7 +24,6 @@ export function LogoMark() {
 				<circle cx="7" cy="18" r="1.5" fill="currentColor" opacity="0.7" />
 				<circle cx="7" cy="10" r="1.5" fill="currentColor" opacity="0.7" />
 
-				{/* Outer ring lines */}
 				<line
 					x1="14"
 					y1="6"
@@ -82,7 +79,6 @@ export function LogoMark() {
 					opacity="0.35"
 				/>
 
-				{/* Star spokes from center to outer nodes */}
 				<line
 					x1="14"
 					y1="14"
@@ -139,7 +135,6 @@ export function LogoMark() {
 				/>
 			</g>
 
-			{/* Center node */}
 			<circle
 				cx="14"
 				cy="14"
