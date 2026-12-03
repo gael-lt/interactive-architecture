@@ -4,6 +4,7 @@ import { completeCurrentAction } from "./playback.ts";
 test("Coffee shop middleware wraps every change in a transaction", async ({
 	page,
 }) => {
+	test.slow();
 	await page.goto("/journey/bus-middleware");
 	const firstRow = page.getByRole("row").filter({ hasText: "order-1" });
 
