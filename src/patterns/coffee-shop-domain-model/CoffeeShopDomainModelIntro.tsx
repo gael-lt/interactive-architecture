@@ -24,6 +24,12 @@ export const coffeeShopDomainModelIntro: ReactNode = (
 			row, turn it into an order, ask it to act, and turn it back into a row.
 		</p>
 		<p className={styles.body}>
+			<strong>Note:</strong> the aggregate is only there for writes. Reads
+			change nothing, so they have no rule to protect: GetOrderController and
+			GetPickupScreenController go straight to the{" "}
+			<span className={patternsStyles.database}>database</span>.
+		</p>
+		<p className={styles.body}>
 			<strong>Cost:</strong> one more component, and every controller that
 			changes an order repeats the mapping between rows and orders.
 		</p>
