@@ -3,6 +3,7 @@ import patternsStyles from "../Explanation.module.css";
 import type { PatternExplanation } from "../explanationTypes.ts";
 import {
 	type ComponentCatalog,
+	createVocabulary,
 	explainStep,
 	renderComponentName,
 	type StepText,
@@ -28,6 +29,23 @@ const catalog: ComponentCatalog = Object.fromEntries(
 	]),
 );
 
+export const coffeeShopVocabulary = createVocabulary(catalog, {
+	client: patternsStyles.transactionClient,
+	controller: patternsStyles.controller,
+	controllers: patternsStyles.controller,
+	script: patternsStyles.controller,
+	scripts: patternsStyles.controller,
+	aggregate: patternsStyles.aggregate,
+	notification: patternsStyles.eventHandler,
+	database: patternsStyles.database,
+	row: patternsStyles.database,
+	rows: patternsStyles.database,
+	rule: patternsStyles.rule,
+	rules: patternsStyles.rule,
+	"status check": patternsStyles.rule,
+	"status checks": patternsStyles.rule,
+});
+
 export type StageContexts = Readonly<
 	Partial<Record<CoffeeShopEvent["kind"], string>>
 >;
@@ -44,7 +62,7 @@ export function explainCoffeeShopStep(
 ): PatternExplanation {
 	const [speakerId, listenerId = speakerId] = event.subjectIds;
 	const step = describeStep(event, speakerId, listenerId);
-	return explainStep(catalog, speakerId, {
+	return explainStep(catalog, coffeeShopVocabulary, speakerId, {
 		...step,
 		context: stageContexts[event.kind] ?? step.context,
 	});

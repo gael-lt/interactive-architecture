@@ -139,3 +139,43 @@
 	padding: 1px 4px;
 	border-radius: 2px;
 }
+
+.rule {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--rule-color);
+	background: var(--rule-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
+}
+
+.teal {
+	font-weight: 600;
+	color: var(--teal);
+}
+
+.indigo {
+	font-weight: 600;
+	color: var(--indigo);
+}
+
+.rose {
+	font-weight: 600;
+	color: var(--rose);
+}
+
+.emerald {
+	font-weight: 600;
+	color: var(--emerald);
+}
+
+.sky {
+	font-weight: 600;
+	color: var(--sky);
+}
+
+.amber {
+	font-weight: 600;
+	color: var(--amber);
+}

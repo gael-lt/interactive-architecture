@@ -39,4 +39,5 @@ A client sends a `ChangeShape` command through the command bus:
 1. The domain emits one fact per step. Never invent a step in the explanation.
 2. The adapter sets `subjectIds` to the speaker, followed by the component it talks to. A step that happens inside a component has only the speaker. The order also sets the direction of the link animation.
 3. The explanations file describes its components in a `ComponentCatalog` and builds each step with `explainStep` from `src/patterns/stepExplanation.tsx`.
-4. `src/patterns/explanationStrategy.test.ts` checks these rules. Add every action of a new pattern to it.
+4. Each explanations file exports a vocabulary built with `createVocabulary`. It gives every keyword the color of its component in the diagram. `explainStep` and `IntroText` apply it automatically, so write plain text and add new keywords to the vocabulary.
+5. `src/patterns/explanationStrategy.test.ts` checks these rules. Add every action of a new pattern to it.

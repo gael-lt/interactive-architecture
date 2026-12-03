@@ -34,9 +34,9 @@
 .button {
 	font-family: var(--font-mono);
 	font-size: 10px;
-	color: var(--client-color);
+	color: var(--event-color);
 	background: transparent;
-	border: 1px solid rgba(var(--client-color-rgb), 0.5);
+	border: 1px solid rgba(var(--event-color-rgb), 0.5);
 	padding: 4px 8px;
 	cursor: pointer;
 	letter-spacing: 0.5px;
@@ -47,6 +47,6 @@
 }
 
 .button:hover {
-	background: rgba(var(--client-color-rgb), 0.08);
-	border-color: var(--client-color);
+	background: rgba(var(--event-color-rgb), 0.08);
+	border-color: var(--event-color);
 }

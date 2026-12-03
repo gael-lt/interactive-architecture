@@ -29,7 +29,7 @@
 	margin-top: 4px;
 	font-family: var(--font-mono);
 	font-size: 9px;
-	color: var(--rose);
+	color: var(--rule-color);
 	font-variant-ligatures: none;
 	white-space: nowrap;
 }

@@ -1,7 +1,9 @@
 import patternsStyles from "../Explanation.module.css";
 import type { PatternExplanation } from "../explanationTypes.ts";
+import { itemColorVocabulary } from "../itemColorVocabulary.ts";
 import {
 	type ComponentCatalog,
+	createVocabulary,
 	explainStep,
 	renderComponentName,
 	type StepText,
@@ -24,12 +26,24 @@ const catalog: ComponentCatalog = {
 	},
 };
 
+export const domainModelVocabulary = createVocabulary(catalog, {
+	...itemColorVocabulary,
+	client: patternsStyles.client,
+	clients: patternsStyles.client,
+	aggregate: patternsStyles.aggregate,
+	"domain model": patternsStyles.aggregate,
+	item: patternsStyles.aggregate,
+	rule: patternsStyles.rule,
+	rules: patternsStyles.rule,
+});
+
 export function getDomainModelExplanation(
 	event: DomainModelEvent,
 ): PatternExplanation {
 	const [speakerId, listenerId = speakerId] = event.subjectIds;
 	return explainStep(
 		catalog,
+		domainModelVocabulary,
 		speakerId,
 		describeStep(event.payload, listenerId),
 	);

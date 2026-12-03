@@ -1,7 +1,9 @@
 import patternsStyles from "../Explanation.module.css";
 import type { PatternExplanation } from "../explanationTypes.ts";
+import { itemColorVocabulary } from "../itemColorVocabulary.ts";
 import {
 	type ComponentCatalog,
+	createVocabulary,
 	explainStep,
 	getComponentName,
 	renderComponentName,
@@ -35,12 +37,24 @@ const catalog: ComponentCatalog = {
 	},
 };
 
+export const transactionScriptVocabulary = createVocabulary(catalog, {
+	...itemColorVocabulary,
+	client: patternsStyles.transactionClient,
+	controller: patternsStyles.controller,
+	script: patternsStyles.controller,
+	scripts: patternsStyles.controller,
+	"transaction script": patternsStyles.controller,
+	database: patternsStyles.database,
+	row: patternsStyles.database,
+});
+
 export function getTransactionScriptExplanation(
 	event: TransactionScriptEvent,
 ): PatternExplanation {
 	const [speakerId, listenerId = speakerId] = event.subjectIds;
 	return explainStep(
 		catalog,
+		transactionScriptVocabulary,
 		speakerId,
 		describeStep(event.payload, listenerId),
 	);

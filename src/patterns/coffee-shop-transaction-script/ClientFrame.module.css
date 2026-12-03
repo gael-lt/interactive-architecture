@@ -21,7 +21,7 @@
 .name {
 	font-size: 15px;
 	font-weight: 600;
-	color: var(--text);
+	color: var(--transactionClient-color);
 }
 
 .result {

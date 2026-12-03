@@ -1,37 +1,31 @@
 import type { ReactNode } from "react";
-import patternsStyles from "../Explanation.module.css";
+import { IntroText } from "../IntroText.tsx";
 import styles from "../PatternIntro.module.css";
+import { eventBusVocabulary } from "./eventBusExplanations.tsx";
 
 export const eventPatternIntro: ReactNode = (
 	<>
 		<div className={styles.intro}>
 			<h2 className={styles.heading}>About the Event Bus</h2>
-			<p className={styles.body}>
-				An <span className={patternsStyles.event}>Event</span> is an object that
-				describes something that has already happened. An{" "}
-				<span className={patternsStyles.eventBus}>Event Bus</span> receives{" "}
-				<span className={patternsStyles.event}>events</span> from publishers and
-				broadcasts them to every{" "}
-				<span className={patternsStyles.eventHandler}>subscriber</span> that has
-				registered interest in that event type.
-			</p>
-			<p className={styles.body}>
-				Producers stay decoupled from consumers: the{" "}
-				<span className={patternsStyles.client}>publisher</span> only knows how
-				to emit <span className={patternsStyles.event}>events</span>, the{" "}
-				<span className={patternsStyles.eventHandler}>subscribers</span> only
-				know how to react to them, and the{" "}
-				<span className={patternsStyles.eventBus}>bus</span> owns the wiring in
-				between.
-			</p>
-			<p className={styles.body}>
+			<IntroText vocabulary={eventBusVocabulary}>
+				An Event is an object that describes something that has already
+				happened. An Event Bus receives events from publishers and broadcasts
+				them to every subscriber that has registered interest in that event
+				type.
+			</IntroText>
+			<IntroText vocabulary={eventBusVocabulary}>
+				Producers stay decoupled from consumers: the publisher only knows how to
+				emit events, the subscribers only know how to react to them, and the bus
+				owns the wiring in between.
+			</IntroText>
+			<IntroText vocabulary={eventBusVocabulary}>
 				<strong>Benefit:</strong> you can add a new reaction to an event without
 				touching the publisher.
-			</p>
-			<p className={styles.body}>
+			</IntroText>
+			<IntroText vocabulary={eventBusVocabulary}>
 				<strong>Cost:</strong> the publisher's code no longer shows what happens
 				next. You have to look up who subscribed.
-			</p>
+			</IntroText>
 			<p className={styles.hint}>
 				Click a button on the diagram to step through a broadcast.
 			</p>

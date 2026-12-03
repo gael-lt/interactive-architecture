@@ -2,6 +2,7 @@ import patternsStyles from "../Explanation.module.css";
 import type { PatternExplanation } from "../explanationTypes.ts";
 import {
 	type ComponentCatalog,
+	createVocabulary,
 	explainStep,
 	getComponentName,
 	renderComponentName,
@@ -28,12 +29,25 @@ const catalog: ComponentCatalog = {
 	},
 };
 
+export const commandBusVocabulary = createVocabulary(catalog, {
+	client: patternsStyles.client,
+	producers: patternsStyles.client,
+	command: patternsStyles.command,
+	commands: patternsStyles.command,
+	"command bus": patternsStyles.commandBus,
+	bus: patternsStyles.commandBus,
+	handler: patternsStyles.commandHandler,
+	handlers: patternsStyles.commandHandler,
+	consumers: patternsStyles.commandHandler,
+});
+
 export function getCommandBusExplanation(
 	event: CommandBusEvent,
 ): PatternExplanation {
 	const [speakerId, listenerId = speakerId] = event.subjectIds;
 	return explainStep(
 		catalog,
+		commandBusVocabulary,
 		speakerId,
 		describeStep(event.payload, listenerId),
 	);

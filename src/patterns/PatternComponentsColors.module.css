@@ -1,7 +1,7 @@
 :root {
-	--client-color: var(--grey);
-	--client-color-rgb: var(--grey-rgb);
-	--client-color-ghost: var(--grey-ghost);
+	--client-color: var(--teal);
+	--client-color-rgb: var(--teal-rgb);
+	--client-color-ghost: var(--teal-ghost);
 
 	--command-color: var(--sky);
 	--command-color-rgb: var(--sky-rgb);
@@ -51,7 +51,11 @@
 	--aggregate-color-rgb: var(--emerald-rgb);
 	--aggregate-color-ghost: var(--emerald-ghost);
 
-	--transactionClient-color: var(--grey);
-	--transactionClient-color-rgb: var(--grey-rgb);
-	--transactionClient-color-ghost: var(--grey-ghost);
+	--transactionClient-color: var(--teal);
+	--transactionClient-color-rgb: var(--teal-rgb);
+	--transactionClient-color-ghost: var(--teal-ghost);
+
+	--rule-color: var(--rose);
+	--rule-color-rgb: var(--rose-rgb);
+	--rule-color-ghost: var(--rose-ghost);
 }
