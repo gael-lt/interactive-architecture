@@ -80,6 +80,7 @@ Global design tokens live in `src/styles/main.css` (colors, font stacks, animati
 
 ## Git
 
+- We use **trunk-based development**: commit directly to `main` in small, working increments. Do not create a branch unless asked.
 - No `Co-Authored-By:` trailers in commits
 - Use **Conventional Commits**: `type(scope): message`
   - `feat:` new feature or capability
