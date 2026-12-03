@@ -42,6 +42,10 @@
 	border: none;
 }
 
+.diagramPane[data-revealing="true"] :global(.react-flow__viewport) {
+	transition: transform var(--duration-travel) var(--ease-in-out);
+}
+
 .diagram {
 	opacity: 1;
 	transition: opacity 150ms ease;

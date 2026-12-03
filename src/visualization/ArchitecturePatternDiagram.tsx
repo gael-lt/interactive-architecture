@@ -35,6 +35,7 @@ import styles from "./PatternDiagram.module.css";
 import { SparkEdge } from "./SparkEdge.tsx";
 import { findSparkDirection } from "./sparkDirection.ts";
 import { type ComponentSizes, useElkLayout } from "./useElkLayout.ts";
+import { useRevealComponents } from "./useRevealComponents.ts";
 
 export interface PatternNodeDataContext<TGraph, TSceneState> {
 	readonly graph: TGraph;
@@ -176,6 +177,9 @@ function Inner<
 	const spotlightComponentIds = spotlightActive
 		? snapshot.sceneState.activeComponentIds
 		: NO_SPOTLIGHT_COMPONENTS;
+	const { revealing, onMoveStart, onRevealSettled } = useRevealComponents(
+		spotlightComponentIds,
+	);
 
 	const nodes = useMemo(
 		() =>
@@ -215,12 +219,18 @@ function Inner<
 	return (
 		<div className={styles.patternShell} data-reduced-motion={reducedMotion}>
 			<div className={styles.diagramRow}>
-				<div className={styles.diagramPane} data-spotlight={spotlightActive}>
+				<div
+					className={styles.diagramPane}
+					data-spotlight={spotlightActive}
+					data-revealing={revealing}
+					onTransitionEnd={onRevealSettled}
+				>
 					<ReactFlow
 						nodes={nodes}
 						edges={edges}
 						onNodesChange={onNodesChange}
 						onEdgesChange={onEdgesChange}
+						onMoveStart={onMoveStart}
 						nodeTypes={config.nodeTypes}
 						edgeTypes={EDGE_TYPES}
 						defaultEdgeOptions={{ selectable: false }}

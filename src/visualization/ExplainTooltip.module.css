@@ -35,6 +35,7 @@
 	}
 }
 
+:global([data-revealing="true"]) .tooltip,
 .tooltip[data-traveling="true"] {
 	transition:
 		opacity var(--duration-enter) var(--ease-out),
@@ -132,6 +133,7 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.tooltip,
+	:global([data-revealing="true"]) .tooltip,
 	.tooltip[data-traveling="true"] {
 		transition: opacity var(--duration-enter) ease;
 
