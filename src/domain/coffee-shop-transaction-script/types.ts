@@ -1,3 +1,4 @@
+import type { CommandBusFact } from "../command-bus/types.ts";
 import type { DomainFactObserver } from "../shared/ObservedComponent.ts";
 import type { CustomerName, OrderId, OrderRow, OrderStatus } from "./Order.ts";
 
@@ -10,6 +11,7 @@ export type ScriptResult =
 	| { readonly kind: "rejected"; readonly reason: string };
 
 export type CoffeeShopFact =
+	| CommandBusFact<ScriptResult>
 	| {
 			readonly kind: "RequestSent";
 			readonly clientId: string;

@@ -3,18 +3,20 @@ import type { Command } from "./Command.ts";
 import type { CommandHandler } from "./CommandHandler.ts";
 import type { CommandBusFact, CommandBusFactObserver } from "./types.ts";
 
-export class CommandBus extends ObservedComponent<CommandBusFact> {
-	private readonly handlers = new Set<CommandHandler>();
+export class CommandBus<Result = void> extends ObservedComponent<
+	CommandBusFact<Result>
+> {
+	private readonly handlers = new Set<CommandHandler<Command, Result>>();
 
-	public constructor(observe: CommandBusFactObserver = () => {}) {
+	public constructor(observe: CommandBusFactObserver<Result> = () => {}) {
 		super("command-bus", observe);
 	}
 
-	public register(handler: CommandHandler): void {
+	public register(handler: CommandHandler<Command, Result>): void {
 		this.handlers.add(handler);
 	}
 
-	public async dispatch(command: Command): Promise<void> {
+	public async dispatch(command: Command): Promise<Result> {
 		this.emit({ kind: "CommandReceived", command });
 		const matchingHandlers = [...this.handlers].filter((handler) =>
 			handler.shouldHandle(command),
@@ -38,12 +40,14 @@ export class CommandBus extends ObservedComponent<CommandBusFact> {
 			handlerId: handler.handlerId,
 		});
 		this.emit({ kind: "CommandRouted", command, handlerId: handler.handlerId });
-		await handler.handle(command);
+		const result = await handler.handle(command);
 		this.emit({
 			kind: "CommandHandled",
 			command,
 			handlerId: handler.handlerId,
+			result,
 		});
-		this.emit({ kind: "CommandConfirmed", command });
+		this.emit({ kind: "CommandConfirmed", command, result });
+		return result;
 	}
 }

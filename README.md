@@ -25,7 +25,7 @@ Choose a pattern in the sidebar and start an action from its client node. Use **
 
 ## Journey
 
-The journey follows one coffee shop as its architecture evolves. Three stages are available: **Transaction Script** at `/journey/transaction-script`, **Domain Model** at `/journey/domain-model`, and **Repository** at `/journey/repository`. See the [vision](docs/vision.md) for the planned stages.
+The journey follows one coffee shop as its architecture evolves. Four stages are available: **Transaction Script** at `/journey/transaction-script`, **Domain Model** at `/journey/domain-model`, **Repository** at `/journey/repository`, and **Command Bus** at `/journey/command-bus`. See the [vision](docs/vision.md) for the planned stages.
 
 ## Developer workflows
 

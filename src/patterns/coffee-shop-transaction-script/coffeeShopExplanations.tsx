@@ -17,6 +17,11 @@ const componentStyles: Readonly<Record<string, string | undefined>> = {
 	[coffeeShopComponentIds.barista]: patternsStyles.transactionClient,
 	[coffeeShopComponentIds.pickupCounter]: patternsStyles.transactionClient,
 	[coffeeShopComponentIds.pickupScreen]: patternsStyles.transactionClient,
+	[coffeeShopComponentIds.commandBus]: patternsStyles.commandBus,
+	[coffeeShopComponentIds.placeOrderHandler]: patternsStyles.commandHandler,
+	[coffeeShopComponentIds.startPreparingHandler]: patternsStyles.commandHandler,
+	[coffeeShopComponentIds.markReadyHandler]: patternsStyles.commandHandler,
+	[coffeeShopComponentIds.pickUpHandler]: patternsStyles.commandHandler,
 	[coffeeShopComponentIds.order]: patternsStyles.aggregate,
 	[coffeeShopComponentIds.repository]: patternsStyles.repository,
 	[coffeeShopComponentIds.notifier]: patternsStyles.eventHandler,
@@ -36,6 +41,16 @@ export const coffeeShopVocabulary = createVocabulary(catalog, {
 	controllers: patternsStyles.controller,
 	script: patternsStyles.controller,
 	scripts: patternsStyles.controller,
+	command: patternsStyles.command,
+	commands: patternsStyles.command,
+	PlaceOrder: patternsStyles.command,
+	StartPreparing: patternsStyles.command,
+	MarkReady: patternsStyles.command,
+	PickUp: patternsStyles.command,
+	"command bus": patternsStyles.commandBus,
+	bus: patternsStyles.commandBus,
+	handler: patternsStyles.commandHandler,
+	handlers: patternsStyles.commandHandler,
 	aggregate: patternsStyles.aggregate,
 	repository: patternsStyles.repository,
 	notification: patternsStyles.eventHandler,
@@ -93,6 +108,83 @@ function describeStep(
 				context:
 					"The script starts. Every step of the use case is written here.",
 				summary: "received the request.",
+			};
+		case "CommandDispatched":
+			return {
+				tooltip: (
+					<>
+						I send the {fact.command.type} command to{" "}
+						{renderComponentName(catalog, listenerId)}.
+					</>
+				),
+				context:
+					"The controller knows the bus and nothing else. It never learns which handler runs.",
+				summary: `sent ${fact.command.type} to ${listenerId}.`,
+			};
+		case "CommandReceived":
+			return {
+				tooltip: (
+					<>
+						I receive the {fact.command.type} command. I need to find its
+						handler.
+					</>
+				),
+				context: "Every change to an order now enters through the bus.",
+				summary: `received ${fact.command.type}.`,
+			};
+		case "HandlerSelected":
+			return {
+				tooltip: (
+					<>
+						<strong>Decision:</strong> only{" "}
+						{renderComponentName(catalog, fact.handlerId)} handles{" "}
+						{fact.command.type}, so I choose it.
+					</>
+				),
+				context: "The bus picks the one handler registered for this command.",
+				summary: `selected ${fact.handlerId}.`,
+			};
+		case "CommandRouted":
+			return {
+				tooltip: (
+					<>
+						I send the {fact.command.type} command to{" "}
+						{renderComponentName(catalog, listenerId)}.
+					</>
+				),
+				context:
+					"The bus runs no business logic. It only connects a command to its handler.",
+				summary: `sent ${fact.command.type} to ${listenerId}.`,
+			};
+		case "CommandHandled":
+			return {
+				tooltip: (
+					<>
+						{describeReturn(fact.result)} to{" "}
+						{renderComponentName(catalog, listenerId)}.
+					</>
+				),
+				context:
+					"The handler answers the bus. It does not know which controller sent the command.",
+				summary: `answered ${listenerId}.`,
+			};
+		case "CommandConfirmed":
+			return {
+				tooltip: (
+					<>
+						I pass the {fact.result.kind === "rejected" ? "refusal" : "answer"}{" "}
+						on to {renderComponentName(catalog, listenerId)}.
+					</>
+				),
+				context: "The answer follows the same path back, unchanged.",
+				summary: `answered ${listenerId}.`,
+			};
+		case "ConfirmationReceived":
+			return {
+				tooltip: <>{describeAnswer(fact.result)}.</>,
+				context:
+					"The controller only has to pass this on. It made no decision about the order.",
+				summary: `received: ${describeResult(fact.result)}.`,
 			};
 		case "CollaboratorAsked":
 			return {

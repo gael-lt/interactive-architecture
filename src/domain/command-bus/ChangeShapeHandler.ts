@@ -3,7 +3,7 @@ import type { Command } from "./Command.ts";
 import type { CommandHandler } from "./CommandHandler.ts";
 
 export class ChangeShapeHandler implements CommandHandler<ChangeShape> {
-	public readonly handlerId = "change-shape-handler";
+	public readonly handlerId = "ChangeShapeHandler";
 
 	public shouldHandle(command: Command): command is ChangeShape {
 		return command.type === "ChangeShape";

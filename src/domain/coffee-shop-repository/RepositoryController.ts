@@ -5,6 +5,7 @@ import type {
 	ScriptResult,
 } from "../coffee-shop-transaction-script/types.ts";
 import type { OrderRepository } from "./OrderRepository.ts";
+import { toOrderResult } from "./toOrderResult.ts";
 
 export abstract class RepositoryController extends ScriptController {
 	protected readonly orders: OrderRepository;
@@ -19,10 +20,6 @@ export abstract class RepositoryController extends ScriptController {
 	}
 
 	protected replyWithOrder(order: Order): ScriptResult {
-		const { orderId, customerName, drinks, status } = order;
-		return this.reply({
-			kind: "order",
-			order: { id: orderId, customerName, drinks, status },
-		});
+		return this.reply(toOrderResult(order));
 	}
 }

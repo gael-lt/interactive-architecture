@@ -32,11 +32,11 @@ export function createCommandBusGraph(
 			{ id: commandBusComponentIds.bus, type: "CommandBus" },
 			{
 				id: commandBusComponentIds.changeShapeHandler,
-				type: "ChangeShapeHandler",
+				type: "CommandHandler",
 			},
 			{
 				id: commandBusComponentIds.changeColorHandler,
-				type: "ChangeColorHandler",
+				type: "CommandHandler",
 			},
 		],
 		edges: [

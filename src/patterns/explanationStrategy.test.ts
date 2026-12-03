@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { DomainFact } from "../domain/shared/ObservedComponent.ts";
 import type { SemanticEvent } from "../simulation/types.ts";
+import { coffeeShopCommandBusDefinition } from "./coffee-shop-command-bus/index.ts";
 import { coffeeShopDomainModelDefinition } from "./coffee-shop-domain-model/index.ts";
 import { coffeeShopRepositoryDefinition } from "./coffee-shop-repository/index.ts";
 import {
@@ -59,7 +60,7 @@ async function walkThrough<
 	};
 }
 
-const coffeeShopRepositoryActions = {
+const coffeeShopStageActions = {
 	"place order": coffeeShopActions.placeOrder("Alan", ["latte"]),
 	"refused order": coffeeShopActions.placeOrder("Alan", []),
 	"start preparing": coffeeShopActions.startPreparing("order-1"),
@@ -200,11 +201,18 @@ const walkthroughs: readonly (readonly [string, () => Promise<Walkthrough>])[] =
 					coffeeShopActions.getPickupScreen(),
 				),
 		],
-		...Object.entries(coffeeShopRepositoryActions).map(
+		...Object.entries(coffeeShopStageActions).map(
 			([name, action]) =>
 				[
 					`coffee shop repository: ${name}`,
 					() => walkThrough(coffeeShopRepositoryDefinition, action),
+				] as const,
+		),
+		...Object.entries(coffeeShopStageActions).map(
+			([name, action]) =>
+				[
+					`coffee shop command bus: ${name}`,
+					() => walkThrough(coffeeShopCommandBusDefinition, action),
 				] as const,
 		),
 		[

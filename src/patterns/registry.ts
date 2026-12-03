@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { CoffeeShopCommandBusDiagram } from "./coffee-shop-command-bus/CoffeeShopCommandBusDiagram.tsx";
 import { CoffeeShopDomainModelDiagram } from "./coffee-shop-domain-model/CoffeeShopDomainModelDiagram.tsx";
 import { CoffeeShopRepositoryDiagram } from "./coffee-shop-repository/CoffeeShopRepositoryDiagram.tsx";
 import { CoffeeShopDiagram } from "./coffee-shop-transaction-script/CoffeeShopDiagram.tsx";
@@ -16,6 +17,7 @@ export interface PatternRegistryEntry {
 		| "coffee-shop-transaction-script"
 		| "coffee-shop-domain-model"
 		| "coffee-shop-repository"
+		| "coffee-shop-command-bus"
 		| "transaction-script"
 		| "domain-model"
 		| "repository"
@@ -53,6 +55,14 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		label: "2. Repository",
 		title: "Coffee Shop: Repository",
 		scene: CoffeeShopRepositoryDiagram,
+	},
+	{
+		id: "coffee-shop-command-bus",
+		track: "journey",
+		path: "/journey/command-bus",
+		label: "3. Command Bus",
+		title: "Coffee Shop: Command Bus",
+		scene: CoffeeShopCommandBusDiagram,
 	},
 	{
 		id: "transaction-script",

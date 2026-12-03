@@ -67,6 +67,7 @@ export interface PatternConfig<
 
 const NO_SPOTLIGHT_COMPONENTS: readonly string[] = [];
 
+const MIN_ZOOM = 0.2;
 const EDGE_TYPES: EdgeTypes = { spark: SparkEdge };
 
 function buildNodes(components: readonly PatternComponentDescriptor[]): Node[] {
@@ -202,6 +203,7 @@ function Inner<
 						edgeTypes={EDGE_TYPES}
 						defaultEdgeOptions={{ selectable: false }}
 						fitView
+						minZoom={MIN_ZOOM}
 						zoomOnScroll
 						nodesDraggable={false}
 						proOptions={{ hideAttribution: true }}

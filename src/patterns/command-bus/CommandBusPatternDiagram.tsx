@@ -3,11 +3,10 @@ import {
 	ArchitecturePatternDiagram,
 	type PatternConfig,
 } from "../../visualization/ArchitecturePatternDiagram.tsx";
-import { ChangeColorHandlerNode } from "./ChangeColorHandlerNode.tsx";
-import { ChangeShapeHandlerNode } from "./ChangeShapeHandlerNode.tsx";
 import { CommandBusClientNode } from "./CommandBusClientNode.tsx";
 import { CommandBusNode } from "./CommandBusNode.tsx";
 import { commandBusPatternIntro } from "./CommandBusPatternIntro.tsx";
+import { CommandHandlerNode } from "./CommandHandlerNode.tsx";
 import {
 	commandBusActions,
 	commandBusDefinition,
@@ -24,8 +23,7 @@ import {
 const nodeTypes = {
 	CommandBusClient: CommandBusClientNode,
 	CommandBus: CommandBusNode,
-	ChangeShapeHandler: ChangeShapeHandlerNode,
-	ChangeColorHandler: ChangeColorHandlerNode,
+	CommandHandler: CommandHandlerNode,
 };
 
 const config: PatternConfig<

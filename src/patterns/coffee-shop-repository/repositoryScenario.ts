@@ -25,9 +25,12 @@ import {
 	type CoffeeShopGraph,
 	coffeeShopComponentIds,
 } from "../coffee-shop-transaction-script/types.ts";
-import type { PatternEdgeDescriptor } from "../types.ts";
+import type {
+	PatternComponentDescriptor,
+	PatternEdgeDescriptor,
+} from "../types.ts";
 
-const components = [
+export const repositoryComponents: readonly PatternComponentDescriptor[] = [
 	...domainModelComponents,
 	{
 		id: coffeeShopComponentIds.repository,
@@ -36,7 +39,7 @@ const components = [
 	},
 ];
 
-const edges = [
+export const repositoryEdges: readonly PatternEdgeDescriptor[] = [
 	...domainModelEdges.filter((edge) => !bypassesRepository(edge)),
 	...controllerIdsUsingOrder.map((id) =>
 		connect(id, coffeeShopComponentIds.repository),
@@ -78,7 +81,7 @@ export function createRepositoryCoffeeShopGraph(
 			observe,
 		),
 		database,
-		components,
-		edges,
+		components: repositoryComponents,
+		edges: repositoryEdges,
 	};
 }

@@ -16,7 +16,7 @@ export class CommandBusClient extends ObservedComponent<CommandBusFact> {
 
 	public async dispatch(command: Command): Promise<void> {
 		this.emit({ kind: "CommandDispatched", command });
-		await this.commandBus.dispatch(command);
-		this.emit({ kind: "ConfirmationReceived", command });
+		const result = await this.commandBus.dispatch(command);
+		this.emit({ kind: "ConfirmationReceived", command, result });
 	}
 }

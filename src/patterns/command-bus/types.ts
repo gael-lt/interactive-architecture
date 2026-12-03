@@ -9,8 +9,8 @@ import type { PatternGraph, PatternSceneState } from "../types.ts";
 export const commandBusComponentIds = {
 	client: "command-bus-client",
 	bus: "command-bus",
-	changeShapeHandler: "change-shape-handler",
-	changeColorHandler: "change-color-handler",
+	changeShapeHandler: "ChangeShapeHandler",
+	changeColorHandler: "ChangeColorHandler",
 } as const;
 
 export type CommandBusEvent = SemanticEvent<
