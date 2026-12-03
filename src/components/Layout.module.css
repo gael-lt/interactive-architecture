@@ -18,11 +18,14 @@
 	display: flex;
 	justify-content: center;
 	border-bottom: 1px solid var(--sidebar-border);
-	color: var(--sidebar-text);
 }
 
-.logoMarkSvg {
-	color: inherit;
+.logoInk {
+	fill: var(--sidebar-text);
+}
+
+.logoClickedNode {
+	fill: var(--accent);
 }
 
 .tracks {
