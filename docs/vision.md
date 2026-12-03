@@ -19,10 +19,10 @@ Developers who have heard of command buses, repositories, CQRS, or event sourcin
 
 ## Two tracks
 
-| Track        | Purpose                                                    | Domain                                       |
-| ------------ | ---------------------------------------------------------- | -------------------------------------------- |
+| Track        | Purpose                                                     | Domain                                                  |
+| ------------ | ----------------------------------------------------------- | ------------------------------------------------------- |
 | **Patterns** | Show one pattern's mechanism alone, with nothing around it. | Abstract and minimal: an item with a shape and a color. |
-| **Journey**  | Show the same use case evolving as patterns are added.     | The coffee shop.                             |
+| **Journey**  | Show the same use case evolving as patterns are added.      | The coffee shop.                                        |
 
 Each journey stage links to the pattern page that explains the newly introduced piece. The journey stages are built from the same domain classes as the pattern pages, which shows that the patterns compose.
 
@@ -32,11 +32,11 @@ A small coffee shop takes orders at the counter. A barista prepares them. The cu
 
 ### Language
 
-| Term          | Meaning                                                    |
-| ------------- | ---------------------------------------------------------- |
-| Order         | A customer's request for one or more drinks.               |
+| Term          | Meaning                                                            |
+| ------------- | ------------------------------------------------------------------ |
+| Order         | A customer's request for one or more drinks.                       |
 | Barista queue | The orders waiting to be prepared or in preparation, oldest first. |
-| Pickup screen | The customer names whose orders are ready to collect.      |
+| Pickup screen | The customer names whose orders are ready to collect.              |
 
 ### Lifecycle
 
@@ -51,14 +51,14 @@ stateDiagram-v2
 
 ### Use cases
 
-| Kind    | Name               | Behavior                                                   |
-| ------- | ------------------ | ---------------------------------------------------------- |
-| Command | `PlaceOrder`       | Create an order for a customer name and a list of drinks.  |
-| Command | `StartPreparing`   | The barista starts working on an order.                    |
-| Command | `MarkReady`        | The barista finishes an order.                             |
-| Command | `PickUp`           | The customer collects an order.                            |
-| Query   | `GetOrder`         | Show an order and its current status.                      |
-| Query   | `GetPickupScreen`  | List the customer names whose orders are ready.            |
+| Kind    | Name              | Behavior                                                  |
+| ------- | ----------------- | --------------------------------------------------------- |
+| Command | `PlaceOrder`      | Create an order for a customer name and a list of drinks. |
+| Command | `StartPreparing`  | The barista starts working on an order.                   |
+| Command | `MarkReady`       | The barista finishes an order.                            |
+| Command | `PickUp`          | The customer collects an order.                           |
+| Query   | `GetOrder`        | Show an order and its current status.                     |
+| Query   | `GetPickupScreen` | List the customer names whose orders are ready.           |
 
 ### Business rules
 
@@ -72,26 +72,26 @@ When an order becomes ready, the customer is notified.
 
 ### Why this scenario
 
-| Pattern need                               | Coffee shop answer                                          |
-| ------------------------------------------ | ----------------------------------------------------------- |
-| Rules worth protecting (Domain Model)      | The lifecycle is a state machine with several transitions to guard. |
-| A reaction outside the main flow (Event Bus) | Notifying the customer when an order is ready.            |
+| Pattern need                                                 | Coffee shop answer                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------------- |
+| Rules worth protecting (Domain Model)                        | The lifecycle is a state machine with several transitions to guard. |
+| A reaction outside the main flow (Event Bus)                 | Notifying the customer when an order is ready.                      |
 | Screens shaped differently from the write model (Projection) | The barista queue and the pickup screen, both from the same orders. |
-| History that matters (Event Sourcing)      | "What happened to order 42?" and preparation times.         |
+| History that matters (Event Sourcing)                        | "What happened to order 42?" and preparation times.                 |
 
 ## The journey
 
-| Stage | Name                    | Pattern introduced      | Problem it fixes                                             |
-| ----- | ----------------------- | ----------------------- | ------------------------------------------------------------ |
-| 0     | Transaction Script      | —                       | Starting point.                                              |
-| 1     | Domain Model            | Aggregate               | Lifecycle rules are copied across scripts and drift apart.   |
-| 2     | Repository              | Repository              | Every controller repeats the mapping between rows and the `Order` aggregate. |
-| 3     | Command Bus             | Command Bus             | Controllers know every collaborator; writes have no single entry point. |
-| 4     | Bus Middleware          | Middleware              | Logging, validation, and transaction handling are copied into every handler. |
-| 5     | Query Bus               | Query Bus               | Reads skip the pipeline that writes now go through.          |
-| 6     | Event Bus               | Domain events           | Notifying the customer is hard-wired into the `MarkReady` handler. |
-| 7     | Projection and CQRS     | Read model projection   | The pickup screen filters the write model on every read, and its shape is dictated by it. |
-| 8     | Event Sourcing          | Event store             | The system already publishes every change, yet stores only the latest state and loses history. |
+| Stage | Name                | Pattern introduced    | Problem it fixes                                                                               |
+| ----- | ------------------- | --------------------- | ---------------------------------------------------------------------------------------------- |
+| 0     | Transaction Script  | —                     | Starting point.                                                                                |
+| 1     | Domain Model        | Aggregate             | Lifecycle rules are copied across scripts and drift apart.                                     |
+| 2     | Repository          | Repository            | Every controller repeats the mapping between rows and the `Order` aggregate.                   |
+| 3     | Command Bus         | Command Bus           | Controllers know every collaborator; writes have no single entry point.                        |
+| 4     | Bus Middleware      | Middleware            | Logging, validation, and transaction handling are copied into every handler.                   |
+| 5     | Query Bus           | Query Bus             | Reads skip the pipeline that writes now go through.                                            |
+| 6     | Event Bus           | Domain events         | Notifying the customer is hard-wired into the `MarkReady` handler.                             |
+| 7     | Projection and CQRS | Read model projection | The pickup screen filters the write model on every read, and its shape is dictated by it.      |
+| 8     | Event Sourcing      | Event store           | The system already publishes every change, yet stores only the latest state and loses history. |
 
 ### Stage 0 — Transaction Script
 
