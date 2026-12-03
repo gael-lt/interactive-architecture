@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { createTimeline, findCursorAtTime, getNextStep } from "./Timeline.ts";
+import {
+	createTimeline,
+	findCursorAtTime,
+	getNextStep,
+	getPreviousStep,
+} from "./Timeline.ts";
 import type { SemanticEvent } from "./types.ts";
 
 function event(
@@ -48,6 +53,22 @@ describe("Timeline", () => {
 		expect(firstStep?.events.map((item) => item.id)).toEqual(["a", "b"]);
 		expect(firstStep?.nextCursor).toBe(2);
 		expect(getNextStep(timeline, firstStep?.nextCursor ?? 0)?.time).toBe(100);
+	});
+
+	it("steps back over simultaneous events atomically", () => {
+		const timeline = createTimeline([
+			event("a", 0, 0),
+			event("b", 1, 0),
+			event("c", 2, 100),
+			event("d", 3, 100),
+			event("e", 4, 200),
+		]);
+
+		expect(getPreviousStep(timeline, 5)?.nextCursor).toBe(4);
+		expect(getPreviousStep(timeline, 4)?.nextCursor).toBe(2);
+		expect(getPreviousStep(timeline, 2)).toBeUndefined();
+		expect(getPreviousStep(timeline, 0)).toBeUndefined();
+		expect(getPreviousStep(timeline, 4, 2)).toBeUndefined();
 	});
 
 	it("finds cursors for forward and backward seeks", () => {

@@ -35,6 +35,7 @@ export interface PlaybackSessionSnapshot<
 	readonly error?: string;
 	readonly canStartAction: boolean;
 	readonly canStep: boolean;
+	readonly canStepBack: boolean;
 	readonly isTerminalStep: boolean;
 	readonly hasRecording: boolean;
 }
@@ -57,6 +58,7 @@ export class PlaybackSession<
 	private active = true;
 	private projectedRecording: PatternRecording<TEvent, TSnapshot> | undefined;
 	private projectedCursor = -1;
+	private currentActionCursor = 0;
 	private observeFact: DomainFactObserver<TFact> = () => {};
 	private readonly definition: PatternDefinition<
 		TGraph,
@@ -124,6 +126,8 @@ export class PlaybackSession<
 	};
 
 	public step = (): void => this.controller.step();
+	public stepBack = (): void =>
+		this.controller.stepBack(this.currentActionCursor);
 	public play = (): void => this.controller.play();
 	public pause = (): void => this.controller.pause();
 	public reset = (): void => this.controller.reset();
@@ -170,6 +174,7 @@ export class PlaybackSession<
 				]),
 				actionCount: this.recording.actionCount + 1,
 			};
+			this.currentActionCursor = context.firstSequence;
 			this.controller.setTimeline(this.recording.timeline, {
 				cursor: previousPlayback.cursor,
 				time: previousPlayback.time,
@@ -236,6 +241,10 @@ export class PlaybackSession<
 				this.recordingStatus !== "recording" &&
 				(!hasRecording || atLiveEnd),
 			canStep: this.controller.canStep(playback),
+			canStepBack: this.controller.canStepBack(
+				playback,
+				this.currentActionCursor,
+			),
 			isTerminalStep: this.controller.isTerminalStep(playback),
 			hasRecording,
 		};

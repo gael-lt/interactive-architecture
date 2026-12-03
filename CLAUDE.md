@@ -45,7 +45,7 @@ hk manages the hooks configured in `hk.pkl`:
 - `src/components/`: application shell, cumulative `PlaybackSession`, and shared UI.
 - `src/visualization/`: generic React Flow/ELK renderer and semantic-event tooltip.
 
-Playback must never re-execute domain actions. New actions append to the cumulative recording only at its live end. The interface intentionally exposes manual Next/End stepping rather than autoplay or seek controls. See `docs/architecture.md` and `docs/simulation.md`.
+Playback must never re-execute domain actions. New actions append to the cumulative recording only at its live end. The interface intentionally exposes manual Previous/Next/End stepping rather than autoplay or seek controls. See `docs/architecture.md` and `docs/simulation.md`.
 
 ## Code style and design principles
 

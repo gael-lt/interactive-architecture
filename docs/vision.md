@@ -11,7 +11,7 @@ Developers who have heard of command buses, repositories, CQRS, or event sourcin
 ## Principles
 
 - **Real code, not animations of code.** Every diagram is driven by facts emitted by a working implementation. What the learner sees is what the code did.
-- **Execute once, explore many times.** An action runs once and is recorded. Next and End step through the recording; playback never re-executes the domain.
+- **Execute once, explore many times.** An action runs once and is recorded. Previous, Next, and End step through the recording; playback never re-executes the domain.
 - **One problem per step.** Every new pattern fixes a problem the learner can see in the previous stage. If we cannot show the problem, the pattern does not belong in the journey yet.
 - **Same actions, different architecture.** The coffee shop actions stay the same across the journey stages, so the architecture is the only thing that changes.
 - **Honest trade-offs.** Each stage states its cost: more components, more indirection, eventual consistency. A transaction script is the right answer for many systems.

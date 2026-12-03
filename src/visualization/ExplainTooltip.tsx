@@ -14,7 +14,9 @@ interface ExplainTooltipProps {
 	readonly content: ReactNode;
 	readonly isTerminalStep: boolean;
 	readonly disabled: boolean;
+	readonly canStepBack: boolean;
 	readonly onStep: () => void;
+	readonly onStepBack: () => void;
 }
 
 export function ExplainTooltip({
@@ -24,7 +26,9 @@ export function ExplainTooltip({
 	content,
 	isTerminalStep,
 	disabled,
+	canStepBack,
 	onStep,
+	onStepBack,
 }: ExplainTooltipProps) {
 	const reactFlow = useReactFlow();
 	const transform = useStore((store) => store.transform);
@@ -68,6 +72,14 @@ export function ExplainTooltip({
 				{content}
 			</span>
 			<div className={styles.footer}>
+				<button
+					type="button"
+					className={styles.button}
+					onClick={onStepBack}
+					disabled={!canStepBack}
+				>
+					← Previous
+				</button>
 				<button
 					type="button"
 					className={styles.button}

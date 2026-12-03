@@ -79,6 +79,27 @@ describe("PlaybackController", () => {
 		expect(controller.canStep(controller.getSnapshot())).toBe(false);
 	});
 
+	it("steps back until the first event and forward again", () => {
+		const { controller } = createController();
+		controller.step();
+		expect(controller.canStepBack(controller.getSnapshot())).toBe(false);
+		controller.step();
+		controller.step();
+
+		controller.stepBack();
+		expect(controller.getSnapshot()).toMatchObject({
+			cursor: 2,
+			time: 100,
+			status: "paused",
+		});
+		controller.stepBack();
+		controller.stepBack();
+		expect(controller.getSnapshot()).toMatchObject({ cursor: 1, time: 0 });
+
+		controller.step();
+		expect(controller.getSnapshot()).toMatchObject({ cursor: 2, time: 100 });
+	});
+
 	it("plays, pauses, resumes, and holds the final event for its duration", () => {
 		const { controller, scheduler } = createController();
 

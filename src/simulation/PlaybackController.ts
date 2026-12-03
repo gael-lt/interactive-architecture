@@ -1,4 +1,9 @@
-import { createTimeline, findCursorAtTime, getNextStep } from "./Timeline.ts";
+import {
+	createTimeline,
+	findCursorAtTime,
+	getNextStep,
+	getPreviousStep,
+} from "./Timeline.ts";
 import type {
 	LogicalTime,
 	PlaybackSnapshot,
@@ -80,6 +85,22 @@ export class PlaybackController<TEvent extends SemanticEvent = SemanticEvent> {
 		this.publish({ time: this.timeline.end, status: "completed" });
 	}
 
+	public stepBack(earliestCursor = 0): void {
+		if (!this.canStepBack(this.snapshot, earliestCursor)) {
+			return;
+		}
+
+		const previousStep = getPreviousStep(
+			this.timeline,
+			this.snapshot.cursor,
+			earliestCursor,
+		);
+		if (!previousStep) {
+			return;
+		}
+		this.publish({ cursor: previousStep.nextCursor, time: previousStep.time });
+	}
+
 	public play(): void {
 		if (this.snapshot.eventCount === 0 || this.snapshot.status === "playing") {
 			return;
@@ -159,6 +180,14 @@ export class PlaybackController<TEvent extends SemanticEvent = SemanticEvent> {
 		}
 		return (
 			snapshot.cursor < snapshot.eventCount || snapshot.time < snapshot.end
+		);
+	}
+
+	public canStepBack(snapshot: PlaybackSnapshot, earliestCursor = 0): boolean {
+		return (
+			snapshot.status === "paused" &&
+			getPreviousStep(this.timeline, snapshot.cursor, earliestCursor) !==
+				undefined
 		);
 	}
 

@@ -78,6 +78,25 @@ export function getNextStep<TEvent extends SemanticEvent>(
 	};
 }
 
+export function getPreviousStep<TEvent extends SemanticEvent>(
+	timeline: Timeline<TEvent>,
+	cursor: number,
+	earliestCursor = 0,
+): TimelineStep<TEvent> | undefined {
+	const currentStepStart = findStepStart(timeline, cursor);
+	if (currentStepStart <= earliestCursor) {
+		return undefined;
+	}
+	return getNextStep(timeline, findStepStart(timeline, currentStepStart));
+}
+
+function findStepStart(timeline: Timeline, cursor: number): number {
+	const lastAppliedEvent = timeline.events[cursor - 1];
+	return timeline.events.findIndex(
+		(event) => event.time === lastAppliedEvent?.time,
+	);
+}
+
 export function findCursorAtTime<TEvent extends SemanticEvent>(
 	timeline: Timeline<TEvent>,
 	time: LogicalTime,

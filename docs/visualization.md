@@ -36,7 +36,7 @@ The renderer is wrapped in `ReactFlowProvider`. React Flow supplies the interact
 
 The [explanation strategy](explanation-strategy.md) defines what each component says at each step.
 
-`ExplainTooltip` positions the current event's short explanation above its `anchorId` node, or below it when there is no room above, using the React Flow viewport transform. It also provides the same Next/End action as the main controls.
+`ExplainTooltip` positions the current event's short explanation above its `anchorId` node, or below it when there is no room above, using the React Flow viewport transform. It also provides the Previous and Next/End controls.
 
 `DetailPanel` shows the pattern intro when there is no current explanation, otherwise the event's detailed explanation.
 

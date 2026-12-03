@@ -253,7 +253,9 @@ function Inner<
 								content={explanation.tooltip}
 								isTerminalStep={snapshot.isTerminalStep}
 								disabled={!snapshot.canStep}
+								canStepBack={snapshot.canStepBack}
 								onStep={session.step}
+								onStepBack={session.stepBack}
 							/>
 						) : null}
 					</ReactFlow>

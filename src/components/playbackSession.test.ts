@@ -155,6 +155,39 @@ describe("PlaybackSession", () => {
 		]);
 	});
 
+	it("steps back within the current action without executing it again", async () => {
+		const { session, action } = createSession();
+		session.startAction(action);
+		await Promise.resolve();
+		session.step();
+
+		let executions = 0;
+		session.startAction({
+			execute: (graph: TestGraph) => {
+				executions += 1;
+				graph.record("first");
+				graph.record("second");
+				return Promise.resolve();
+			},
+		});
+		await Promise.resolve();
+		expect(session.getSnapshot().canStepBack).toBe(false);
+
+		session.step();
+		expect(session.getSnapshot().canStepBack).toBe(true);
+
+		session.stepBack();
+		session.stepBack();
+		expect(session.getSnapshot().sceneState.values).toEqual([
+			"initial",
+			"next",
+			"first",
+		]);
+		expect(session.getSnapshot().canStepBack).toBe(false);
+		expect(session.getSnapshot().canStartAction).toBe(false);
+		expect(executions).toBe(1);
+	});
+
 	it("deduplicates concurrent action starts", async () => {
 		const { session } = createSession();
 		let resolveAction: (() => void) | undefined;
