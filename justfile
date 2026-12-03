@@ -13,8 +13,12 @@ dev:
     vite --open
 
 # 🏗️ Build the production application
-build:
-    tsc -b && vite build
+build base="/":
+    tsc -b && vite build --base "{{ base }}"
+
+# 🌍 Build for GitHub Pages under a base path
+build-pages base="/interactive-architecture/": (build base)
+    cp dist/index.html dist/404.html
 
 # 👀 Preview the production build
 preview:

@@ -4,7 +4,7 @@ import { defaultPatternPath, patternRegistry } from "./patterns/registry.ts";
 
 function App() {
 	return (
-		<BrowserRouter>
+		<BrowserRouter basename={import.meta.env.BASE_URL}>
 			<Routes>
 				<Route element={<Layout />}>
 					{patternRegistry.map((pattern) => (
