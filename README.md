@@ -1,5 +1,11 @@
 # Interactive Architecture
 
+<p align="center">
+  <a href="https://gael-lt.github.io/interactive-architecture/">
+    <img src="docs/images/live-demo.svg" alt="Open the live demo" width="360" height="64">
+  </a>
+</p>
+
 Interactive Architecture is a React + TypeScript single-page application for exploring software architecture patterns. Each pattern runs a real TypeScript domain implementation in the browser while a synchronized diagram and explanation reveal what happened.
 
 An action executes the domain **once**. The emitted domain facts are adapted into semantic events on a deterministic timeline; manual playback then projects that recording into scene state without executing the action again.
