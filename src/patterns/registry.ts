@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
+import { CoffeeShopDomainModelDiagram } from "./coffee-shop-domain-model/CoffeeShopDomainModelDiagram.tsx";
 import { CoffeeShopDiagram } from "./coffee-shop-transaction-script/CoffeeShopDiagram.tsx";
 import { CommandBusPatternDiagram } from "./command-bus/CommandBusPatternDiagram.tsx";
+import { DomainModelPatternDiagram } from "./domain-model/DomainModelPatternDiagram.tsx";
 import { EventBusPatternDiagram } from "./event-bus/EventBusPatternDiagram.tsx";
 import { QueryBusPatternDiagram } from "./query-bus/QueryBusPatternDiagram.tsx";
 import { TransactionScriptPatternDiagram } from "./transaction-script/TransactionScriptPatternDiagram.tsx";
@@ -10,7 +12,9 @@ export type PatternTrack = "journey" | "patterns";
 export interface PatternRegistryEntry {
 	readonly id:
 		| "coffee-shop-transaction-script"
+		| "coffee-shop-domain-model"
 		| "transaction-script"
+		| "domain-model"
 		| "command-bus"
 		| "event-bus"
 		| "query-bus";
@@ -31,12 +35,28 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		scene: CoffeeShopDiagram,
 	},
 	{
+		id: "coffee-shop-domain-model",
+		track: "journey",
+		path: "/journey/domain-model",
+		label: "1. Domain Model",
+		title: "Coffee Shop: Domain Model",
+		scene: CoffeeShopDomainModelDiagram,
+	},
+	{
 		id: "transaction-script",
 		track: "patterns",
 		path: "/transaction-script",
 		label: "Transaction Script",
 		title: "Transaction Script",
 		scene: TransactionScriptPatternDiagram,
+	},
+	{
+		id: "domain-model",
+		track: "patterns",
+		path: "/domain-model",
+		label: "Domain Model",
+		title: "Domain Model",
+		scene: DomainModelPatternDiagram,
 	},
 	{
 		id: "command-bus",

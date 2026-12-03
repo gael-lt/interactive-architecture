@@ -44,6 +44,7 @@ function getSubjectIds(
 			return [clientId, controllerId];
 		case "RequestReceived":
 		case "DecisionMade":
+		case "OrderMapped":
 			return [controllerId];
 		case "CollaboratorAsked":
 			return [controllerId, fact.collaboratorId];
@@ -51,6 +52,8 @@ function getSubjectIds(
 		case "OrdersFound":
 		case "OrderSaved":
 			return [coffeeShopComponentIds.database, controllerId];
+		case "OrderDecided":
+			return [coffeeShopComponentIds.order, controllerId];
 		case "CustomerNotified":
 			return [coffeeShopComponentIds.notifier, controllerId];
 		case "ResponseReturned":

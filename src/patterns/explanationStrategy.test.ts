@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { DomainFact } from "../domain/shared/ObservedComponent.ts";
 import type { SemanticEvent } from "../simulation/types.ts";
+import { coffeeShopDomainModelDefinition } from "./coffee-shop-domain-model/index.ts";
 import {
 	coffeeShopActions,
 	coffeeShopDefinition,
@@ -9,6 +10,10 @@ import {
 	commandBusActions,
 	commandBusDefinition,
 } from "./command-bus/index.ts";
+import {
+	domainModelActions,
+	domainModelDefinition,
+} from "./domain-model/index.ts";
 import { eventBusActions, eventBusDefinition } from "./event-bus/index.ts";
 import { queryBusActions, queryBusDefinition } from "./query-bus/index.ts";
 import {
@@ -108,6 +113,102 @@ const walkthroughs: readonly (readonly [string, () => Promise<Walkthrough>])[] =
 			"coffee shop: get pickup screen",
 			() =>
 				walkThrough(coffeeShopDefinition, coffeeShopActions.getPickupScreen()),
+		],
+		[
+			"coffee shop domain model: place order",
+			() =>
+				walkThrough(
+					coffeeShopDomainModelDefinition,
+					coffeeShopActions.placeOrder("Alan", ["latte"]),
+				),
+		],
+		[
+			"coffee shop domain model: refused order",
+			() =>
+				walkThrough(
+					coffeeShopDomainModelDefinition,
+					coffeeShopActions.placeOrder("Alan", []),
+				),
+		],
+		[
+			"coffee shop domain model: start preparing",
+			() =>
+				walkThrough(
+					coffeeShopDomainModelDefinition,
+					coffeeShopActions.startPreparing("order-1"),
+				),
+		],
+		[
+			"coffee shop domain model: mark ready",
+			() =>
+				walkThrough(
+					coffeeShopDomainModelDefinition,
+					coffeeShopActions.markReady("order-2"),
+				),
+		],
+		[
+			"coffee shop domain model: pick up",
+			() =>
+				walkThrough(
+					coffeeShopDomainModelDefinition,
+					coffeeShopActions.pickUp("order-3"),
+				),
+		],
+		[
+			"coffee shop domain model: refused pick up",
+			() =>
+				walkThrough(
+					coffeeShopDomainModelDefinition,
+					coffeeShopActions.pickUp("order-1"),
+				),
+		],
+		[
+			"coffee shop domain model: unknown order",
+			() =>
+				walkThrough(
+					coffeeShopDomainModelDefinition,
+					coffeeShopActions.pickUp("unknown"),
+				),
+		],
+		[
+			"coffee shop domain model: get order",
+			() =>
+				walkThrough(
+					coffeeShopDomainModelDefinition,
+					coffeeShopActions.getOrder("order-1"),
+				),
+		],
+		[
+			"coffee shop domain model: get pickup screen",
+			() =>
+				walkThrough(
+					coffeeShopDomainModelDefinition,
+					coffeeShopActions.getPickupScreen(),
+				),
+		],
+		[
+			"domain model: shape",
+			() =>
+				walkThrough(
+					domainModelDefinition,
+					domainModelActions.changeShape("circle"),
+				),
+		],
+		[
+			"domain model: refused shape",
+			() =>
+				walkThrough(
+					domainModelDefinition,
+					domainModelActions.changeShape("star"),
+				),
+		],
+		[
+			"domain model: color",
+			() =>
+				walkThrough(
+					domainModelDefinition,
+					domainModelActions.changeColor("amber"),
+				),
 		],
 		[
 			"transaction script: update",

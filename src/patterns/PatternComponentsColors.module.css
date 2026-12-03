@@ -47,6 +47,10 @@
 	--controller-color-rgb: var(--indigo-rgb);
 	--controller-color-ghost: var(--indigo-ghost);
 
+	--aggregate-color: var(--emerald);
+	--aggregate-color-rgb: var(--emerald-rgb);
+	--aggregate-color-ghost: var(--emerald-ghost);
+
 	--transactionClient-color: var(--grey);
 	--transactionClient-color-rgb: var(--grey-rgb);
 	--transactionClient-color-ghost: var(--grey-ghost);

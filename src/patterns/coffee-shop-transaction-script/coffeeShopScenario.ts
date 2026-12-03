@@ -28,7 +28,7 @@ import {
 	coffeeShopComponentIds,
 } from "./types.ts";
 
-const seedOrders: readonly OrderRow[] = [
+export const seedOrders: readonly OrderRow[] = [
 	{ id: "order-1", customerName: "Ada", drinks: ["latte"], status: "placed" },
 	{
 		id: "order-2",
@@ -53,7 +53,7 @@ const controllerIds = [
 	coffeeShopComponentIds.getPickupScreen,
 ] as const;
 
-const components: readonly PatternComponentDescriptor[] = [
+export const coffeeShopComponents: readonly PatternComponentDescriptor[] = [
 	{
 		id: coffeeShopComponentIds.orderCounter,
 		type: "OrderCounter",
@@ -79,7 +79,7 @@ const components: readonly PatternComponentDescriptor[] = [
 	{ id: coffeeShopComponentIds.database, type: "OrderDatabase" },
 ];
 
-const edges: readonly PatternEdgeDescriptor[] = [
+export const coffeeShopEdges: readonly PatternEdgeDescriptor[] = [
 	connect(
 		coffeeShopComponentIds.orderCounter,
 		coffeeShopComponentIds.placeOrder,
@@ -102,7 +102,7 @@ const edges: readonly PatternEdgeDescriptor[] = [
 	connect(coffeeShopComponentIds.markReady, coffeeShopComponentIds.notifier),
 ];
 
-function connect(source: string, target: string): PatternEdgeDescriptor {
+export function connect(source: string, target: string): PatternEdgeDescriptor {
 	return { id: `${source}-to-${target}`, source, target };
 }
 
@@ -132,8 +132,8 @@ export function createCoffeeShopGraph(
 			observe,
 		),
 		database,
-		components,
-		edges,
+		components: coffeeShopComponents,
+		edges: coffeeShopEdges,
 	};
 }
 

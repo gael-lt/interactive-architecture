@@ -7,7 +7,7 @@ export abstract class ScriptController extends ObservedComponent<CoffeeShopFact>
 	}
 
 	protected ask(
-		collaborator: ObservedComponent<CoffeeShopFact>,
+		collaborator: Pick<ObservedComponent<CoffeeShopFact>, "id">,
 		request: string,
 	): void {
 		this.emit({

@@ -9,7 +9,9 @@ describe("pattern registry routing", () => {
 	it("preserves every public pattern URL", () => {
 		expect(patternRegistry.map((pattern) => pattern.path)).toEqual([
 			"/journey/transaction-script",
+			"/journey/domain-model",
 			"/transaction-script",
+			"/domain-model",
 			"/command-bus",
 			"/event-bus",
 			"/query-bus",

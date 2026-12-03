@@ -4,13 +4,16 @@ import { ShopClient } from "./ShopClient.ts";
 import type { StartPreparingController } from "./StartPreparingController.ts";
 import type { CoffeeShopFactObserver, ScriptResult } from "./types.ts";
 
+type StartPreparing = Pick<StartPreparingController, "id" | "startPreparing">;
+type MarkReady = Pick<MarkReadyController, "id" | "markReady">;
+
 export class Barista extends ShopClient {
-	private readonly startPreparingController: StartPreparingController;
-	private readonly markReadyController: MarkReadyController;
+	private readonly startPreparingController: StartPreparing;
+	private readonly markReadyController: MarkReady;
 
 	public constructor(
-		startPreparingController: StartPreparingController,
-		markReadyController: MarkReadyController,
+		startPreparingController: StartPreparing,
+		markReadyController: MarkReady,
 		observe: CoffeeShopFactObserver = () => {},
 	) {
 		super("Barista", observe);

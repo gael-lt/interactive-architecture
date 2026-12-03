@@ -22,6 +22,7 @@ export const coffeeShopComponentIds = {
 	pickUp: "PickUpController",
 	getOrder: "GetOrderController",
 	getPickupScreen: "GetPickupScreenController",
+	order: "Order",
 	notifier: "CustomerNotifier",
 	database: "OrderDatabase",
 } as const;

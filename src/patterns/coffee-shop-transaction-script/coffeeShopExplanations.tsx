@@ -16,6 +16,7 @@ const componentStyles: Readonly<Record<string, string | undefined>> = {
 	[coffeeShopComponentIds.barista]: patternsStyles.transactionClient,
 	[coffeeShopComponentIds.pickupCounter]: patternsStyles.transactionClient,
 	[coffeeShopComponentIds.pickupScreen]: patternsStyles.transactionClient,
+	[coffeeShopComponentIds.order]: patternsStyles.aggregate,
 	[coffeeShopComponentIds.notifier]: patternsStyles.eventHandler,
 	[coffeeShopComponentIds.database]: patternsStyles.database,
 };
@@ -27,15 +28,26 @@ const catalog: ComponentCatalog = Object.fromEntries(
 	]),
 );
 
+export type StageContexts = Readonly<
+	Partial<Record<CoffeeShopEvent["kind"], string>>
+>;
+
 export function getCoffeeShopExplanation(
 	event: CoffeeShopEvent,
 ): PatternExplanation {
+	return explainCoffeeShopStep(event, {});
+}
+
+export function explainCoffeeShopStep(
+	event: CoffeeShopEvent,
+	stageContexts: StageContexts,
+): PatternExplanation {
 	const [speakerId, listenerId = speakerId] = event.subjectIds;
-	return explainStep(
-		catalog,
-		speakerId,
-		describeStep(event, speakerId, listenerId),
-	);
+	const step = describeStep(event, speakerId, listenerId);
+	return explainStep(catalog, speakerId, {
+		...step,
+		context: stageContexts[event.kind] ?? step.context,
+	});
 }
 
 function describeStep(
@@ -110,6 +122,25 @@ function describeStep(
 				context: describeRuleOwnership(speakerId),
 				summary: `decided: ${fact.decision}.`,
 			};
+		case "OrderMapped":
+			return {
+				tooltip: <>I {fact.mapping}.</>,
+				context:
+					"Every controller that changes an order repeats this mapping between rows and orders.",
+				summary: `chose to ${fact.mapping}.`,
+			};
+		case "OrderDecided":
+			return {
+				tooltip: (
+					<>
+						<strong>Decision:</strong> {fact.decision}. I answer{" "}
+						{renderComponentName(catalog, listenerId)}.
+					</>
+				),
+				context:
+					"The aggregate protects its own rules. No controller can skip them.",
+				summary: `decided: ${fact.decision}.`,
+			};
 		case "OrderSaved":
 			return {
 				tooltip: (
@@ -156,6 +187,9 @@ function describeStep(
 function describeCollaboration(collaboratorId: string): string {
 	if (collaboratorId === coffeeShopComponentIds.notifier) {
 		return "The notification is hard-wired into this script.";
+	}
+	if (collaboratorId === coffeeShopComponentIds.order) {
+		return "The controller no longer checks the rules. It asks the aggregate to act.";
 	}
 	return "The script talks to the database itself. Nothing sits between them.";
 }

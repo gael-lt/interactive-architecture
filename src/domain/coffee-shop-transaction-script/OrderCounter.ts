@@ -3,11 +3,13 @@ import type { PlaceOrderController } from "./PlaceOrderController.ts";
 import { ShopClient } from "./ShopClient.ts";
 import type { CoffeeShopFactObserver, ScriptResult } from "./types.ts";
 
+type PlaceOrder = Pick<PlaceOrderController, "id" | "placeOrder">;
+
 export class OrderCounter extends ShopClient {
-	private readonly placeOrderController: PlaceOrderController;
+	private readonly placeOrderController: PlaceOrder;
 
 	public constructor(
-		placeOrderController: PlaceOrderController,
+		placeOrderController: PlaceOrder,
 		observe: CoffeeShopFactObserver = () => {},
 	) {
 		super("OrderCounter", observe);

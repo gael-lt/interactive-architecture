@@ -120,6 +120,16 @@
 	border-radius: 2px;
 }
 
+.aggregate {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--aggregate-color);
+	background: var(--aggregate-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
+}
+
 .transactionClient {
 	font-family: var(--font-mono);
 	font-size: 12px;
