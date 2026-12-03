@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { DomainFact } from "../domain/shared/ObservedComponent.ts";
 import type { SemanticEvent } from "../simulation/types.ts";
 import { coffeeShopDomainModelDefinition } from "./coffee-shop-domain-model/index.ts";
+import { coffeeShopRepositoryDefinition } from "./coffee-shop-repository/index.ts";
 import {
 	coffeeShopActions,
 	coffeeShopDefinition,
@@ -16,6 +17,7 @@ import {
 } from "./domain-model/index.ts";
 import { eventBusActions, eventBusDefinition } from "./event-bus/index.ts";
 import { queryBusActions, queryBusDefinition } from "./query-bus/index.ts";
+import { repositoryActions, repositoryDefinition } from "./repository/index.ts";
 import {
 	transactionScriptActions,
 	transactionScriptDefinition,
@@ -56,6 +58,18 @@ async function walkThrough<
 		steps: events.map((event) => event.subjectIds),
 	};
 }
+
+const coffeeShopRepositoryActions = {
+	"place order": coffeeShopActions.placeOrder("Alan", ["latte"]),
+	"refused order": coffeeShopActions.placeOrder("Alan", []),
+	"start preparing": coffeeShopActions.startPreparing("order-1"),
+	"mark ready": coffeeShopActions.markReady("order-2"),
+	"pick up": coffeeShopActions.pickUp("order-3"),
+	"refused pick up": coffeeShopActions.pickUp("order-1"),
+	"unknown order": coffeeShopActions.pickUp("unknown"),
+	"get order": coffeeShopActions.getOrder("order-1"),
+	"get pickup screen": coffeeShopActions.getPickupScreen(),
+};
 
 const walkthroughs: readonly (readonly [string, () => Promise<Walkthrough>])[] =
 	[
@@ -184,6 +198,38 @@ const walkthroughs: readonly (readonly [string, () => Promise<Walkthrough>])[] =
 				walkThrough(
 					coffeeShopDomainModelDefinition,
 					coffeeShopActions.getPickupScreen(),
+				),
+		],
+		...Object.entries(coffeeShopRepositoryActions).map(
+			([name, action]) =>
+				[
+					`coffee shop repository: ${name}`,
+					() => walkThrough(coffeeShopRepositoryDefinition, action),
+				] as const,
+		),
+		[
+			"repository: update",
+			() =>
+				walkThrough(
+					repositoryDefinition,
+					repositoryActions.updateItem({
+						id: "item-1",
+						shape: "star",
+						color: "amber",
+					}),
+				),
+		],
+		[
+			"repository: read",
+			() =>
+				walkThrough(repositoryDefinition, repositoryActions.readItem("item-1")),
+		],
+		[
+			"repository: unknown item",
+			() =>
+				walkThrough(
+					repositoryDefinition,
+					repositoryActions.readItem("unknown"),
 				),
 		],
 		[

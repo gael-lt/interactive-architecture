@@ -27,6 +27,15 @@ export abstract class ScriptController extends ObservedComponent<CoffeeShopFact>
 		return this.reply({ kind: "rejected", reason });
 	}
 
+	protected relayRefusal(reason: string): ScriptResult {
+		this.emit({
+			kind: "DecisionMade",
+			accepted: false,
+			decision: "Order refused, so I save nothing",
+		});
+		return this.reply({ kind: "rejected", reason });
+	}
+
 	protected reply(result: ScriptResult): ScriptResult {
 		this.emit({ kind: "ResponseReturned", result });
 		return result;

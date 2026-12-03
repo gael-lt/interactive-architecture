@@ -61,6 +61,10 @@
 	--amber-ghost: rgba(180, 83, 10, 0.14);
 	--amber-rgb: 180, 83, 10;
 
+	--plum: #96267f;
+	--plum-ghost: rgba(150, 38, 127, 0.14);
+	--plum-rgb: 150, 38, 127;
+
 	--grey: #6c6a80;
 	--grey-dim: #c2babc;
 	--grey-muted: #4c4a5a;
@@ -173,6 +177,10 @@
 	--amber-muted: #ffd98a;
 	--amber-ghost: rgba(255, 182, 39, 0.16);
 	--amber-rgb: 255, 182, 39;
+
+	--plum: #ff9df5;
+	--plum-ghost: rgba(255, 157, 245, 0.16);
+	--plum-rgb: 255, 157, 245;
 
 	--grey: #a596c9;
 	--grey-dim: #4d3f6e;

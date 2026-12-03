@@ -18,7 +18,7 @@ export function adaptCoffeeShopFacts(
 		time: context.startTime + index * STEP_DURATION,
 		duration: STEP_DURATION,
 		kind: fact.kind,
-		subjectIds: getSubjectIds(fact, request),
+		subjectIds: getSubjectIds(fact, request, facts[index - 1]),
 		payload: structuredClone(fact),
 		causedBy: index > 0 ? createId(index - 1) : undefined,
 		explanationId: `coffee-shop-transaction-script.${fact.kind}`,
@@ -38,20 +38,36 @@ function findRequest(facts: readonly CoffeeShopFact[]): RequestSent {
 function getSubjectIds(
 	fact: CoffeeShopFact,
 	{ clientId, controllerId }: RequestSent,
+	previousFact: CoffeeShopFact | undefined,
 ): readonly string[] {
 	switch (fact.kind) {
 		case "RequestSent":
 			return [clientId, controllerId];
 		case "RequestReceived":
 		case "DecisionMade":
-		case "OrderMapped":
 			return [controllerId];
+		case "OrderMapped":
+			return [fact.mapperId];
+		case "RepositoryCalled":
+			return [coffeeShopComponentIds.repository];
+		case "RowRequested":
+			return [
+				coffeeShopComponentIds.repository,
+				coffeeShopComponentIds.database,
+			];
+		case "RepositoryAnswered":
+			return [coffeeShopComponentIds.repository, controllerId];
 		case "CollaboratorAsked":
 			return [controllerId, fact.collaboratorId];
 		case "OrderRead":
 		case "OrdersFound":
 		case "OrderSaved":
-			return [coffeeShopComponentIds.database, controllerId];
+			return [
+				coffeeShopComponentIds.database,
+				previousFact?.kind === "RowRequested"
+					? coffeeShopComponentIds.repository
+					: controllerId,
+			];
 		case "OrderDecided":
 			return [coffeeShopComponentIds.order, controllerId];
 		case "CustomerNotified":

@@ -18,6 +18,7 @@ const componentStyles: Readonly<Record<string, string | undefined>> = {
 	[coffeeShopComponentIds.pickupCounter]: patternsStyles.transactionClient,
 	[coffeeShopComponentIds.pickupScreen]: patternsStyles.transactionClient,
 	[coffeeShopComponentIds.order]: patternsStyles.aggregate,
+	[coffeeShopComponentIds.repository]: patternsStyles.repository,
 	[coffeeShopComponentIds.notifier]: patternsStyles.eventHandler,
 	[coffeeShopComponentIds.database]: patternsStyles.database,
 };
@@ -36,6 +37,7 @@ export const coffeeShopVocabulary = createVocabulary(catalog, {
 	script: patternsStyles.controller,
 	scripts: patternsStyles.controller,
 	aggregate: patternsStyles.aggregate,
+	repository: patternsStyles.repository,
 	notification: patternsStyles.eventHandler,
 	database: patternsStyles.database,
 	row: patternsStyles.database,
@@ -147,6 +149,34 @@ function describeStep(
 					"Every controller that changes an order repeats this mapping between rows and orders.",
 				summary: `chose to ${fact.mapping}.`,
 			};
+		case "RepositoryCalled":
+			return {
+				tooltip: <>I receive the request. {fact.need}.</>,
+				context:
+					"The repository looks like a collection of orders. The controller only knows how to get one and save one.",
+				summary: "received the request.",
+			};
+		case "RowRequested":
+			return {
+				tooltip: (
+					<>
+						I ask {renderComponentName(catalog, listenerId)} {fact.request}.
+					</>
+				),
+				context: "To change orders, only the repository talks to the database.",
+				summary: `asked ${listenerId} ${fact.request}.`,
+			};
+		case "RepositoryAnswered":
+			return {
+				tooltip: (
+					<>
+						{fact.answer} to {renderComponentName(catalog, listenerId)}.
+					</>
+				),
+				context:
+					"The controller never sees a row. It would not notice a different way of storing orders.",
+				summary: `answered ${listenerId}.`,
+			};
 		case "OrderDecided":
 			return {
 				tooltip: (
@@ -208,6 +238,9 @@ function describeCollaboration(collaboratorId: string): string {
 	}
 	if (collaboratorId === coffeeShopComponentIds.order) {
 		return "The controller no longer checks the rules. It asks the aggregate to act.";
+	}
+	if (collaboratorId === coffeeShopComponentIds.repository) {
+		return "The controller asks for an order or hands one over. It does not know how orders are stored.";
 	}
 	return "The script talks to the database itself. Nothing sits between them.";
 }

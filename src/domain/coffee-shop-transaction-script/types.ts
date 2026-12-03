@@ -37,7 +37,14 @@ export type CoffeeShopFact =
 			readonly accepted: boolean;
 			readonly decision: string;
 	  }
-	| { readonly kind: "OrderMapped"; readonly mapping: string }
+	| { readonly kind: "RepositoryCalled"; readonly need: string }
+	| { readonly kind: "RowRequested"; readonly request: string }
+	| { readonly kind: "RepositoryAnswered"; readonly answer: string }
+	| {
+			readonly kind: "OrderMapped";
+			readonly mapperId: string;
+			readonly mapping: string;
+	  }
 	| {
 			readonly kind: "OrderDecided";
 			readonly accepted: boolean;

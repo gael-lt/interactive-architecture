@@ -24,6 +24,7 @@ const elk = new ELK();
 const ELK_OPTIONS = {
 	"elk.algorithm": "layered",
 	"elk.direction": "RIGHT",
+	"elk.layered.layering.strategy": "LONGEST_PATH_SOURCE",
 	"elk.layered.spacing.nodeNodeBetweenLayers": "100",
 	"elk.spacing.nodeNode": "60",
 	"elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",

@@ -10,8 +10,10 @@ describe("pattern registry routing", () => {
 		expect(patternRegistry.map((pattern) => pattern.path)).toEqual([
 			"/journey/transaction-script",
 			"/journey/domain-model",
+			"/journey/repository",
 			"/transaction-script",
 			"/domain-model",
+			"/repository",
 			"/command-bus",
 			"/event-bus",
 			"/query-bus",

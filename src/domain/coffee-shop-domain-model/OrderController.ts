@@ -1,9 +1,6 @@
 import type { OrderDatabase } from "../coffee-shop-transaction-script/OrderDatabase.ts";
 import { ScriptController } from "../coffee-shop-transaction-script/ScriptController.ts";
-import type {
-	CoffeeShopFactObserver,
-	ScriptResult,
-} from "../coffee-shop-transaction-script/types.ts";
+import type { CoffeeShopFactObserver } from "../coffee-shop-transaction-script/types.ts";
 
 export abstract class OrderController extends ScriptController {
 	protected readonly database: OrderDatabase;
@@ -20,15 +17,6 @@ export abstract class OrderController extends ScriptController {
 	}
 
 	protected map(mapping: string): void {
-		this.emit({ kind: "OrderMapped", mapping });
-	}
-
-	protected relayRefusal(reason: string): ScriptResult {
-		this.emit({
-			kind: "DecisionMade",
-			accepted: false,
-			decision: "Order refused, so I save nothing",
-		});
-		return this.reply({ kind: "rejected", reason });
+		this.emit({ kind: "OrderMapped", mapperId: this.id, mapping });
 	}
 }

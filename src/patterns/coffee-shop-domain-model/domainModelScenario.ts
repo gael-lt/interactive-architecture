@@ -21,15 +21,19 @@ import {
 	type CoffeeShopGraph,
 	coffeeShopComponentIds,
 } from "../coffee-shop-transaction-script/types.ts";
+import type {
+	PatternComponentDescriptor,
+	PatternEdgeDescriptor,
+} from "../types.ts";
 
-const controllerIdsUsingOrder = [
+export const controllerIdsUsingOrder: readonly string[] = [
 	coffeeShopComponentIds.placeOrder,
 	coffeeShopComponentIds.startPreparing,
 	coffeeShopComponentIds.markReady,
 	coffeeShopComponentIds.pickUp,
-] as const;
+];
 
-const components = [
+export const domainModelComponents: readonly PatternComponentDescriptor[] = [
 	{
 		id: coffeeShopComponentIds.order,
 		type: "Aggregate",
@@ -38,7 +42,7 @@ const components = [
 	...coffeeShopComponents,
 ];
 
-const edges = [
+export const domainModelEdges: readonly PatternEdgeDescriptor[] = [
 	...controllerIdsUsingOrder.map((id) =>
 		connect(id, coffeeShopComponentIds.order),
 	),
@@ -71,7 +75,7 @@ export function createDomainModelCoffeeShopGraph(
 			observe,
 		),
 		database,
-		components,
-		edges,
+		components: domainModelComponents,
+		edges: domainModelEdges,
 	};
 }

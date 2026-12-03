@@ -10,6 +10,7 @@ An action executes the domain **once**. The emitted domain facts are adapted int
 | ---------------------- | ---------------------------------------------------------------------------------------------------- |
 | **Transaction Script** | A client updates or reads items through transaction controllers and an in-memory database.           |
 | **Domain Model**       | Clients ask an item to change, and the item enforces its own rule.                                   |
+| **Repository**         | Clients get and save items, and the repository translates them to and from database rows.            |
 | **Command Bus**        | A client dispatches shape or color commands, and the bus routes each command to exactly one handler. |
 | **Event Bus**          | A client publishes shape or color events, and the bus broadcasts them to every matching subscriber.  |
 | **Query Bus**          | A client asks for an item's color or shape, and one handler returns a result through the bus.        |
@@ -18,7 +19,7 @@ Choose a pattern in the sidebar and start an action from its client node. Use **
 
 ## Journey
 
-The journey follows one coffee shop as its architecture evolves. Two stages are available: **Transaction Script** at `/journey/transaction-script` and **Domain Model** at `/journey/domain-model`. See the [vision](docs/vision.md) for the planned stages.
+The journey follows one coffee shop as its architecture evolves. Three stages are available: **Transaction Script** at `/journey/transaction-script`, **Domain Model** at `/journey/domain-model`, and **Repository** at `/journey/repository`. See the [vision](docs/vision.md) for the planned stages.
 
 ## Developer workflows
 

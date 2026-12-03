@@ -51,6 +51,10 @@
 	--aggregate-color-rgb: var(--emerald-rgb);
 	--aggregate-color-ghost: var(--emerald-ghost);
 
+	--repository-color: var(--plum);
+	--repository-color-rgb: var(--plum-rgb);
+	--repository-color-ghost: var(--plum-ghost);
+
 	--transactionClient-color: var(--teal);
 	--transactionClient-color-rgb: var(--teal-rgb);
 	--transactionClient-color-ghost: var(--teal-ghost);

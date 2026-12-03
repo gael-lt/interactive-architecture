@@ -130,6 +130,16 @@
 	border-radius: 2px;
 }
 
+.repository {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--repository-color);
+	background: var(--repository-color-ghost);
+	padding: 1px 4px;
+	border-radius: 2px;
+}
+
 .transactionClient {
 	font-family: var(--font-mono);
 	font-size: 12px;
