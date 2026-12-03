@@ -11,7 +11,7 @@ import ELK, {
 	type ElkExtendedEdge,
 	type ElkNode,
 } from "elkjs/lib/elk.bundled.js";
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import type { PatternComponentSize } from "../patterns/types.ts";
 
 export type ComponentSizes = ReadonlyMap<
@@ -88,24 +88,24 @@ export function useElkLayout<N extends Node>(
 	// biome-ignore lint/correctness/useExhaustiveDependencies: The initial graph is laid out once; later node changes are handled by React Flow.
 	useLayoutEffect(() => {
 		let cancelled = false;
-		let frameId: number | undefined;
 		layoutWithElk(initialNodes, initialEdges, sizes)
 			.then((positioned) => {
 				if (cancelled) return;
 				setNodes(positioned);
 				setLaidOut(true);
-				frameId = window.requestAnimationFrame(() => {
-					void fitView();
-				});
 			})
 			.catch((error) => {
 				console.error("useElkLayout: ELK layout failed", error);
 			});
 		return () => {
 			cancelled = true;
-			if (frameId !== undefined) window.cancelAnimationFrame(frameId);
 		};
 	}, []);
+
+	useEffect(() => {
+		if (!laidOut) return;
+		void fitView();
+	}, [laidOut, fitView]);
 
 	return { nodes, edges, onNodesChange, onEdgesChange, laidOut };
 }
