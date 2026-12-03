@@ -42,12 +42,18 @@ const transactionContexts: StageContexts = {
 export function getBusMiddlewareCoffeeShopExplanation(
 	event: CoffeeShopEvent,
 ): PatternExplanation {
-	const [speakerId] = event.subjectIds;
-	return explainCoffeeShopStep(event, {
+	return explainCoffeeShopStep(
+		event,
+		selectBusMiddlewareContexts(event.subjectIds[0]),
+	);
+}
+
+export function selectBusMiddlewareContexts(speakerId: string): StageContexts {
+	return {
 		...selectCommandBusContexts(speakerId),
 		...stageContexts,
 		...selectSpeakerContexts(speakerId),
-	});
+	};
 }
 
 function selectSpeakerContexts(speakerId: string): StageContexts {

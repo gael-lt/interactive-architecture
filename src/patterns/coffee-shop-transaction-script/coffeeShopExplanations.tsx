@@ -1,7 +1,11 @@
 import type { ScriptResult } from "../../domain/coffee-shop-transaction-script/types.ts";
+import type { Command } from "../../domain/command-bus/Command.ts";
+import type { Query } from "../../domain/query-bus/Query.ts";
 import { describeMiddlewareStep } from "../bus-middleware/describeMiddlewareStep.tsx";
 import patternsStyles from "../Explanation.module.css";
+import type { Vocabulary } from "../emphasis.tsx";
 import type { PatternExplanation } from "../explanationTypes.ts";
+import { describeQueryMiddlewareStep } from "../query-bus/describeQueryMiddlewareStep.tsx";
 import {
 	type ComponentCatalog,
 	createVocabulary,
@@ -25,6 +29,10 @@ const componentStyles: Readonly<Record<string, string | undefined>> = {
 	[coffeeShopComponentIds.startPreparingHandler]: patternsStyles.commandHandler,
 	[coffeeShopComponentIds.markReadyHandler]: patternsStyles.commandHandler,
 	[coffeeShopComponentIds.pickUpHandler]: patternsStyles.commandHandler,
+	[coffeeShopComponentIds.queryBus]: patternsStyles.queryBus,
+	[coffeeShopComponentIds.queryLoggingMiddleware]: patternsStyles.middleware,
+	[coffeeShopComponentIds.getOrderHandler]: patternsStyles.queryHandler,
+	[coffeeShopComponentIds.getPickupScreenHandler]: patternsStyles.queryHandler,
 	[coffeeShopComponentIds.order]: patternsStyles.aggregate,
 	[coffeeShopComponentIds.repository]: patternsStyles.repository,
 	[coffeeShopComponentIds.notifier]: patternsStyles.eventHandler,
@@ -50,7 +58,12 @@ export const coffeeShopVocabulary = createVocabulary(catalog, {
 	StartPreparing: patternsStyles.command,
 	MarkReady: patternsStyles.command,
 	PickUp: patternsStyles.command,
+	query: patternsStyles.query,
+	queries: patternsStyles.query,
+	GetOrder: patternsStyles.query,
+	GetPickupScreen: patternsStyles.query,
 	"command bus": patternsStyles.commandBus,
+	"query bus": patternsStyles.queryBus,
 	bus: patternsStyles.commandBus,
 	middleware: patternsStyles.middleware,
 	handler: patternsStyles.commandHandler,
@@ -66,6 +79,18 @@ export const coffeeShopVocabulary = createVocabulary(catalog, {
 	"status check": patternsStyles.rule,
 	"status checks": patternsStyles.rule,
 });
+
+export const queryVocabulary: Vocabulary = {
+	...coffeeShopVocabulary,
+	handler: patternsStyles.queryHandler,
+	handlers: patternsStyles.queryHandler,
+};
+
+const queryComponentIds: readonly string[] = [
+	coffeeShopComponentIds.queryBus,
+	coffeeShopComponentIds.getOrderHandler,
+	coffeeShopComponentIds.getPickupScreenHandler,
+];
 
 export type StageContexts = Readonly<
 	Partial<Record<CoffeeShopEvent["kind"], string>>
@@ -83,7 +108,12 @@ export function explainCoffeeShopStep(
 ): PatternExplanation {
 	const [speakerId, listenerId = speakerId] = event.subjectIds;
 	const step = describeStep(event, speakerId, listenerId);
-	return explainStep(catalog, coffeeShopVocabulary, speakerId, {
+	const vocabulary = event.subjectIds.some((id) =>
+		queryComponentIds.includes(id),
+	)
+		? queryVocabulary
+		: coffeeShopVocabulary;
+	return explainStep(catalog, vocabulary, speakerId, {
 		...step,
 		context: stageContexts[event.kind] ?? step.context,
 	});
@@ -114,33 +144,40 @@ function describeStep(
 				summary: "received the request.",
 			};
 		case "CommandDispatched":
+		case "QueryDispatched":
 			return {
 				tooltip: (
 					<>
-						I send the {fact.command.type} command to{" "}
+						I send the {describeMessage(fact).name} to{" "}
 						{renderComponentName(catalog, listenerId)}.
 					</>
 				),
 				context:
 					"The controller knows the bus and nothing else. It never learns which handler runs.",
-				summary: `sent ${fact.command.type} to ${listenerId}.`,
+				summary: `sent ${describeMessage(fact).type} to ${listenerId}.`,
 			};
 		case "CommandReceived":
+		case "QueryReceived":
 			return {
 				tooltip: (
 					<>
-						I receive the {fact.command.type} command. I need to find its
+						I receive the {describeMessage(fact).name}. I need to find its
 						handler.
 					</>
 				),
-				context: "Every change to an order now enters through the bus.",
-				summary: `received ${fact.command.type}.`,
+				context: `The bus is the single entry point for every ${describeMessage(fact).noun}.`,
+				summary: `received ${describeMessage(fact).type}.`,
 			};
 		case "PipelineStarted":
 		case "MiddlewareCalled":
 		case "MiddlewareContinued":
 		case "MiddlewareReturned":
 			return describeMiddlewareStep(catalog, fact, listenerId);
+		case "QueryPipelineStarted":
+		case "QueryMiddlewareCalled":
+		case "QueryMiddlewareContinued":
+		case "QueryMiddlewareReturned":
+			return describeQueryMiddlewareStep(catalog, fact, listenerId);
 		case "TransactionStarted":
 			return {
 				tooltip: <>I start a transaction and confirm.</>,
@@ -167,25 +204,26 @@ function describeStep(
 					<>
 						<strong>Decision:</strong> only{" "}
 						{renderComponentName(catalog, fact.handlerId)} handles{" "}
-						{fact.command.type}, so I choose it.
+						{describeMessage(fact).type}, so I choose it.
 					</>
 				),
-				context: "The bus picks the one handler registered for this command.",
+				context: `The bus picks the one handler registered for this ${describeMessage(fact).noun}.`,
 				summary: `selected ${fact.handlerId}.`,
 			};
 		case "CommandRouted":
+		case "QueryRouted":
 			return {
 				tooltip: (
 					<>
-						I send the {fact.command.type} command to{" "}
+						I send the {describeMessage(fact).name} to{" "}
 						{renderComponentName(catalog, listenerId)}.
 					</>
 				),
-				context:
-					"The bus runs no business logic. It only connects a command to its handler.",
-				summary: `sent ${fact.command.type} to ${listenerId}.`,
+				context: `The bus runs no business logic. It only connects a ${describeMessage(fact).noun} to its handler.`,
+				summary: `sent ${describeMessage(fact).type} to ${listenerId}.`,
 			};
 		case "CommandHandled":
+		case "QueryAnswered":
 			return {
 				tooltip: (
 					<>
@@ -193,11 +231,11 @@ function describeStep(
 						{renderComponentName(catalog, listenerId)}.
 					</>
 				),
-				context:
-					"The handler answers the bus. It does not know which controller sent the command.",
+				context: `The handler answers the bus. It does not know which controller sent the ${describeMessage(fact).noun}.`,
 				summary: `answered ${listenerId}.`,
 			};
 		case "CommandConfirmed":
+		case "QueryResultReturned":
 			return {
 				tooltip: (
 					<>
@@ -209,6 +247,7 @@ function describeStep(
 				summary: `answered ${listenerId}.`,
 			};
 		case "ConfirmationReceived":
+		case "QueryResultReceived":
 			return {
 				tooltip: <>{describeAnswer(fact.result)}.</>,
 				context:
@@ -351,6 +390,16 @@ function describeStep(
 				summary: `received: ${describeResult(fact.result)}.`,
 			};
 	}
+}
+
+type MessageFact = { readonly command: Command } | { readonly query: Query };
+
+function describeMessage(fact: MessageFact) {
+	const { noun, type } =
+		"query" in fact
+			? { noun: "query", type: fact.query.type }
+			: { noun: "command", type: fact.command.type };
+	return { noun, type, name: `${type} ${noun}` };
 }
 
 function describeCollaboration(collaboratorId: string): string {

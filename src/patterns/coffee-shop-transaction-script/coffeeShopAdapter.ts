@@ -21,8 +21,11 @@ export function adaptCoffeeShopFacts(
 		kind: fact.kind,
 		subjectIds: getSubjectIds(
 			fact,
-			request,
-			findWorkerId(facts.slice(0, index), request),
+			{
+				...request,
+				busId: findBusId(facts.slice(0, index + 1)),
+				workerId: findWorkerId(facts.slice(0, index), request),
+			},
 			facts[index - 1],
 		),
 		payload: structuredClone(fact),
@@ -33,6 +36,11 @@ export function adaptCoffeeShopFacts(
 
 type RequestSent = Extract<CoffeeShopFact, { kind: "RequestSent" }>;
 
+type Participants = Pick<RequestSent, "clientId" | "controllerId"> & {
+	readonly busId: string;
+	readonly workerId: string;
+};
+
 function findRequest(facts: readonly CoffeeShopFact[]): RequestSent {
 	const request = facts.find((fact) => fact.kind === "RequestSent");
 	if (!request) {
@@ -41,14 +49,27 @@ function findRequest(facts: readonly CoffeeShopFact[]): RequestSent {
 	return request;
 }
 
+function findBusId(facts: readonly CoffeeShopFact[]): string {
+	return facts.some(({ kind }) => kind === "QueryReceived")
+		? coffeeShopComponentIds.queryBus
+		: coffeeShopComponentIds.commandBus;
+}
+
 function findWorkerId(
 	previousFacts: readonly CoffeeShopFact[],
 	{ controllerId }: RequestSent,
 ): string {
 	const lastHandover = previousFacts.findLast(
-		({ kind }) => kind === "CommandRouted" || kind === "CommandHandled",
+		({ kind }) =>
+			kind === "CommandRouted" ||
+			kind === "CommandHandled" ||
+			kind === "QueryRouted" ||
+			kind === "QueryAnswered",
 	);
-	if (lastHandover?.kind === "CommandRouted") {
+	if (
+		lastHandover?.kind === "CommandRouted" ||
+		lastHandover?.kind === "QueryRouted"
+	) {
 		return lastHandover.handlerId;
 	}
 	const innermostMiddleware = previousFacts.findLast(
@@ -59,8 +80,7 @@ function findWorkerId(
 
 function getSubjectIds(
 	fact: CoffeeShopFact,
-	{ clientId, controllerId }: RequestSent,
-	workerId: string,
+	{ clientId, controllerId, busId, workerId }: Participants,
 	previousFact: CoffeeShopFact | undefined,
 ): readonly string[] {
 	switch (fact.kind) {
@@ -71,25 +91,39 @@ function getSubjectIds(
 			return [workerId];
 		case "CommandDispatched":
 			return [controllerId, coffeeShopComponentIds.commandBus];
+		case "QueryDispatched":
+			return [controllerId, coffeeShopComponentIds.queryBus];
 		case "CommandReceived":
+		case "QueryReceived":
 		case "HandlerSelected":
-			return [coffeeShopComponentIds.commandBus];
+			return [busId];
 		case "PipelineStarted":
 		case "MiddlewareCalled":
 		case "MiddlewareContinued":
 		case "MiddlewareReturned":
 			return getMiddlewareSubjectIds(fact, coffeeShopComponentIds.commandBus);
+		case "QueryPipelineStarted":
+			return [coffeeShopComponentIds.queryBus];
+		case "QueryMiddlewareCalled":
+			return [coffeeShopComponentIds.queryBus, fact.middlewareId];
+		case "QueryMiddlewareContinued":
+		case "QueryMiddlewareReturned":
+			return [fact.middlewareId, coffeeShopComponentIds.queryBus];
 		case "TransactionStarted":
 		case "TransactionCommitted":
 		case "TransactionRolledBack":
 			return [coffeeShopComponentIds.database, workerId];
 		case "CommandRouted":
-			return [coffeeShopComponentIds.commandBus, fact.handlerId];
+		case "QueryRouted":
+			return [busId, fact.handlerId];
 		case "CommandHandled":
-			return [fact.handlerId, coffeeShopComponentIds.commandBus];
+		case "QueryAnswered":
+			return [fact.handlerId, busId];
 		case "CommandConfirmed":
-			return [coffeeShopComponentIds.commandBus, controllerId];
+		case "QueryResultReturned":
+			return [busId, controllerId];
 		case "ConfirmationReceived":
+		case "QueryResultReceived":
 			return [controllerId];
 		case "OrderMapped":
 			return [fact.mapperId];

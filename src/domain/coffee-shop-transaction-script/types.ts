@@ -1,5 +1,6 @@
 import type { MiddlewareFact } from "../bus-middleware/types.ts";
 import type { CommandBusFact } from "../command-bus/types.ts";
+import type { QueryBusFact, QueryMiddlewareFact } from "../query-bus/types.ts";
 import type { DomainFactObserver } from "../shared/ObservedComponent.ts";
 import type { CustomerName, OrderId, OrderRow, OrderStatus } from "./Order.ts";
 
@@ -13,7 +14,9 @@ export type ScriptResult =
 
 export type CoffeeShopFact =
 	| CommandBusFact<ScriptResult>
+	| QueryBusFact<ScriptResult>
 	| MiddlewareFact
+	| QueryMiddlewareFact
 	| {
 			readonly kind: "RequestSent";
 			readonly clientId: string;

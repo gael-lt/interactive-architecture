@@ -2,11 +2,16 @@ import type { GetPickupScreenController } from "./GetPickupScreenController.ts";
 import { ShopClient } from "./ShopClient.ts";
 import type { CoffeeShopFactObserver, ScriptResult } from "./types.ts";
 
+type GetPickupScreen = Pick<
+	GetPickupScreenController,
+	"id" | "getPickupScreen"
+>;
+
 export class PickupScreen extends ShopClient {
-	private readonly getPickupScreenController: GetPickupScreenController;
+	private readonly getPickupScreenController: GetPickupScreen;
 
 	public constructor(
-		getPickupScreenController: GetPickupScreenController,
+		getPickupScreenController: GetPickupScreen,
 		observe: CoffeeShopFactObserver = () => {},
 	) {
 		super("PickupScreen", observe);

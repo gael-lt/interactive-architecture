@@ -9,7 +9,7 @@ const DEFAULT_SHAPE: Shape = "square";
 export class GetItemShapeHandler
 	implements QueryHandler<GetItemShapeQuery, Shape>
 {
-	public readonly handlerId = "get-item-shape-handler";
+	public readonly handlerId = "GetItemShapeHandler";
 	private readonly random: RandomSource;
 
 	public constructor(random: RandomSource) {

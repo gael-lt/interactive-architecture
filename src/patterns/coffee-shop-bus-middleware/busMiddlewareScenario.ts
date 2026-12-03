@@ -36,7 +36,7 @@ const middlewareComponents: readonly PatternComponentDescriptor[] = [
 	},
 ];
 
-const diagram: PatternGraph = {
+export const busMiddlewareDiagram: PatternGraph = {
 	components: [...commandBusComponents, ...middlewareComponents],
 	edges: [
 		...commandBusEdges,
@@ -54,12 +54,23 @@ export function createBusMiddlewareCoffeeShopGraph(
 	observe: CoffeeShopFactObserver,
 ): CoffeeShopGraph {
 	const database = new OrderDatabase(seedOrders, observe);
-	const commandBus = new MiddlewareCommandBus<ScriptResult>(
+	return connectToCommandBus(
+		database,
+		createMiddlewareCommandBus(database, observe),
+		busMiddlewareDiagram,
+		observe,
+	);
+}
+
+export function createMiddlewareCommandBus(
+	database: OrderDatabase,
+	observe: CoffeeShopFactObserver,
+): MiddlewareCommandBus<ScriptResult> {
+	return new MiddlewareCommandBus(
 		[
 			new LoggingMiddleware(observe),
 			new TransactionMiddleware(database, observe),
 		],
 		observe,
 	);
-	return connectToCommandBus(database, commandBus, diagram, observe);
 }

@@ -3,8 +3,6 @@ import {
 	ArchitecturePatternDiagram,
 	type PatternConfig,
 } from "../../visualization/ArchitecturePatternDiagram.tsx";
-import { GetItemColorHandlerNode } from "./GetItemColorHandlerNode.tsx";
-import { GetItemShapeHandlerNode } from "./GetItemShapeHandlerNode.tsx";
 import {
 	getQueryBusExplanation,
 	queryBusActions,
@@ -13,6 +11,7 @@ import {
 import { QueryBusClientNode } from "./QueryBusClientNode.tsx";
 import { QueryBusNode } from "./QueryBusNode.tsx";
 import { queryBusPatternIntro } from "./QueryBusPatternIntro.tsx";
+import { QueryHandlerNode } from "./QueryHandlerNode.tsx";
 import {
 	type QueryBusEvent,
 	type QueryBusGraph,
@@ -24,8 +23,7 @@ import {
 const nodeTypes = {
 	QueryBusClient: QueryBusClientNode,
 	QueryBus: QueryBusNode,
-	GetItemColorHandler: GetItemColorHandlerNode,
-	GetItemShapeHandler: GetItemShapeHandlerNode,
+	QueryHandler: QueryHandlerNode,
 };
 
 const config: PatternConfig<

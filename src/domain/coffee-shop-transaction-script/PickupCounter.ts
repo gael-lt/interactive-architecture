@@ -5,14 +5,15 @@ import { ShopClient } from "./ShopClient.ts";
 import type { CoffeeShopFactObserver, ScriptResult } from "./types.ts";
 
 type PickUp = Pick<PickUpController, "id" | "pickUp">;
+type GetOrder = Pick<GetOrderController, "id" | "getOrder">;
 
 export class PickupCounter extends ShopClient {
 	private readonly pickUpController: PickUp;
-	private readonly getOrderController: GetOrderController;
+	private readonly getOrderController: GetOrder;
 
 	public constructor(
 		pickUpController: PickUp,
-		getOrderController: GetOrderController,
+		getOrderController: GetOrder,
 		observe: CoffeeShopFactObserver = () => {},
 	) {
 		super("PickupCounter", observe);

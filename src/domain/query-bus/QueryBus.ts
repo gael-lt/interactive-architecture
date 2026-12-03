@@ -3,21 +3,29 @@ import type { Query } from "./Query.ts";
 import type { QueryHandler } from "./QueryHandler.ts";
 import type { QueryBusFact, QueryBusFactObserver } from "./types.ts";
 
-export class QueryBus extends ObservedComponent<QueryBusFact> {
-	private readonly handlers = new Set<QueryHandler<Query, unknown>>();
+export class QueryBus<Result = unknown> extends ObservedComponent<
+	QueryBusFact<Result>
+> {
+	private readonly handlers = new Set<QueryHandler<Query<Result>, Result>>();
 
-	public constructor(observe: QueryBusFactObserver = () => {}) {
+	public constructor(observe: QueryBusFactObserver<Result> = () => {}) {
 		super("query-bus", observe);
 	}
 
-	public register(handler: QueryHandler<Query, unknown>): void {
+	public register(handler: QueryHandler<Query<Result>, Result>): void {
 		this.handlers.add(handler);
 	}
 
-	public async dispatch<ResultType>(
+	public async dispatch<ResultType extends Result>(
 		query: Query<ResultType>,
 	): Promise<ResultType> {
 		this.emit({ kind: "QueryReceived", query });
+		const result = await this.execute(query);
+		this.emit({ kind: "QueryResultReturned", query, result });
+		return result as ResultType;
+	}
+
+	protected async execute(query: Query<Result>): Promise<Result> {
 		const matchingHandlers = [...this.handlers].filter((handler) =>
 			handler.shouldHandle(query),
 		);
@@ -43,7 +51,6 @@ export class QueryBus extends ObservedComponent<QueryBusFact> {
 			handlerId: handler.handlerId,
 			result,
 		});
-		this.emit({ kind: "QueryResultReturned", query, result });
-		return result as ResultType;
+		return result;
 	}
 }

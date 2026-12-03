@@ -1,4 +1,5 @@
 import { Handle, Position } from "@xyflow/react";
+import { BELOW_HANDLE_ID } from "../../visualization/componentRow.ts";
 import styles from "./QueryBusNode.module.css";
 
 export function QueryBusNode() {
@@ -26,6 +27,12 @@ export function QueryBusNode() {
 				<span className={styles.name}>QueryBus</span>
 			</div>
 			<Handle type="source" position={Position.Right} style={{ right: 8 }} />
+			<Handle
+				id={BELOW_HANDLE_ID}
+				type="source"
+				position={Position.Bottom}
+				style={{ bottom: 4 }}
+			/>
 		</div>
 	);
 }

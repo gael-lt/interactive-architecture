@@ -39,7 +39,7 @@ const config: PatternConfig<
 	getExplanation: getBusMiddlewareExplanation,
 	getNodeData(componentId, { canStartAction, sceneState, startAction }) {
 		if (componentId === busMiddlewareComponentIds.logging) {
-			return { logs: findRecentLogs(sceneState.history) };
+			return { logs: findRecentLogs(sceneState.history, componentId) };
 		}
 		if (componentId !== busMiddlewareComponentIds.client) {
 			return {};

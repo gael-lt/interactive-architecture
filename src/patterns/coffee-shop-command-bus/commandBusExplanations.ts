@@ -12,6 +12,7 @@ import {
 const stageContexts: StageContexts = {
 	RequestSent:
 		"The client calls the controller directly, exactly as in the previous stages.",
+	CommandReceived: "Every change to an order now enters through the bus.",
 	RepositoryCalled:
 		"The repository did not change. Handlers now call it instead of controllers.",
 	RepositoryAnswered:

@@ -32,7 +32,7 @@ describe("QueryBus", () => {
 			"QueryResultReturned",
 			"QueryResultReceived",
 		]);
-		expect(facts[2]).toMatchObject({ handlerId: "get-item-color-handler" });
+		expect(facts[2]).toMatchObject({ handlerId: "GetItemColorHandler" });
 		expect(facts[6]).toMatchObject({ result: "emerald" });
 	});
 
@@ -43,7 +43,7 @@ describe("QueryBus", () => {
 		const result = await client.ask(new GetItemShapeQuery("item-1"));
 
 		expect(result).toBe("circle");
-		expect(facts[2]).toMatchObject({ handlerId: "get-item-shape-handler" });
+		expect(facts[2]).toMatchObject({ handlerId: "GetItemShapeHandler" });
 		expect(facts[6]).toMatchObject({ result: "circle" });
 	});
 

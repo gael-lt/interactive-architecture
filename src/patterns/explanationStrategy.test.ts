@@ -8,6 +8,7 @@ import {
 import { coffeeShopBusMiddlewareDefinition } from "./coffee-shop-bus-middleware/index.ts";
 import { coffeeShopCommandBusDefinition } from "./coffee-shop-command-bus/index.ts";
 import { coffeeShopDomainModelDefinition } from "./coffee-shop-domain-model/index.ts";
+import { coffeeShopQueryBusDefinition } from "./coffee-shop-query-bus/index.ts";
 import { coffeeShopRepositoryDefinition } from "./coffee-shop-repository/index.ts";
 import {
 	coffeeShopActions,
@@ -225,6 +226,16 @@ const walkthroughs: readonly (readonly [string, () => Promise<Walkthrough>])[] =
 				[
 					`coffee shop bus middleware: ${name}`,
 					() => walkThrough(coffeeShopBusMiddlewareDefinition, action),
+				] as const,
+		),
+		...Object.entries({
+			...coffeeShopStageActions,
+			"get unknown order": coffeeShopActions.getOrder("unknown"),
+		}).map(
+			([name, action]) =>
+				[
+					`coffee shop query bus: ${name}`,
+					() => walkThrough(coffeeShopQueryBusDefinition, action),
 				] as const,
 		),
 		...Object.entries(busMiddlewareActions).map(

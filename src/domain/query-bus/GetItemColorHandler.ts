@@ -9,7 +9,7 @@ const DEFAULT_COLOR: Color = "teal";
 export class GetItemColorHandler
 	implements QueryHandler<GetItemColorQuery, Color>
 {
-	public readonly handlerId = "get-item-color-handler";
+	public readonly handlerId = "GetItemColorHandler";
 	private readonly random: RandomSource;
 
 	public constructor(random: RandomSource) {

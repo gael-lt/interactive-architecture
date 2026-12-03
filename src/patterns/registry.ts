@@ -3,6 +3,7 @@ import { BusMiddlewarePatternDiagram } from "./bus-middleware/BusMiddlewarePatte
 import { CoffeeShopBusMiddlewareDiagram } from "./coffee-shop-bus-middleware/CoffeeShopBusMiddlewareDiagram.tsx";
 import { CoffeeShopCommandBusDiagram } from "./coffee-shop-command-bus/CoffeeShopCommandBusDiagram.tsx";
 import { CoffeeShopDomainModelDiagram } from "./coffee-shop-domain-model/CoffeeShopDomainModelDiagram.tsx";
+import { CoffeeShopQueryBusDiagram } from "./coffee-shop-query-bus/CoffeeShopQueryBusDiagram.tsx";
 import { CoffeeShopRepositoryDiagram } from "./coffee-shop-repository/CoffeeShopRepositoryDiagram.tsx";
 import { CoffeeShopDiagram } from "./coffee-shop-transaction-script/CoffeeShopDiagram.tsx";
 import { CommandBusPatternDiagram } from "./command-bus/CommandBusPatternDiagram.tsx";
@@ -21,13 +22,14 @@ export interface PatternRegistryEntry {
 		| "coffee-shop-repository"
 		| "coffee-shop-command-bus"
 		| "coffee-shop-bus-middleware"
+		| "coffee-shop-query-bus"
 		| "transaction-script"
 		| "domain-model"
 		| "repository"
 		| "command-bus"
 		| "bus-middleware"
-		| "event-bus"
-		| "query-bus";
+		| "query-bus"
+		| "event-bus";
 	readonly track: PatternTrack;
 	readonly path: string;
 	readonly label: string;
@@ -77,6 +79,14 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		scene: CoffeeShopBusMiddlewareDiagram,
 	},
 	{
+		id: "coffee-shop-query-bus",
+		track: "journey",
+		path: "/journey/query-bus",
+		label: "5. Query Bus",
+		title: "Coffee Shop: Query Bus",
+		scene: CoffeeShopQueryBusDiagram,
+	},
+	{
 		id: "transaction-script",
 		track: "patterns",
 		path: "/transaction-script",
@@ -117,20 +127,20 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		scene: BusMiddlewarePatternDiagram,
 	},
 	{
-		id: "event-bus",
-		track: "patterns",
-		path: "/event-bus",
-		label: "Event Bus",
-		title: "Event Bus",
-		scene: EventBusPatternDiagram,
-	},
-	{
 		id: "query-bus",
 		track: "patterns",
 		path: "/query-bus",
 		label: "Query Bus",
 		title: "Query Bus",
 		scene: QueryBusPatternDiagram,
+	},
+	{
+		id: "event-bus",
+		track: "patterns",
+		path: "/event-bus",
+		label: "Event Bus",
+		title: "Event Bus",
+		scene: EventBusPatternDiagram,
 	},
 ];
 

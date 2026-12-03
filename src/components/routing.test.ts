@@ -13,13 +13,14 @@ describe("pattern registry routing", () => {
 			"/journey/repository",
 			"/journey/command-bus",
 			"/journey/bus-middleware",
+			"/journey/query-bus",
 			"/transaction-script",
 			"/domain-model",
 			"/repository",
 			"/command-bus",
 			"/bus-middleware",
-			"/event-bus",
 			"/query-bus",
+			"/event-bus",
 		]);
 	});
 

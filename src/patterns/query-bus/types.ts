@@ -9,8 +9,8 @@ import type { PatternGraph, PatternSceneState } from "../types.ts";
 export const queryBusComponentIds = {
 	client: "query-bus-client",
 	bus: "query-bus",
-	colorHandler: "get-item-color-handler",
-	shapeHandler: "get-item-shape-handler",
+	colorHandler: "GetItemColorHandler",
+	shapeHandler: "GetItemShapeHandler",
 } as const;
 
 export type QueryBusEvent = SemanticEvent<QueryBusFact["kind"], QueryBusFact>;

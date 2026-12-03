@@ -19,14 +19,14 @@ An action executes the domain **once**. The emitted domain facts are adapted int
 | **Repository**         | Clients get and save items, and the repository translates them to and from database rows.            |
 | **Command Bus**        | A client dispatches shape or color commands, and the bus routes each command to exactly one handler. |
 | **Bus Middleware**     | The bus logs every command before and after its handler runs.                                        |
-| **Event Bus**          | A client publishes shape or color events, and the bus broadcasts them to every matching subscriber.  |
 | **Query Bus**          | A client asks for an item's color or shape, and one handler returns a result through the bus.        |
+| **Event Bus**          | A client publishes shape or color events, and the bus broadcasts them to every matching subscriber.  |
 
 Choose a pattern in the sidebar and start an action from its client node. Use **Next** in the explanation tooltip to apply each step, **Previous** to go back one step, and **End** to acknowledge the final step. A new action can start only after the current action is complete.
 
 ## Journey
 
-The journey follows one coffee shop as its architecture evolves. Five stages are available: **Transaction Script** at `/journey/transaction-script`, **Domain Model** at `/journey/domain-model`, **Repository** at `/journey/repository`, **Command Bus** at `/journey/command-bus`, and **Bus Middleware** at `/journey/bus-middleware`. See the [vision](docs/vision.md) for the planned stages.
+The journey follows one coffee shop as its architecture evolves. Six stages are available: **Transaction Script** at `/journey/transaction-script`, **Domain Model** at `/journey/domain-model`, **Repository** at `/journey/repository`, **Command Bus** at `/journey/command-bus`, **Bus Middleware** at `/journey/bus-middleware`, and **Query Bus** at `/journey/query-bus`. See the [vision](docs/vision.md) for the planned stages.
 
 ## Developer workflows
 

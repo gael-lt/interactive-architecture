@@ -36,8 +36,8 @@ export function createQueryBusGraph(
 		components: [
 			{ id: queryBusComponentIds.client, type: "QueryBusClient" },
 			{ id: queryBusComponentIds.bus, type: "QueryBus" },
-			{ id: queryBusComponentIds.colorHandler, type: "GetItemColorHandler" },
-			{ id: queryBusComponentIds.shapeHandler, type: "GetItemShapeHandler" },
+			{ id: queryBusComponentIds.colorHandler, type: "QueryHandler" },
+			{ id: queryBusComponentIds.shapeHandler, type: "QueryHandler" },
 		],
 		edges: [
 			{

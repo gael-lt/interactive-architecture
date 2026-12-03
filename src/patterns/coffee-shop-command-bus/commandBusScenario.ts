@@ -24,10 +24,7 @@ import {
 	repositoryComponents,
 	repositoryEdges,
 } from "../coffee-shop-repository/repositoryScenario.ts";
-import {
-	connect,
-	seedOrders,
-} from "../coffee-shop-transaction-script/coffeeShopScenario.ts";
+import { seedOrders } from "../coffee-shop-transaction-script/coffeeShopScenario.ts";
 import {
 	type CoffeeShopGraph,
 	coffeeShopComponentIds,
@@ -37,6 +34,7 @@ import type {
 	PatternEdgeDescriptor,
 	PatternGraph,
 } from "../types.ts";
+import { routeThroughBus } from "./routeThroughBus.ts";
 
 const handlerIdByControllerId: ReadonlyMap<string, string> = new Map([
 	[coffeeShopComponentIds.placeOrder, coffeeShopComponentIds.placeOrderHandler],
@@ -65,20 +63,12 @@ export const commandBusComponents: readonly PatternComponentDescriptor[] = [
 	})),
 ];
 
-export const commandBusEdges: readonly PatternEdgeDescriptor[] = [
-	...commandControllerIds.map((id) =>
-		connect(id, coffeeShopComponentIds.commandBus),
-	),
-	...commandHandlerIds.map((id) =>
-		connect(coffeeShopComponentIds.commandBus, id),
-	),
-	...repositoryEdges.map(moveToHandler),
-];
-
-function moveToHandler(edge: PatternEdgeDescriptor): PatternEdgeDescriptor {
-	const handlerId = handlerIdByControllerId.get(edge.source);
-	return handlerId ? connect(handlerId, edge.target) : edge;
-}
+export const commandBusEdges: readonly PatternEdgeDescriptor[] =
+	routeThroughBus(
+		repositoryEdges,
+		coffeeShopComponentIds.commandBus,
+		handlerIdByControllerId,
+	);
 
 function registerHandlers(
 	commandBus: CommandBus<ScriptResult>,
