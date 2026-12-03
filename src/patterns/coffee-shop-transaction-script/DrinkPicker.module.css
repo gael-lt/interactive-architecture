@@ -1,0 +1,55 @@
+.picker {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 4px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: none;
+}
+
+.drink {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	padding: 4px 0;
+	border: 1px solid transparent;
+	background: transparent;
+	font-family: var(--font-mono);
+	font-size: 10px;
+	color: var(--text-dim);
+	cursor: pointer;
+	transition:
+		background var(--duration-fast) ease,
+		border-color var(--duration-fast) ease;
+}
+
+.drink:hover {
+	background: rgba(var(--transactionClient-color-rgb), 0.08);
+}
+
+.drink[aria-pressed="true"] {
+	border-color: var(--transactionClient-color);
+	background: rgba(var(--transactionClient-color-rgb), 0.15);
+	color: var(--text);
+}
+
+.drink:disabled {
+	cursor: not-allowed;
+	opacity: 0.45;
+}
+
+.icon {
+	width: 28px;
+	height: 28px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.25;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.drink[aria-pressed="true"] .icon {
+	stroke: var(--transactionClient-color);
+}

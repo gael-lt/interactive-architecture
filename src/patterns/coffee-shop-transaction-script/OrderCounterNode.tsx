@@ -1,12 +1,12 @@
 import type { Node, NodeProps } from "@xyflow/react";
 import { useState } from "react";
-import {
-	type CustomerName,
-	DRINKS,
-	type Drink,
+import type {
+	CustomerName,
+	Drink,
 } from "../../domain/coffee-shop-transaction-script/Order.ts";
 import styles from "./ClientFrame.module.css";
 import { ClientFrame, type ClientNodeData } from "./ClientFrame.tsx";
+import { DrinkPicker } from "./DrinkPicker.tsx";
 
 export type OrderCounterNodeData = ClientNodeData & {
 	onPlaceOrder: (customerName: CustomerName, drinks: readonly Drink[]) => void;
@@ -38,22 +38,11 @@ export function OrderCounterNode({
 					))}
 				</select>
 			</label>
-			<fieldset
-				className={styles.drinks}
-				aria-label="Drinks"
+			<DrinkPicker
+				selectedDrinks={drinks}
+				onChange={setDrinks}
 				disabled={data.disabled}
-			>
-				{DRINKS.map((drink) => (
-					<label key={drink} className={styles.drink}>
-						<input
-							type="checkbox"
-							checked={drinks.includes(drink)}
-							onChange={() => setDrinks(toggleDrink(drinks, drink))}
-						/>
-						{drink}
-					</label>
-				))}
-			</fieldset>
+			/>
 			<button
 				type="button"
 				className={styles.button}
@@ -63,14 +52,5 @@ export function OrderCounterNode({
 				Place order
 			</button>
 		</ClientFrame>
-	);
-}
-
-function toggleDrink(
-	drinks: readonly Drink[],
-	toggledDrink: Drink,
-): readonly Drink[] {
-	return DRINKS.filter(
-		(drink) => drinks.includes(drink) !== (drink === toggledDrink),
 	);
 }
