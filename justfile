@@ -8,6 +8,11 @@ setup:
     bun install
     playwright install chromium webkit
 
+# 🤖 Install locked dependencies and browsers on a CI runner
+setup-ci:
+    bun install --frozen-lockfile
+    playwright install --with-deps chromium webkit
+
 # 🚀 Start the Vite development server
 dev:
     vite --open

@@ -21,9 +21,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
+      - run: mise exec -- just setup-ci
+      - run: mise exec -- just verify
       - id: pages
         uses: actions/configure-pages@v6
-      - run: mise exec -- bun install --frozen-lockfile
       - run: mise exec -- just build-pages "$BASE_PATH/"
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}

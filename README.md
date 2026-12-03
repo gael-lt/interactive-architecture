@@ -46,7 +46,7 @@ just verify        # run all local validation
 
 ## Deployment
 
-Every push to `main` publishes the application to GitHub Pages through `.github/workflows/deploy-pages.yml`. The repository's Pages source must be set to **GitHub Actions**.
+Every push to `main` runs `just verify`, then publishes the application to GitHub Pages through `.github/workflows/deploy-pages.yml`. The repository's Pages source must be set to **GitHub Actions**.
 
 ## Git hooks
 
