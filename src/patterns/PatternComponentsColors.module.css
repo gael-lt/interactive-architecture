@@ -15,6 +15,10 @@
 	--commandHandler-color-rgb: var(--sky-rgb);
 	--commandHandler-color-ghost: var(--sky-ghost);
 
+	--middleware-color: var(--grey);
+	--middleware-color-rgb: var(--grey-rgb);
+	--middleware-color-ghost: var(--grey-ghost);
+
 	--event-color: var(--amber);
 	--event-color-rgb: var(--amber-rgb);
 	--event-color-ghost: var(--amber-ghost);

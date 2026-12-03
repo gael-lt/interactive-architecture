@@ -35,6 +35,7 @@ import {
 import type {
 	PatternComponentDescriptor,
 	PatternEdgeDescriptor,
+	PatternGraph,
 } from "../types.ts";
 
 const handlerIdByControllerId: ReadonlyMap<string, string> = new Map([
@@ -50,7 +51,7 @@ const handlerIdByControllerId: ReadonlyMap<string, string> = new Map([
 export const commandControllerIds = [...handlerIdByControllerId.keys()];
 export const commandHandlerIds = [...handlerIdByControllerId.values()];
 
-const components: readonly PatternComponentDescriptor[] = [
+export const commandBusComponents: readonly PatternComponentDescriptor[] = [
 	...repositoryComponents,
 	{
 		id: coffeeShopComponentIds.commandBus,
@@ -64,7 +65,7 @@ const components: readonly PatternComponentDescriptor[] = [
 	})),
 ];
 
-const edges: readonly PatternEdgeDescriptor[] = [
+export const commandBusEdges: readonly PatternEdgeDescriptor[] = [
 	...commandControllerIds.map((id) =>
 		connect(id, coffeeShopComponentIds.commandBus),
 	),
@@ -79,28 +80,37 @@ function moveToHandler(edge: PatternEdgeDescriptor): PatternEdgeDescriptor {
 	return handlerId ? connect(handlerId, edge.target) : edge;
 }
 
-function createCommandBus(
+function registerHandlers(
+	commandBus: CommandBus<ScriptResult>,
 	orders: OrderRepository,
 	observe: CoffeeShopFactObserver,
-): CommandBus<ScriptResult> {
-	const commandBus = new CommandBus<ScriptResult>(observe);
+): void {
 	commandBus.register(new PlaceOrderHandler(orders, observe));
 	commandBus.register(new StartPreparingHandler(orders, observe));
 	commandBus.register(
 		new MarkReadyHandler(orders, new CustomerNotifier(observe), observe),
 	);
 	commandBus.register(new PickUpHandler(orders, observe));
-	return commandBus;
 }
 
 export function createCommandBusCoffeeShopGraph(
 	observe: CoffeeShopFactObserver,
 ): CoffeeShopGraph {
-	const database = new OrderDatabase(seedOrders, observe);
-	const commandBus = createCommandBus(
-		new OrderRepository(database, observe),
+	return connectToCommandBus(
+		new OrderDatabase(seedOrders, observe),
+		new CommandBus<ScriptResult>(observe),
+		{ components: commandBusComponents, edges: commandBusEdges },
 		observe,
 	);
+}
+
+export function connectToCommandBus(
+	database: OrderDatabase,
+	commandBus: CommandBus<ScriptResult>,
+	diagram: PatternGraph,
+	observe: CoffeeShopFactObserver,
+): CoffeeShopGraph {
+	registerHandlers(commandBus, new OrderRepository(database, observe), observe);
 
 	return {
 		orderCounter: new OrderCounter(
@@ -122,7 +132,6 @@ export function createCommandBusCoffeeShopGraph(
 			observe,
 		),
 		database,
-		components,
-		edges,
+		...diagram,
 	};
 }

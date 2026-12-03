@@ -1,4 +1,5 @@
 import type { ScriptResult } from "../../domain/coffee-shop-transaction-script/types.ts";
+import { describeMiddlewareStep } from "../bus-middleware/describeMiddlewareStep.tsx";
 import patternsStyles from "../Explanation.module.css";
 import type { PatternExplanation } from "../explanationTypes.ts";
 import {
@@ -18,6 +19,8 @@ const componentStyles: Readonly<Record<string, string | undefined>> = {
 	[coffeeShopComponentIds.pickupCounter]: patternsStyles.transactionClient,
 	[coffeeShopComponentIds.pickupScreen]: patternsStyles.transactionClient,
 	[coffeeShopComponentIds.commandBus]: patternsStyles.commandBus,
+	[coffeeShopComponentIds.loggingMiddleware]: patternsStyles.middleware,
+	[coffeeShopComponentIds.transactionMiddleware]: patternsStyles.middleware,
 	[coffeeShopComponentIds.placeOrderHandler]: patternsStyles.commandHandler,
 	[coffeeShopComponentIds.startPreparingHandler]: patternsStyles.commandHandler,
 	[coffeeShopComponentIds.markReadyHandler]: patternsStyles.commandHandler,
@@ -49,6 +52,7 @@ export const coffeeShopVocabulary = createVocabulary(catalog, {
 	PickUp: patternsStyles.command,
 	"command bus": patternsStyles.commandBus,
 	bus: patternsStyles.commandBus,
+	middleware: patternsStyles.middleware,
 	handler: patternsStyles.commandHandler,
 	handlers: patternsStyles.commandHandler,
 	aggregate: patternsStyles.aggregate,
@@ -131,6 +135,31 @@ function describeStep(
 				),
 				context: "Every change to an order now enters through the bus.",
 				summary: `received ${fact.command.type}.`,
+			};
+		case "PipelineStarted":
+		case "MiddlewareCalled":
+		case "MiddlewareContinued":
+		case "MiddlewareReturned":
+			return describeMiddlewareStep(catalog, fact, listenerId);
+		case "TransactionStarted":
+			return {
+				tooltip: <>I start a transaction and confirm.</>,
+				context:
+					"From here, the database can undo every change until the transaction ends.",
+				summary: "started a transaction.",
+			};
+		case "TransactionCommitted":
+			return {
+				tooltip: <>I commit the transaction and confirm.</>,
+				context: "The changes are now permanent.",
+				summary: "committed the transaction.",
+			};
+		case "TransactionRolledBack":
+			return {
+				tooltip: <>I roll back the transaction and confirm.</>,
+				context:
+					"Every order is exactly as it was when the transaction started.",
+				summary: "rolled back the transaction.",
 			};
 		case "HandlerSelected":
 			return {

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { DomainFact } from "../domain/shared/ObservedComponent.ts";
 import type { SemanticEvent } from "../simulation/types.ts";
+import {
+	busMiddlewareActions,
+	busMiddlewareDefinition,
+} from "./bus-middleware/index.ts";
+import { coffeeShopBusMiddlewareDefinition } from "./coffee-shop-bus-middleware/index.ts";
 import { coffeeShopCommandBusDefinition } from "./coffee-shop-command-bus/index.ts";
 import { coffeeShopDomainModelDefinition } from "./coffee-shop-domain-model/index.ts";
 import { coffeeShopRepositoryDefinition } from "./coffee-shop-repository/index.ts";
@@ -213,6 +218,20 @@ const walkthroughs: readonly (readonly [string, () => Promise<Walkthrough>])[] =
 				[
 					`coffee shop command bus: ${name}`,
 					() => walkThrough(coffeeShopCommandBusDefinition, action),
+				] as const,
+		),
+		...Object.entries(coffeeShopStageActions).map(
+			([name, action]) =>
+				[
+					`coffee shop bus middleware: ${name}`,
+					() => walkThrough(coffeeShopBusMiddlewareDefinition, action),
+				] as const,
+		),
+		...Object.entries(busMiddlewareActions).map(
+			([name, action]) =>
+				[
+					`bus middleware: ${name}`,
+					() => walkThrough(busMiddlewareDefinition, action),
 				] as const,
 		),
 		[

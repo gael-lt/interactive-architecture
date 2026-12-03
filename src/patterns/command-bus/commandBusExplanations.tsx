@@ -1,3 +1,4 @@
+import type { CommandBusFact } from "../../domain/command-bus/types.ts";
 import patternsStyles from "../Explanation.module.css";
 import type { PatternExplanation } from "../explanationTypes.ts";
 import {
@@ -10,7 +11,7 @@ import {
 } from "../stepExplanation.tsx";
 import { type CommandBusEvent, commandBusComponentIds } from "./types.ts";
 
-const catalog: ComponentCatalog = {
+export const commandBusCatalog: ComponentCatalog = {
 	[commandBusComponentIds.client]: {
 		name: "CommandBusClient",
 		className: patternsStyles.client,
@@ -29,7 +30,7 @@ const catalog: ComponentCatalog = {
 	},
 };
 
-export const commandBusVocabulary = createVocabulary(catalog, {
+export const commandBusVocabulary = createVocabulary(commandBusCatalog, {
 	client: patternsStyles.client,
 	producers: patternsStyles.client,
 	command: patternsStyles.command,
@@ -46,19 +47,19 @@ export function getCommandBusExplanation(
 ): PatternExplanation {
 	const [speakerId, listenerId = speakerId] = event.subjectIds;
 	return explainStep(
-		catalog,
+		commandBusCatalog,
 		commandBusVocabulary,
 		speakerId,
-		describeStep(event.payload, listenerId),
+		describeCommandBusStep(event.payload, listenerId),
 	);
 }
 
-function describeStep(
-	fact: CommandBusEvent["payload"],
+export function describeCommandBusStep(
+	fact: CommandBusFact<unknown>,
 	listenerId: string,
 ): StepText {
-	const listener = renderComponentName(catalog, listenerId);
-	const listenerName = getComponentName(catalog, listenerId);
+	const listener = renderComponentName(commandBusCatalog, listenerId);
+	const listenerName = getComponentName(commandBusCatalog, listenerId);
 	const command = (
 		<span className={patternsStyles.command}>{fact.command.type}</span>
 	);
@@ -89,13 +90,13 @@ function describeStep(
 				tooltip: (
 					<>
 						<strong>Decision:</strong> only{" "}
-						{renderComponentName(catalog, fact.handlerId)} handles {command}, so
-						I choose it.
+						{renderComponentName(commandBusCatalog, fact.handlerId)} handles{" "}
+						{command}, so I choose it.
 					</>
 				),
 				context:
 					"A command must match exactly one handler. With none or several, the bus refuses the command.",
-				summary: `selected ${getComponentName(catalog, fact.handlerId)}.`,
+				summary: `selected ${getComponentName(commandBusCatalog, fact.handlerId)}.`,
 			};
 		case "CommandRouted":
 			return {

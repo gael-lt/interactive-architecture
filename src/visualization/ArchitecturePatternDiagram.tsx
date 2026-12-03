@@ -29,6 +29,7 @@ import type {
 	PatternSceneState,
 } from "../patterns/types.ts";
 import type { SemanticEvent } from "../simulation/types.ts";
+import { BELOW_HANDLE_ID, type ComponentAnchors } from "./componentRow.ts";
 import { ExplainTooltip } from "./ExplainTooltip.tsx";
 import styles from "./PatternDiagram.module.css";
 import { SparkEdge } from "./SparkEdge.tsx";
@@ -85,12 +86,25 @@ function collectSizes(
 	return new Map(components.map((component) => [component.id, component.size]));
 }
 
-function buildEdges(descriptors: readonly PatternEdgeDescriptor[]): Edge[] {
+function collectAnchors(
+	components: readonly PatternComponentDescriptor[],
+): ComponentAnchors {
+	return new Map(
+		components.flatMap(({ id, below }) => (below ? [[id, below]] : [])),
+	);
+}
+
+function buildEdges(
+	descriptors: readonly PatternEdgeDescriptor[],
+	anchors: ComponentAnchors,
+): Edge[] {
 	return descriptors.map((edge) => ({
 		id: edge.id,
 		type: "spark",
 		source: edge.source,
 		target: edge.target,
+		sourceHandle:
+			anchors.get(edge.target) === edge.source ? BELOW_HANDLE_ID : undefined,
 	}));
 }
 
@@ -119,14 +133,17 @@ function Inner<
 		return () => session.deactivate();
 	}, [session]);
 
-	const { initialNodes, initialEdges, componentSizes } = useMemo(() => {
-		const graph = session.getGraph();
-		return {
-			initialNodes: buildNodes(graph.components),
-			initialEdges: buildEdges(graph.edges),
-			componentSizes: collectSizes(graph.components),
-		};
-	}, [session]);
+	const { initialNodes, initialEdges, componentSizes, componentAnchors } =
+		useMemo(() => {
+			const graph = session.getGraph();
+			const anchors = collectAnchors(graph.components);
+			return {
+				initialNodes: buildNodes(graph.components),
+				initialEdges: buildEdges(graph.edges, anchors),
+				componentSizes: collectSizes(graph.components),
+				componentAnchors: anchors,
+			};
+		}, [session]);
 
 	const {
 		nodes: layoutNodes,
@@ -134,7 +151,12 @@ function Inner<
 		onNodesChange,
 		onEdgesChange,
 		laidOut,
-	} = useElkLayout(initialNodes, initialEdges, componentSizes);
+	} = useElkLayout(
+		initialNodes,
+		initialEdges,
+		componentSizes,
+		componentAnchors,
+	);
 
 	const nodeDataContext = useMemo(
 		() => ({
@@ -217,6 +239,7 @@ function Inner<
 							<ExplainTooltip
 								event={currentEvent}
 								anchorId={explanation.anchorId}
+								prefersBelow={componentAnchors.has(explanation.anchorId)}
 								content={explanation.tooltip}
 								isTerminalStep={snapshot.isTerminalStep}
 								disabled={!snapshot.canStep}

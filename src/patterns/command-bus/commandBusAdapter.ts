@@ -19,7 +19,7 @@ export function adaptCommandBusFacts(
 			time: context.startTime + index * COMMAND_BUS_STEP_DURATION,
 			duration: COMMAND_BUS_STEP_DURATION,
 			kind: fact.kind,
-			subjectIds: getSubjectIds(fact),
+			subjectIds: getCommandBusSubjectIds(fact),
 			payload: fact,
 			causedBy: previousEventId,
 			explanationId: `command-bus.${fact.kind}`,
@@ -29,7 +29,9 @@ export function adaptCommandBusFacts(
 	});
 }
 
-function getSubjectIds(fact: CommandBusFact): readonly string[] {
+export function getCommandBusSubjectIds(
+	fact: CommandBusFact<unknown>,
+): readonly string[] {
 	switch (fact.kind) {
 		case "CommandDispatched":
 			return [commandBusComponentIds.client, commandBusComponentIds.bus];

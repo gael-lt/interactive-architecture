@@ -46,10 +46,13 @@ const handlerContexts: StageContexts = {
 export function getCommandBusCoffeeShopExplanation(
 	event: CoffeeShopEvent,
 ): PatternExplanation {
-	return explainCoffeeShopStep(event, selectContexts(event.subjectIds[0]));
+	return explainCoffeeShopStep(
+		event,
+		selectCommandBusContexts(event.subjectIds[0]),
+	);
 }
 
-function selectContexts(speakerId: string): StageContexts {
+export function selectCommandBusContexts(speakerId: string): StageContexts {
 	if (commandHandlerIds.includes(speakerId)) {
 		return handlerContexts;
 	}

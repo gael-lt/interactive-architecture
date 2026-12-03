@@ -17,6 +17,7 @@ export interface PatternComponentDescriptor {
 	readonly id: string;
 	readonly type: string;
 	readonly size?: PatternComponentSize;
+	readonly below?: string;
 }
 
 export interface PatternEdgeDescriptor {

@@ -12,10 +12,12 @@ describe("pattern registry routing", () => {
 			"/journey/domain-model",
 			"/journey/repository",
 			"/journey/command-bus",
+			"/journey/bus-middleware",
 			"/transaction-script",
 			"/domain-model",
 			"/repository",
 			"/command-bus",
+			"/bus-middleware",
 			"/event-bus",
 			"/query-bus",
 		]);

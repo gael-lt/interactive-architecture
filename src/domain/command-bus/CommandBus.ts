@@ -18,6 +18,12 @@ export class CommandBus<Result = void> extends ObservedComponent<
 
 	public async dispatch(command: Command): Promise<Result> {
 		this.emit({ kind: "CommandReceived", command });
+		const result = await this.execute(command);
+		this.emit({ kind: "CommandConfirmed", command, result });
+		return result;
+	}
+
+	protected async execute(command: Command): Promise<Result> {
 		const matchingHandlers = [...this.handlers].filter((handler) =>
 			handler.shouldHandle(command),
 		);
@@ -47,7 +53,6 @@ export class CommandBus<Result = void> extends ObservedComponent<
 			handlerId: handler.handlerId,
 			result,
 		});
-		this.emit({ kind: "CommandConfirmed", command, result });
 		return result;
 	}
 }

@@ -8,16 +8,14 @@ import {
 import type { CoffeeShopFact, CoffeeShopFactObserver } from "./types.ts";
 
 export class OrderDatabase extends ObservedComponent<CoffeeShopFact> {
-	private readonly orders: Map<OrderId, OrderRow>;
+	private orders: Map<OrderId, OrderRow>;
 
 	public constructor(
 		seedOrders: readonly OrderRow[] = [],
 		observe: CoffeeShopFactObserver = () => {},
 	) {
 		super("OrderDatabase", observe);
-		this.orders = new Map(
-			seedOrders.map((order) => [order.id, cloneOrder(order)]),
-		);
+		this.orders = indexOrders(seedOrders);
 	}
 
 	public nextOrderId(): OrderId {
@@ -45,7 +43,30 @@ export class OrderDatabase extends ObservedComponent<CoffeeShopFact> {
 		return Promise.resolve();
 	}
 
+	public startTransaction(): Promise<readonly OrderRow[]> {
+		this.emit({ kind: "TransactionStarted" });
+		return Promise.resolve(this.captureOrders());
+	}
+
+	public commit(): Promise<void> {
+		this.emit({ kind: "TransactionCommitted" });
+		return Promise.resolve();
+	}
+
+	public rollBack(savepoint: readonly OrderRow[]): Promise<void> {
+		this.orders = indexOrders(savepoint);
+		this.emit({
+			kind: "TransactionRolledBack",
+			orders: this.captureOrders(),
+		});
+		return Promise.resolve();
+	}
+
 	public captureOrders(): readonly OrderRow[] {
 		return Array.from(this.orders.values(), cloneOrder);
 	}
+}
+
+function indexOrders(orders: readonly OrderRow[]): Map<OrderId, OrderRow> {
+	return new Map(orders.map((order) => [order.id, cloneOrder(order)]));
 }

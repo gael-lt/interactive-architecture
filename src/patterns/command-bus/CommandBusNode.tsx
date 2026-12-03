@@ -1,4 +1,5 @@
 import { Handle, Position } from "@xyflow/react";
+import { BELOW_HANDLE_ID } from "../../visualization/componentRow.ts";
 import styles from "./CommandBusNode.module.css";
 
 export function CommandBusNode() {
@@ -26,6 +27,12 @@ export function CommandBusNode() {
 				<span className={styles.name}>CommandBus</span>
 			</div>
 			<Handle type="source" position={Position.Right} style={{ right: 8 }} />
+			<Handle
+				id={BELOW_HANDLE_ID}
+				type="source"
+				position={Position.Bottom}
+				style={{ bottom: 4 }}
+			/>
 		</div>
 	);
 }

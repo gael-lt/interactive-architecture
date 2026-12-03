@@ -87,7 +87,7 @@ When an order becomes ready, the customer is notified.
 | 1     | Domain Model        | Aggregate             | Lifecycle rules are copied across scripts and drift apart.                                     |
 | 2     | Repository          | Repository            | Every controller repeats the mapping between rows and the `Order` aggregate.                   |
 | 3     | Command Bus         | Command Bus           | Controllers know every collaborator; writes have no single entry point.                        |
-| 4     | Bus Middleware      | Middleware            | Logging, validation, and transaction handling are copied into every handler.                   |
+| 4     | Bus Middleware      | Middleware            | Logging and transaction handling are copied into every handler.                                |
 | 5     | Query Bus           | Query Bus             | Reads skip the pipeline that writes now go through.                                            |
 | 6     | Event Bus           | Domain events         | Notifying the customer is hard-wired into the `MarkReady` handler.                             |
 | 7     | Projection and CQRS | Read model projection | The pickup screen filters the write model on every read, and its shape is dictated by it.      |
@@ -119,9 +119,9 @@ Key moment: the controller depends on the bus only.
 
 ### Stage 4 — Bus Middleware
 
-The command bus pipeline gains logging, validation, and a transaction middleware.
+The command bus pipeline gains a logging and a transaction middleware.
 
-Key moment: an invalid `PlaceOrder` with no drinks is stopped by the validation middleware before reaching its handler.
+Key moment: a refused command is rolled back without any transaction code in its handler.
 
 ### Stage 5 — Query Bus
 

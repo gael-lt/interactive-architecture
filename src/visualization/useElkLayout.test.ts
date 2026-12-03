@@ -40,6 +40,36 @@ describe("layoutWithElk", () => {
 		expect(leafA.position.y).not.toBe(leafB.position.y);
 	});
 
+	it("places components on one row below their anchor", async () => {
+		const nodes: Node[] = ["client", "bus", "first", "second", "handler"].map(
+			(id) => ({ id, position: { x: 0, y: 0 }, data: {} }),
+		);
+		const edges: Edge[] = [
+			{ id: "client-bus", source: "client", target: "bus" },
+			{ id: "bus-first", source: "bus", target: "first" },
+			{ id: "bus-second", source: "bus", target: "second" },
+			{ id: "bus-handler", source: "bus", target: "handler" },
+		];
+
+		const result = await layoutWithElk(
+			nodes,
+			edges,
+			new Map(),
+			new Map([
+				["first", "bus"],
+				["second", "bus"],
+			]),
+		);
+
+		const bus = findNode(result, "bus").position;
+		const first = findNode(result, "first").position;
+		const second = findNode(result, "second").position;
+		expect(first.y).toBeGreaterThan(bus.y);
+		expect(second.y).toBe(first.y);
+		expect(second.x).toBeGreaterThan(first.x);
+		expect(findNode(result, "handler").position.x).toBeGreaterThan(second.x);
+	});
+
 	it("preserves all non-position fields on the input nodes", async () => {
 		const nodes: Node[] = [
 			{

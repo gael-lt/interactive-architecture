@@ -1,4 +1,6 @@
 import type { ComponentType } from "react";
+import { BusMiddlewarePatternDiagram } from "./bus-middleware/BusMiddlewarePatternDiagram.tsx";
+import { CoffeeShopBusMiddlewareDiagram } from "./coffee-shop-bus-middleware/CoffeeShopBusMiddlewareDiagram.tsx";
 import { CoffeeShopCommandBusDiagram } from "./coffee-shop-command-bus/CoffeeShopCommandBusDiagram.tsx";
 import { CoffeeShopDomainModelDiagram } from "./coffee-shop-domain-model/CoffeeShopDomainModelDiagram.tsx";
 import { CoffeeShopRepositoryDiagram } from "./coffee-shop-repository/CoffeeShopRepositoryDiagram.tsx";
@@ -18,10 +20,12 @@ export interface PatternRegistryEntry {
 		| "coffee-shop-domain-model"
 		| "coffee-shop-repository"
 		| "coffee-shop-command-bus"
+		| "coffee-shop-bus-middleware"
 		| "transaction-script"
 		| "domain-model"
 		| "repository"
 		| "command-bus"
+		| "bus-middleware"
 		| "event-bus"
 		| "query-bus";
 	readonly track: PatternTrack;
@@ -65,6 +69,14 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		scene: CoffeeShopCommandBusDiagram,
 	},
 	{
+		id: "coffee-shop-bus-middleware",
+		track: "journey",
+		path: "/journey/bus-middleware",
+		label: "4. Bus Middleware",
+		title: "Coffee Shop: Bus Middleware",
+		scene: CoffeeShopBusMiddlewareDiagram,
+	},
+	{
 		id: "transaction-script",
 		track: "patterns",
 		path: "/transaction-script",
@@ -95,6 +107,14 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		label: "Command Bus",
 		title: "Command Bus",
 		scene: CommandBusPatternDiagram,
+	},
+	{
+		id: "bus-middleware",
+		track: "patterns",
+		path: "/bus-middleware",
+		label: "Bus Middleware",
+		title: "Bus Middleware",
+		scene: BusMiddlewarePatternDiagram,
 	},
 	{
 		id: "event-bus",

@@ -23,6 +23,8 @@ export const coffeeShopComponentIds = {
 	getOrder: "GetOrderController",
 	getPickupScreen: "GetPickupScreenController",
 	commandBus: "CommandBus",
+	loggingMiddleware: "LoggingMiddleware",
+	transactionMiddleware: "TransactionMiddleware",
 	placeOrderHandler: "PlaceOrderHandler",
 	startPreparingHandler: "StartPreparingHandler",
 	markReadyHandler: "MarkReadyHandler",

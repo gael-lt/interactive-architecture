@@ -1,5 +1,6 @@
 import type { CoffeeShopFact } from "../../domain/coffee-shop-transaction-script/types.ts";
 import type { RecordingContext } from "../../simulation/types.ts";
+import { getMiddlewareSubjectIds } from "../bus-middleware/middlewareSubjectIds.ts";
 import { type CoffeeShopEvent, coffeeShopComponentIds } from "./types.ts";
 
 const STEP_DURATION = 500;
@@ -47,9 +48,13 @@ function findWorkerId(
 	const lastHandover = previousFacts.findLast(
 		({ kind }) => kind === "CommandRouted" || kind === "CommandHandled",
 	);
-	return lastHandover?.kind === "CommandRouted"
-		? lastHandover.handlerId
-		: controllerId;
+	if (lastHandover?.kind === "CommandRouted") {
+		return lastHandover.handlerId;
+	}
+	const innermostMiddleware = previousFacts.findLast(
+		(fact) => fact.kind === "MiddlewareCalled",
+	);
+	return innermostMiddleware?.middlewareId ?? controllerId;
 }
 
 function getSubjectIds(
@@ -69,6 +74,15 @@ function getSubjectIds(
 		case "CommandReceived":
 		case "HandlerSelected":
 			return [coffeeShopComponentIds.commandBus];
+		case "PipelineStarted":
+		case "MiddlewareCalled":
+		case "MiddlewareContinued":
+		case "MiddlewareReturned":
+			return getMiddlewareSubjectIds(fact, coffeeShopComponentIds.commandBus);
+		case "TransactionStarted":
+		case "TransactionCommitted":
+		case "TransactionRolledBack":
+			return [coffeeShopComponentIds.database, workerId];
 		case "CommandRouted":
 			return [coffeeShopComponentIds.commandBus, fact.handlerId];
 		case "CommandHandled":

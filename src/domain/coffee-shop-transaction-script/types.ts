@@ -1,3 +1,4 @@
+import type { MiddlewareFact } from "../bus-middleware/types.ts";
 import type { CommandBusFact } from "../command-bus/types.ts";
 import type { DomainFactObserver } from "../shared/ObservedComponent.ts";
 import type { CustomerName, OrderId, OrderRow, OrderStatus } from "./Order.ts";
@@ -12,6 +13,7 @@ export type ScriptResult =
 
 export type CoffeeShopFact =
 	| CommandBusFact<ScriptResult>
+	| MiddlewareFact
 	| {
 			readonly kind: "RequestSent";
 			readonly clientId: string;
@@ -53,6 +55,12 @@ export type CoffeeShopFact =
 			readonly decision: string;
 	  }
 	| { readonly kind: "OrderSaved"; readonly order: OrderRow }
+	| { readonly kind: "TransactionStarted" }
+	| { readonly kind: "TransactionCommitted" }
+	| {
+			readonly kind: "TransactionRolledBack";
+			readonly orders: readonly OrderRow[];
+	  }
 	| {
 			readonly kind: "CustomerNotified";
 			readonly customerName: CustomerName;

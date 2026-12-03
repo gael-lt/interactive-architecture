@@ -10,6 +10,7 @@ const MINIMUM_SPACE_ABOVE = 160;
 interface ExplainTooltipProps {
 	readonly event: SemanticEvent;
 	readonly anchorId: string;
+	readonly prefersBelow: boolean;
 	readonly content: ReactNode;
 	readonly isTerminalStep: boolean;
 	readonly disabled: boolean;
@@ -19,6 +20,7 @@ interface ExplainTooltipProps {
 export function ExplainTooltip({
 	event,
 	anchorId,
+	prefersBelow,
 	content,
 	isTerminalStep,
 	disabled,
@@ -40,7 +42,8 @@ export function ExplainTooltip({
 	const height = node.measured?.height ?? node.height ?? 0;
 	const screenTop = panY + node.position.y * zoom;
 	const screenBottom = screenTop + height * zoom;
-	const placement = screenTop < MINIMUM_SPACE_ABOVE ? "below" : "above";
+	const placement =
+		prefersBelow || screenTop < MINIMUM_SPACE_ABOVE ? "below" : "above";
 	const horizontalOffset = `clamp(var(--tooltip-margin), calc(${screenX}px - 50%), calc(${paneWidth}px - 100% - var(--tooltip-margin)))`;
 	const verticalOffset =
 		placement === "below"
