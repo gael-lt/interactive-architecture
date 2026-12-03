@@ -1,8 +1,8 @@
 import styles from "./ThemeToggle.module.css";
 import { useTheme } from "./useTheme.ts";
 
-const THEME_LABEL = "Neon";
-const THEME_DESCRIPTION = "Synthwave neon theme";
+const THEME_LABEL = "Synthwave";
+const THEME_DESCRIPTION = "Synthwave theme with a CRT screen";
 
 export function ThemeToggle() {
 	const [theme, switchTheme] = useTheme();

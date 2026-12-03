@@ -1,0 +1,63 @@
+:root[data-theme="synthwave"] {
+	--crt-scanline: rgba(5, 1, 12, 0.22);
+	--crt-scanline-pitch: 3px;
+	--crt-vignette: rgba(5, 1, 12, 0.2);
+	--crt-glass-glow: rgba(var(--teal-rgb), 0.05);
+	--crt-bezel: #05010c;
+	--crt-corner-radius: 16px;
+	--crt-layer: 10000;
+	--duration-crt-power-on: 380ms;
+}
+
+:root[data-theme="synthwave"] body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: var(--crt-layer);
+	pointer-events: none;
+	border-radius: var(--crt-corner-radius);
+	background:
+		repeating-linear-gradient(
+			to bottom,
+			transparent 0 calc(var(--crt-scanline-pitch) - 1px),
+			var(--crt-scanline) calc(var(--crt-scanline-pitch) - 1px)
+				var(--crt-scanline-pitch)
+		),
+		radial-gradient(
+			ellipse at center,
+			var(--crt-glass-glow),
+			transparent 60%,
+			var(--crt-vignette) 115%
+		);
+	box-shadow:
+		0 0 0 var(--crt-corner-radius) var(--crt-bezel),
+		inset 0 0 48px var(--crt-vignette);
+}
+
+:root[data-theme="synthwave"]::view-transition-old(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+:root[data-theme="synthwave"]::view-transition-new(root) {
+	animation: crt-power-on var(--duration-crt-power-on) var(--ease-in-out);
+	mix-blend-mode: normal;
+}
+
+@keyframes crt-power-on {
+	from {
+		clip-path: inset(49.8% 0);
+		filter: brightness(2.5);
+	}
+
+	to {
+		clip-path: inset(0);
+		filter: brightness(1);
+	}
+}
+
+@media (prefers-contrast: more), (forced-colors: active), print {
+	:root[data-theme="synthwave"] body::after {
+		content: none;
+	}
+}

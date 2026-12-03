@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ThemeToggle } from "./ThemeToggle";
 import { readStoredTheme, toggleTheme } from "./theme.ts";
 
-const TOGGLE_NAME = "Neon";
+const TOGGLE_NAME = "Synthwave";
 
 function createMemoryStorage(): Pick<Storage, "getItem" | "setItem"> {
 	const entries = new Map<string, string>();
