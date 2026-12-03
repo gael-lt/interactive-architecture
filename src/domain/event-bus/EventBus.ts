@@ -15,12 +15,14 @@ export class EventBus extends ObservedComponent<EventBusFact> {
 	}
 
 	public async dispatch(event: Event): Promise<void> {
+		this.emit({ kind: "EventReceived", event });
 		const matchingHandlers = [...this.handlers].filter((handler) =>
 			handler.shouldHandle(event),
 		);
 		const subscriberIds = matchingHandlers.map(
 			(handler) => handler.subscriberId,
 		);
+		this.emit({ kind: "SubscribersSelected", event, subscriberIds });
 		this.emit({ kind: "EventBroadcast", event, subscriberIds });
 
 		for (const handler of matchingHandlers) {
@@ -31,5 +33,6 @@ export class EventBus extends ObservedComponent<EventBusFact> {
 				subscriberId: handler.subscriberId,
 			});
 		}
+		this.emit({ kind: "PublicationReturned", event });
 	}
 }

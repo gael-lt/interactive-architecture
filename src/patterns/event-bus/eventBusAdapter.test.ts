@@ -24,24 +24,34 @@ describe("eventBusAdapter", () => {
 
 		expect(events.map((event) => event.kind)).toEqual([
 			"EventPublished",
+			"EventReceived",
+			"SubscribersSelected",
 			"EventBroadcast",
 			"SubscriberDelivered",
 			"SubscriberDelivered",
+			"PublicationReturned",
+			"PublicationCompleted",
 		]);
 		expect(events.map((event) => event.id)).toEqual([
 			"action-0.0.EventPublished",
-			"action-0.1.EventBroadcast",
-			"action-0.2.SubscriberDelivered",
-			"action-0.3.SubscriberDelivered",
+			"action-0.1.EventReceived",
+			"action-0.2.SubscribersSelected",
+			"action-0.3.EventBroadcast",
+			"action-0.4.SubscriberDelivered",
+			"action-0.5.SubscriberDelivered",
+			"action-0.6.PublicationReturned",
+			"action-0.7.PublicationCompleted",
 		]);
-		expect(events.map((event) => event.time)).toEqual([0, 500, 1000, 1500]);
-		expect(events[1]?.subjectIds).toEqual([
+		expect(events.map((event) => event.time)).toEqual([
+			0, 500, 1000, 1500, 2000, 2500, 3000, 3500,
+		]);
+		expect(events[3]?.subjectIds).toEqual([
 			eventBusComponentIds.bus,
 			eventBusComponentIds.shapeSubscriber,
 			eventBusComponentIds.secondShapeSubscriber,
 		]);
 		expect(events[2]?.causedBy).toBe(events[1]?.id);
-		expect(timeline.end).toBe(2000);
+		expect(timeline.end).toBe(4000);
 	});
 
 	it("projects identical state when moving forward and backward", async () => {
@@ -53,9 +63,9 @@ describe("eventBusAdapter", () => {
 		};
 
 		const initial = projectEventBusScene(recording, 0);
-		const broadcast = projectEventBusScene(recording, 2);
-		const completed = projectEventBusScene(recording, 4);
-		const backToBroadcast = projectEventBusScene(recording, 2);
+		const broadcast = projectEventBusScene(recording, 4);
+		const completed = projectEventBusScene(recording, 8);
+		const backToBroadcast = projectEventBusScene(recording, 4);
 
 		expect(initial.history).toEqual([]);
 		expect(broadcast.currentEvent?.kind).toBe("EventBroadcast");

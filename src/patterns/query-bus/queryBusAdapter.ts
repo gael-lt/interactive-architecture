@@ -33,6 +33,9 @@ function getSubjectIds(fact: QueryBusFact): readonly string[] {
 	switch (fact.kind) {
 		case "QueryDispatched":
 			return [queryBusComponentIds.client, queryBusComponentIds.bus];
+		case "QueryReceived":
+		case "HandlerSelected":
+			return [queryBusComponentIds.bus];
 		case "QueryRouted":
 			return [queryBusComponentIds.bus, fact.handlerId];
 		case "QueryAnswered":

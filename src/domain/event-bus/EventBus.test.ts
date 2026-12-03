@@ -59,11 +59,15 @@ describe("EventBus", () => {
 
 		expect(facts.map((fact) => fact.kind)).toEqual([
 			"EventPublished",
+			"EventReceived",
+			"SubscribersSelected",
 			"EventBroadcast",
 			"SubscriberDelivered",
 			"SubscriberDelivered",
+			"PublicationReturned",
+			"PublicationCompleted",
 		]);
-		expect(facts[1]).toMatchObject({
+		expect(facts[2]).toMatchObject({
 			subscriberIds: [
 				"when-shape-has-changed-do-something",
 				"when-shape-has-changed-do-something-else",
@@ -71,10 +75,8 @@ describe("EventBus", () => {
 		});
 		expect(
 			facts
-				.slice(2)
-				.map((fact) =>
-					fact.kind === "SubscriberDelivered" ? fact.subscriberId : fact.kind,
-				),
+				.filter((fact) => fact.kind === "SubscriberDelivered")
+				.map((fact) => fact.subscriberId),
 		).toEqual([
 			"when-shape-has-changed-do-something",
 			"when-shape-has-changed-do-something-else",
@@ -87,8 +89,8 @@ describe("EventBus", () => {
 
 		await client.publish(new ColorHasChanged("item-1", "teal"));
 
-		expect(facts).toHaveLength(3);
-		expect(facts[2]).toMatchObject({
+		expect(facts).toHaveLength(7);
+		expect(facts[4]).toMatchObject({
 			kind: "SubscriberDelivered",
 			subscriberId: "when-color-has-changed-do-something",
 		});
@@ -100,13 +102,13 @@ describe("EventBus", () => {
 
 		await bus.dispatch(new ShapeHasChanged("item-1", "circle"));
 
-		expect(facts).toEqual([
-			{
-				kind: "EventBroadcast",
-				event: expect.any(ShapeHasChanged),
-				subscriberIds: [],
-			},
+		expect(facts.map((fact) => fact.kind)).toEqual([
+			"EventReceived",
+			"SubscribersSelected",
+			"EventBroadcast",
+			"PublicationReturned",
 		]);
+		expect(facts[1]).toMatchObject({ subscriberIds: [] });
 	});
 
 	it("snapshots matching subscriptions before delivery starts", async () => {

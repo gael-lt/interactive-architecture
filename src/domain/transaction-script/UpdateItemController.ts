@@ -27,7 +27,9 @@ export class UpdateItemController extends ObservedComponent<TransactionScriptFac
 		this.emit({ kind: "UpdateStarted", id, shape, color });
 		this.validate(shape, color);
 		this.emit({ kind: "UpdateValidated", id, shape, color });
+		this.emit({ kind: "SaveRequested", id, shape, color });
 		await this.database.updateItem(id, shape, color);
+		this.emit({ kind: "UpdateReturned", id });
 	}
 
 	private validate(shape: Shape, color: Color): void {

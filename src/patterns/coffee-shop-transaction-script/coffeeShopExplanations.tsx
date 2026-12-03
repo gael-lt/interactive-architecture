@@ -1,0 +1,190 @@
+import type { ScriptResult } from "../../domain/coffee-shop-transaction-script/types.ts";
+import patternsStyles from "../Explanation.module.css";
+import type { PatternExplanation } from "../explanationTypes.ts";
+import {
+	type ComponentCatalog,
+	explainStep,
+	renderComponentName,
+	type StepText,
+} from "../stepExplanation.tsx";
+import { describeResult } from "./coffeeShopResult.ts";
+import { statusChecks } from "./statusChecks.ts";
+import { type CoffeeShopEvent, coffeeShopComponentIds } from "./types.ts";
+
+const componentStyles: Readonly<Record<string, string | undefined>> = {
+	[coffeeShopComponentIds.orderCounter]: patternsStyles.transactionClient,
+	[coffeeShopComponentIds.barista]: patternsStyles.transactionClient,
+	[coffeeShopComponentIds.pickupCounter]: patternsStyles.transactionClient,
+	[coffeeShopComponentIds.pickupScreen]: patternsStyles.transactionClient,
+	[coffeeShopComponentIds.notifier]: patternsStyles.eventHandler,
+	[coffeeShopComponentIds.database]: patternsStyles.database,
+};
+
+const catalog: ComponentCatalog = Object.fromEntries(
+	Object.values(coffeeShopComponentIds).map((id) => [
+		id,
+		{ name: id, className: componentStyles[id] ?? patternsStyles.controller },
+	]),
+);
+
+export function getCoffeeShopExplanation(
+	event: CoffeeShopEvent,
+): PatternExplanation {
+	const [speakerId, listenerId = speakerId] = event.subjectIds;
+	return explainStep(
+		catalog,
+		speakerId,
+		describeStep(event, speakerId, listenerId),
+	);
+}
+
+function describeStep(
+	{ payload: fact }: CoffeeShopEvent,
+	speakerId: string,
+	listenerId: string,
+): StepText {
+	switch (fact.kind) {
+		case "RequestSent":
+			return {
+				tooltip: (
+					<>
+						I ask {renderComponentName(catalog, listenerId)} to {fact.purpose}.
+					</>
+				),
+				context:
+					"The client calls the controller directly. That one script handles the whole use case from start to finish.",
+				summary: `asked ${listenerId} to ${fact.purpose}.`,
+			};
+		case "RequestReceived":
+			return {
+				tooltip: <>I receive the request. {fact.need}.</>,
+				context:
+					"The script starts. Every step of the use case is written here.",
+				summary: "received the request.",
+			};
+		case "CollaboratorAsked":
+			return {
+				tooltip: (
+					<>
+						{listenerId === coffeeShopComponentIds.notifier
+							? "The order is saved. "
+							: null}
+						I ask {renderComponentName(catalog, listenerId)} {fact.request}.
+					</>
+				),
+				context: describeCollaboration(listenerId),
+				summary: `asked ${listenerId} ${fact.request}.`,
+			};
+		case "OrderRead":
+			return {
+				tooltip: fact.order ? (
+					<>
+						I find {fact.id} and return it: its status is "{fact.order.status}".
+					</>
+				) : (
+					<>I find no order named {fact.id}.</>
+				),
+				context:
+					"A row is plain data. It does not know which changes are allowed.",
+				summary: `looked up ${fact.id}.`,
+			};
+		case "OrdersFound":
+			return {
+				tooltip: (
+					<>
+						I find the orders with the status "{fact.status}" and return them:{" "}
+						{fact.orderCount} found.
+					</>
+				),
+				context:
+					"The database selects the matching rows. It returns whole orders, not just the names the screen shows.",
+				summary: `found ${fact.orderCount} ${fact.status} orders.`,
+			};
+		case "DecisionMade":
+			return {
+				tooltip: (
+					<>
+						<strong>Decision:</strong> {fact.decision}.
+					</>
+				),
+				context: describeRuleOwnership(speakerId),
+				summary: `decided: ${fact.decision}.`,
+			};
+		case "OrderSaved":
+			return {
+				tooltip: (
+					<>
+						I save {fact.order.id} as "{fact.order.status}" and confirm.
+					</>
+				),
+				context:
+					"The database stores whatever the script sends. It checks no business rule.",
+				summary: `saved ${fact.order.id} as ${fact.order.status}.`,
+			};
+		case "CustomerNotified":
+			return {
+				tooltip: (
+					<>
+						I tell {fact.customerName} that {fact.orderId} is ready, and
+						confirm.
+					</>
+				),
+				context: "The controller waits for this before it can answer.",
+				summary: `notified ${fact.customerName} about ${fact.orderId}.`,
+			};
+		case "ResponseReturned":
+			return {
+				tooltip: (
+					<>
+						{describeReturn(fact.result)} to{" "}
+						{renderComponentName(catalog, listenerId)}.
+					</>
+				),
+				context: "The script ends here. The answer goes back to the client.",
+				summary: `answered ${listenerId}.`,
+			};
+		case "ResponseReceived":
+			return {
+				tooltip: <>{describeAnswer(fact.result)}.</>,
+				context:
+					"The client only sees the answer. It knows nothing about the steps behind it.",
+				summary: `received: ${describeResult(fact.result)}.`,
+			};
+	}
+}
+
+function describeCollaboration(collaboratorId: string): string {
+	if (collaboratorId === coffeeShopComponentIds.notifier) {
+		return "The notification is hard-wired into this script.";
+	}
+	return "The script talks to the database itself. Nothing sits between them.";
+}
+
+function describeRuleOwnership(controllerId: string): string {
+	if (!statusChecks[controllerId]) {
+		return "This decision is written inside the script.";
+	}
+	return "StartPreparingController, MarkReadyController, and PickUpController each carry their own copy of this status check. Nothing keeps the copies consistent.";
+}
+
+function describeReturn(result: ScriptResult): string {
+	switch (result.kind) {
+		case "order":
+			return `Everything is done. I return ${result.order.id}`;
+		case "pickup-screen":
+			return "Everything is done. I return the customer names";
+		case "rejected":
+			return "I stop here. I return the refusal";
+	}
+}
+
+function describeAnswer(result: ScriptResult): string {
+	switch (result.kind) {
+		case "order":
+			return `I receive the answer: ${describeResult(result)}`;
+		case "pickup-screen":
+			return `I receive the names to show: ${result.customerNames.join(", ") || "nobody"}`;
+		case "rejected":
+			return `I receive the refusal: ${result.reason}`;
+	}
+}

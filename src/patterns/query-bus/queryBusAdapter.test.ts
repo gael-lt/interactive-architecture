@@ -24,6 +24,8 @@ describe("queryBusAdapter", () => {
 
 		expect(events.map((event) => event.kind)).toEqual([
 			"QueryDispatched",
+			"QueryReceived",
+			"HandlerSelected",
 			"QueryRouted",
 			"QueryAnswered",
 			"QueryResultReturned",
@@ -31,20 +33,22 @@ describe("queryBusAdapter", () => {
 		]);
 		expect(events.map((event) => event.id)).toEqual([
 			"action-0.0.QueryDispatched",
-			"action-0.1.QueryRouted",
-			"action-0.2.QueryAnswered",
-			"action-0.3.QueryResultReturned",
-			"action-0.4.QueryResultReceived",
+			"action-0.1.QueryReceived",
+			"action-0.2.HandlerSelected",
+			"action-0.3.QueryRouted",
+			"action-0.4.QueryAnswered",
+			"action-0.5.QueryResultReturned",
+			"action-0.6.QueryResultReceived",
 		]);
 		expect(events.map((event) => event.time)).toEqual([
-			0, 500, 1000, 1500, 2000,
+			0, 500, 1000, 1500, 2000, 2500, 3000,
 		]);
-		expect(events[2]?.subjectIds).toEqual([
+		expect(events[4]?.subjectIds).toEqual([
 			queryBusComponentIds.colorHandler,
 			queryBusComponentIds.bus,
 		]);
 		expect(events[4]?.causedBy).toBe(events[3]?.id);
-		expect(timeline.end).toBe(2500);
+		expect(timeline.end).toBe(3500);
 	});
 
 	it("reveals the result only at client receipt and supports backward seeks", async () => {
@@ -56,9 +60,9 @@ describe("queryBusAdapter", () => {
 		};
 
 		const initial = projectQueryBusScene(recording, 0);
-		const returned = projectQueryBusScene(recording, 4);
-		const received = projectQueryBusScene(recording, 5);
-		const backToReturned = projectQueryBusScene(recording, 4);
+		const returned = projectQueryBusScene(recording, 6);
+		const received = projectQueryBusScene(recording, 7);
+		const backToReturned = projectQueryBusScene(recording, 6);
 
 		expect(initial.lastResult).toBeNull();
 		expect(returned.lastResult).toBeNull();

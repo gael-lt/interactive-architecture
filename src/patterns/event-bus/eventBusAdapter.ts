@@ -33,9 +33,16 @@ function getSubjectIds(fact: EventBusFact): readonly string[] {
 	switch (fact.kind) {
 		case "EventPublished":
 			return [eventBusComponentIds.client, eventBusComponentIds.bus];
+		case "EventReceived":
+		case "SubscribersSelected":
+			return [eventBusComponentIds.bus];
 		case "EventBroadcast":
 			return [eventBusComponentIds.bus, ...fact.subscriberIds];
 		case "SubscriberDelivered":
-			return [eventBusComponentIds.bus, fact.subscriberId];
+			return [fact.subscriberId, eventBusComponentIds.bus];
+		case "PublicationReturned":
+			return [eventBusComponentIds.bus, eventBusComponentIds.client];
+		case "PublicationCompleted":
+			return [eventBusComponentIds.client];
 	}
 }

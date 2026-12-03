@@ -1,0 +1,35 @@
+.node {
+	--role-rgb: var(--controller-color-rgb);
+
+	padding: 8px 12px;
+	border: 1px solid var(--controller-color);
+	background: transparent;
+	font-family: var(--font-mono);
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 160px;
+	position: relative;
+}
+
+.typeLabel {
+	font-size: 8px;
+	color: var(--text-muted);
+	letter-spacing: 1px;
+	text-transform: uppercase;
+}
+
+.name {
+	font-size: 10px;
+	color: var(--controller-color);
+	letter-spacing: 1px;
+}
+
+.statusCheck {
+	margin-top: 4px;
+	font-family: var(--font-mono);
+	font-size: 9px;
+	color: var(--rose);
+	font-variant-ligatures: none;
+	white-space: nowrap;
+}

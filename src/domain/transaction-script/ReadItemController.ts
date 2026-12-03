@@ -17,8 +17,13 @@ export class ReadItemController extends ObservedComponent<TransactionScriptFact>
 		this.database = database;
 	}
 
-	public getItem(id: ItemId): Promise<ItemEntity | undefined> {
+	public async getItem(id: ItemId): Promise<ItemEntity | undefined> {
 		this.emit({ kind: "ReadStarted", id });
-		return this.database.getItem(id);
+		this.emit({ kind: "ItemRequested", id });
+		const item = await this.database.getItem(id);
+		const found = item !== undefined;
+		this.emit({ kind: "ItemChecked", id, found });
+		this.emit({ kind: "ReadReturned", id, found });
+		return item;
 	}
 }

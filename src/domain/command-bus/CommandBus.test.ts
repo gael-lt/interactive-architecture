@@ -66,8 +66,12 @@ describe("CommandBus", () => {
 
 		expect(facts.map((fact) => fact.kind)).toEqual([
 			"CommandDispatched",
+			"CommandReceived",
+			"HandlerSelected",
 			"CommandRouted",
 			"CommandHandled",
+			"CommandConfirmed",
+			"ConfirmationReceived",
 		]);
 	});
 

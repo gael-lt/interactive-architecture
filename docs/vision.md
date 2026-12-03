@@ -95,7 +95,7 @@ When an order becomes ready, the customer is notified.
 
 ### Stage 0 — Transaction Script
 
-One controller per use case. `MarkReadyController` loads the order row, checks the status, updates the row, and notifies the customer, all inline. `GetPickupScreen` scans all orders and filters by status.
+One controller per use case. `MarkReadyController` loads the order row, checks the status, updates the row, and notifies the customer, all inline. `GetPickupScreen` asks the database for the ready orders and keeps the customer names.
 
 Key moment: the same status check appears in several controllers, side by side.
 
@@ -174,7 +174,7 @@ Each pattern has a standalone page in the Patterns track:
 - **Failure paths.** Each stage offers at least one rejected action, so learners see where errors surface as layers are added.
 - **Source panel.** The source of the component active at the current event is shown next to the diagram.
 - **Cost line.** Each stage states what it adds: components, indirection hops, consistency trade-offs.
-- **Explanations in sync.** Each semantic event carries an explanation tied to the component it happens on.
+- **Explanations in sync.** Each semantic event carries an explanation tied to the component it happens on. Components follow the information out and back, as described in the [explanation strategy](explanation-strategy.md).
 
 ## Non-goals
 

@@ -30,11 +30,13 @@ The current event supplies `activeComponentIds` and the explanation anchor. At c
 
 The renderer is wrapped in `ReactFlowProvider`. React Flow supplies the interactive canvas, pan and zoom, custom nodes, edges, handles, and viewport state. Nodes are not draggable and edges are not selectable.
 
-`useElkLayout.ts` uses ELK's layered algorithm, directed right, to calculate node positions asynchronously. It uses measured node dimensions when available and fallback dimensions otherwise. The diagram stays hidden until layout finishes, then React Flow fits the positioned graph into the viewport. Layout is independent of playback: moving the cursor changes node data and active styling, not the graph layout.
+`useElkLayout.ts` uses ELK's layered algorithm, directed right, to calculate node positions asynchronously. Nodes in the same layer keep the order in which the pattern declares them. It uses measured node dimensions when available, then the optional `size` a component declares, then fallback dimensions. The diagram stays hidden until layout finishes, then React Flow fits the positioned graph into the viewport. Layout is independent of playback: moving the cursor changes node data and active styling, not the graph layout.
 
 ## Explanations and details
 
-`ExplainTooltip` positions the current event's short explanation above its `anchorId` node using the React Flow viewport transform. It also provides the same Next/End action as the main controls.
+The [explanation strategy](explanation-strategy.md) defines what each component says at each step.
+
+`ExplainTooltip` positions the current event's short explanation above its `anchorId` node, or below it when there is no room above, using the React Flow viewport transform. It also provides the same Next/End action as the main controls.
 
 `DetailPanel` shows the pattern intro when there is no current explanation, otherwise the event's detailed explanation.
 

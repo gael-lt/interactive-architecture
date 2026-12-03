@@ -17,5 +17,6 @@ export class EventBusClient extends ObservedComponent<EventBusFact> {
 	public async publish(event: Event): Promise<void> {
 		this.emit({ kind: "EventPublished", event });
 		await this.eventBus.dispatch(event);
+		this.emit({ kind: "PublicationCompleted", event });
 	}
 }

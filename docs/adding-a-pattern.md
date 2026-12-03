@@ -8,7 +8,7 @@ Create `src/domain/<pattern>/` with real TypeScript implementations of the patte
 
 - Inject dependencies rather than constructing hidden collaborators inside domain components.
 - Extend `ObservedComponent<TFact>` or otherwise accept a `DomainFactObserver<TFact>`.
-- Emit a discriminated-union fact at each observable interaction. Facts describe domain occurrences; they do not contain timeline positions or React data.
+- Emit a discriminated-union fact at each observable interaction, and for each decision a component makes. Facts describe domain occurrences; they do not contain timeline positions or React data.
 - Keep action methods awaitable so the session records the complete execution.
 - Inject nondeterministic dependencies when necessary. For example, Query Bus handlers receive a random source, and the scenario supplies a deterministic value.
 
@@ -47,7 +47,7 @@ For every fact, assign:
 - `sequence = context.firstSequence + index` (or another unique, stable ordering);
 - non-negative integer logical `time` and `duration` derived from `context.startTime`;
 - the fact `kind` and an immutable event `payload`;
-- `subjectIds` containing only declared component IDs;
+- `subjectIds` containing only declared component IDs, with the component that speaks first;
 - an `explanationId` understood by the pattern's explanations;
 - `causedBy` when the event has a causal predecessor.
 
@@ -77,6 +77,7 @@ Under `src/patterns/<pattern>/`:
 
 - create custom React Flow node components and co-located CSS Modules, including the handles required by the edges;
 - create intro content and explanations for every event kind, with a valid tooltip `anchorId` and a history `summary`;
+- write the steps according to the [explanation strategy](explanation-strategy.md);
 - create `<Pattern>PatternDiagram.tsx` and a `PatternConfig` that maps `nodeTypes`, the definition, intro, explanations, and node data;
 - pass projected values and action callbacks through `getNodeData`, using `disabled: !canStartAction` for action controls.
 
@@ -84,7 +85,7 @@ Use the shared `ArchitecturePatternDiagram`; do not create a second playback imp
 
 ## 8. Register the pattern
 
-Add an entry to `patternRegistry` in `src/patterns/registry.ts` and extend the entry ID union. Provide its `id`, `path`, `label`, `title`, and scene component. Routes, sidebar navigation, and page titles are generated from this registry. Change `defaultPatternPath` only if the new pattern should be the landing page.
+Add an entry to `patternRegistry` in `src/patterns/registry.ts` and extend the entry ID union. Provide its `id`, `track`, `path`, `label`, `title`, and scene component. Routes, sidebar navigation, and page titles are generated from this registry. Change `defaultPatternPath` only if the new pattern should be the landing page.
 
 ## 9. Exercise the contracts
 

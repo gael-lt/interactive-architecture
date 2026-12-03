@@ -54,10 +54,10 @@ Using Command Bus as the example:
 | `CommandBusPatternDiagram.tsx` | Supply node types, intro, explanations, and node data to the generic renderer. |
 | `*Node.tsx` and `*.module.css` | Pattern-specific React Flow nodes and scoped styles.                           |
 
-The other three pattern modules follow the same structure.
+The other pattern modules follow the same structure.
 
 ## Registry and routing
 
-`src/patterns/registry.ts` is the single catalog of patterns. Each entry defines an `id`, URL `path`, sidebar `label`, page `title`, and scene component.
+`src/patterns/registry.ts` is the single catalog of patterns. Each entry defines an `id`, sidebar `track` (`journey` or `patterns`), URL `path`, sidebar `label`, page `title`, and scene component.
 
 `App.tsx` creates routes from `patternRegistry`; `Layout.tsx` uses the same entries for navigation and titles. `/` and unknown paths redirect to `defaultPatternPath`, currently `/command-bus`. Adding a registry entry therefore wires both routing and navigation without separate route or sidebar lists.

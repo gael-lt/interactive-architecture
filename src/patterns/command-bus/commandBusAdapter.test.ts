@@ -27,20 +27,31 @@ describe("commandBusAdapter", () => {
 
 		expect(events.map((event) => event.kind)).toEqual([
 			"CommandDispatched",
+			"CommandReceived",
+			"HandlerSelected",
 			"CommandRouted",
 			"CommandHandled",
+			"CommandConfirmed",
+			"ConfirmationReceived",
 		]);
 		expect(events.map((event) => event.id)).toEqual([
 			"action-0.0.CommandDispatched",
-			"action-0.1.CommandRouted",
-			"action-0.2.CommandHandled",
+			"action-0.1.CommandReceived",
+			"action-0.2.HandlerSelected",
+			"action-0.3.CommandRouted",
+			"action-0.4.CommandHandled",
+			"action-0.5.CommandConfirmed",
+			"action-0.6.ConfirmationReceived",
 		]);
-		expect(events.map((event) => event.time)).toEqual([0, 500, 1000]);
+		expect(events.map((event) => event.time)).toEqual([
+			0, 500, 1000, 1500, 2000, 2500, 3000,
+		]);
 		expect(events[1]?.causedBy).toBe(events[0]?.id);
-		expect(events[2]?.subjectIds).toEqual([
+		expect(events[4]?.subjectIds).toEqual([
 			commandBusComponentIds.changeShapeHandler,
+			commandBusComponentIds.bus,
 		]);
-		expect(timeline.end).toBe(1500);
+		expect(timeline.end).toBe(3500);
 	});
 
 	it("projects identical state when moving forward and backward", async () => {
@@ -52,9 +63,9 @@ describe("commandBusAdapter", () => {
 		};
 
 		const initial = projectCommandBusScene(recording, 0);
-		const routed = projectCommandBusScene(recording, 2);
-		const completed = projectCommandBusScene(recording, 3);
-		const backToRouted = projectCommandBusScene(recording, 2);
+		const routed = projectCommandBusScene(recording, 4);
+		const completed = projectCommandBusScene(recording, 7);
+		const backToRouted = projectCommandBusScene(recording, 4);
 
 		expect(initial.history).toEqual([]);
 		expect(routed.currentEvent?.kind).toBe("CommandRouted");

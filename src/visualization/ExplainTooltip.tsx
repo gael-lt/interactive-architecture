@@ -5,6 +5,8 @@ import type { SemanticEvent } from "../simulation/types.ts";
 import styles from "./ExplainTooltip.module.css";
 import { useAnchorTravel } from "./useAnchorTravel.ts";
 
+const MINIMUM_SPACE_ABOVE = 160;
+
 interface ExplainTooltipProps {
 	readonly event: SemanticEvent;
 	readonly anchorId: string;
@@ -24,6 +26,7 @@ export function ExplainTooltip({
 }: ExplainTooltipProps) {
 	const reactFlow = useReactFlow();
 	const transform = useStore((store) => store.transform);
+	const paneWidth = useStore((store) => store.width);
 	const { traveling, onTravelSettled } = useAnchorTravel(anchorId);
 	const node = reactFlow.getNode(anchorId);
 
@@ -34,17 +37,26 @@ export function ExplainTooltip({
 	const width = node.measured?.width ?? node.width ?? 0;
 	const [panX, panY, zoom] = transform;
 	const screenX = panX + (node.position.x + width / 2) * zoom;
-	const screenY = panY + node.position.y * zoom;
+	const height = node.measured?.height ?? node.height ?? 0;
+	const screenTop = panY + node.position.y * zoom;
+	const screenBottom = screenTop + height * zoom;
+	const placement = screenTop < MINIMUM_SPACE_ABOVE ? "below" : "above";
+	const horizontalOffset = `clamp(var(--tooltip-margin), calc(${screenX}px - 50%), calc(${paneWidth}px - 100% - var(--tooltip-margin)))`;
+	const verticalOffset =
+		placement === "below"
+			? `calc(${screenBottom}px + var(--tooltip-gap))`
+			: `calc(${screenTop}px - 100% - var(--tooltip-gap))`;
 
 	return (
 		<div
 			className={styles.tooltip}
 			style={{
-				translate: `calc(${screenX}px - 50%) calc(${screenY}px - 100% - var(--tooltip-gap))`,
+				translate: `${horizontalOffset} ${verticalOffset}`,
 			}}
 			role="group"
 			aria-label="Current step explanation"
 			data-event-id={event.id}
+			data-placement={placement}
 			data-traveling={traveling}
 			onTransitionEnd={onTravelSettled}
 			onTransitionCancel={onTravelSettled}

@@ -42,12 +42,23 @@ function getSubjectIds(fact: TransactionScriptFact): readonly string[] {
 		case "UpdateStarted":
 		case "UpdateValidated":
 			return [transactionScriptComponentIds.updateController];
-		case "ItemSaved":
+		case "SaveRequested":
 			return [
 				transactionScriptComponentIds.updateController,
 				transactionScriptComponentIds.database,
 			];
+		case "ItemSaved":
+			return [
+				transactionScriptComponentIds.database,
+				transactionScriptComponentIds.updateController,
+			];
+		case "UpdateReturned":
+			return [
+				transactionScriptComponentIds.updateController,
+				transactionScriptComponentIds.client,
+			];
 		case "UpdateCompleted":
+		case "ReadCompleted":
 			return [transactionScriptComponentIds.client];
 		case "ReadRequested":
 			return [
@@ -55,14 +66,23 @@ function getSubjectIds(fact: TransactionScriptFact): readonly string[] {
 				transactionScriptComponentIds.readController,
 			];
 		case "ReadStarted":
+		case "ItemChecked":
 			return [transactionScriptComponentIds.readController];
-		case "ItemRead":
+		case "ItemRequested":
 			return [
 				transactionScriptComponentIds.readController,
 				transactionScriptComponentIds.database,
 			];
-		case "ReadCompleted":
-			return [transactionScriptComponentIds.client];
+		case "ItemRead":
+			return [
+				transactionScriptComponentIds.database,
+				transactionScriptComponentIds.readController,
+			];
+		case "ReadReturned":
+			return [
+				transactionScriptComponentIds.readController,
+				transactionScriptComponentIds.client,
+			];
 	}
 }
 

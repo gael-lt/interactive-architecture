@@ -15,6 +15,10 @@ An action executes the domain **once**. The emitted domain facts are adapted int
 
 Choose a pattern in the sidebar and start an action from its client node. Use **Next** in the explanation tooltip to apply each step and **End** to acknowledge the final step. A new action can start only after the current action is complete.
 
+## Journey
+
+The journey follows one coffee shop as its architecture evolves. The first stage, **Transaction Script**, is available at `/journey/transaction-script`. See the [vision](docs/vision.md) for the planned stages.
+
 ## Developer workflows
 
 All workflows go through [`just`](https://github.com/casey/just). Run `just` to list the available tasks.
@@ -48,6 +52,7 @@ Use `hk check` to run the configured checks and `hk validate` to validate `hk.pk
 - [Architecture](docs/architecture.md) — layers, pattern definitions, execution pipeline, and registry.
 - [Simulation and playback](docs/simulation.md) — facts, semantic events, logical time, projections, and controls.
 - [Visualization](docs/visualization.md) — React Flow, ELK, explanations, and CSS Modules.
+- [Explanation strategy](docs/explanation-strategy.md) — what each component says as information travels through a diagram.
 - [Adding a pattern](docs/adding-a-pattern.md) — the implementation checklist for a new scenario.
 
 Architecture decisions:

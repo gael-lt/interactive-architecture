@@ -33,7 +33,10 @@ describe("TransactionScript", () => {
 		expect(facts.map((fact) => fact.kind)).toEqual([
 			"ReadRequested",
 			"ReadStarted",
+			"ItemRequested",
 			"ItemRead",
+			"ItemChecked",
+			"ReadReturned",
 			"ReadCompleted",
 		]);
 	});
@@ -54,7 +57,9 @@ describe("TransactionScript", () => {
 			"UpdateRequested",
 			"UpdateStarted",
 			"UpdateValidated",
+			"SaveRequested",
 			"ItemSaved",
+			"UpdateReturned",
 			"UpdateCompleted",
 		]);
 		await expect(database.getItem("item-1")).resolves.toEqual({

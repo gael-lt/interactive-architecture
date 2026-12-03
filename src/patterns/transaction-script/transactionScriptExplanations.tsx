@@ -1,222 +1,200 @@
 import patternsStyles from "../Explanation.module.css";
 import type { PatternExplanation } from "../explanationTypes.ts";
 import {
+	type ComponentCatalog,
+	explainStep,
+	getComponentName,
+	renderComponentName,
+	type StepText,
+} from "../stepExplanation.tsx";
+import {
 	type TransactionScriptEvent,
 	transactionScriptComponentIds,
 } from "./types.ts";
 
+const catalog: ComponentCatalog = {
+	[transactionScriptComponentIds.client]: {
+		name: "TransactionScriptClient",
+		className: patternsStyles.transactionClient,
+	},
+	[transactionScriptComponentIds.updateController]: {
+		name: "UpdateItemController",
+		className: patternsStyles.controller,
+	},
+	[transactionScriptComponentIds.readController]: {
+		name: "ReadItemController",
+		className: patternsStyles.controller,
+	},
+	[transactionScriptComponentIds.database]: {
+		name: "Database",
+		className: patternsStyles.database,
+	},
+};
+
 export function getTransactionScriptExplanation(
 	event: TransactionScriptEvent,
 ): PatternExplanation {
-	const fact = event.payload;
+	const [speakerId, listenerId = speakerId] = event.subjectIds;
+	return explainStep(
+		catalog,
+		speakerId,
+		describeStep(event.payload, listenerId),
+	);
+}
+
+function describeStep(
+	fact: TransactionScriptEvent["payload"],
+	listenerId: string,
+): StepText {
+	const listener = renderComponentName(catalog, listenerId);
+	const listenerName = getComponentName(catalog, listenerId);
 
 	switch (fact.kind) {
 		case "UpdateRequested":
 			return {
-				anchorId: transactionScriptComponentIds.client,
 				tooltip: (
 					<>
-						The <span className={patternsStyles.transactionClient}>Client</span>{" "}
-						starts an{" "}
-						<span className={patternsStyles.transactionClient}>update</span>{" "}
-						transaction.
+						I ask {listener} to change {fact.id} to {fact.shape} / {fact.color}.
 					</>
 				),
-				detailed: (
-					<p>
-						The <span className={patternsStyles.transactionClient}>client</span>{" "}
-						initiates an update request for <strong>{fact.id}</strong>. It will
-						be handled by a Transaction Script that manages the entire use case.
-					</p>
-				),
-				summary: `Client requested an update for ${fact.id}.`,
+				context:
+					"The client calls the controller directly. One script handles the whole use case.",
+				summary: `asked ${listenerName} to update ${fact.id}.`,
 			};
 		case "UpdateStarted":
 			return {
-				anchorId: transactionScriptComponentIds.updateController,
 				tooltip: (
-					<>
-						The{" "}
-						<span className={patternsStyles.controller}>
-							UpdateItemController
-						</span>{" "}
-						starts the update transaction.
-					</>
+					<>I receive the request. I need to check the shape and the color.</>
 				),
-				detailed: (
-					<p>
-						The{" "}
-						<span className={patternsStyles.controller}>
-							UpdateItemController
-						</span>{" "}
-						receives a request to update an item. This is a Transaction Script:
-						a single procedure that handles the entire use case from start to
-						finish.
-					</p>
-				),
-				summary: `UpdateItemController started the update for ${fact.id}.`,
+				context:
+					"This is a transaction script: one procedure that runs the use case from start to finish.",
+				summary: `started updating ${fact.id}.`,
 			};
 		case "UpdateValidated":
 			return {
-				anchorId: transactionScriptComponentIds.updateController,
 				tooltip: (
 					<>
-						The{" "}
-						<span className={patternsStyles.controller}>
-							UpdateItemController
-						</span>{" "}
-						validates the inputs.
+						<strong>Decision:</strong> {fact.shape} and {fact.color} are
+						supported, so I can save them.
 					</>
 				),
-				detailed: (
-					<p>
-						Before persisting, the script validates that{" "}
-						<span className={patternsStyles.controller}>{fact.shape}</span> is a
-						supported shape and{" "}
-						<span className={patternsStyles.controller}>{fact.color}</span> is a
-						supported color. In a real system, this might also check business
-						rules, perform calculations, or call other services.
-					</p>
+				context:
+					"The rule is written inside the script. Another script that needs it must repeat it.",
+				summary: `accepted ${fact.shape} and ${fact.color}.`,
+			};
+		case "SaveRequested":
+			return {
+				tooltip: (
+					<>
+						I ask {listener} to save {fact.id} as {fact.shape} / {fact.color}.
+					</>
 				),
-				summary: `Validated shape ${fact.shape} and color ${fact.color}.`,
+				context:
+					"The script talks to the database itself. Nothing sits between them.",
+				summary: `asked ${listenerName} to save ${fact.id}.`,
 			};
 		case "ItemSaved":
 			return {
-				anchorId: transactionScriptComponentIds.database,
 				tooltip: (
 					<>
-						The <span className={patternsStyles.database}>Database</span> saves{" "}
-						<span className={patternsStyles.database}>{fact.item.id}</span>.
+						I save {fact.item.id} as {fact.item.shape} / {fact.item.color} and
+						confirm to {listener}.
 					</>
 				),
-				detailed: (
-					<p>
-						The <span className={patternsStyles.database}>Database</span>{" "}
-						persists the item{" "}
-						<span className={patternsStyles.database}>{fact.item.id}</span> with
-						shape{" "}
-						<span className={patternsStyles.database}>{fact.item.shape}</span>{" "}
-						and color{" "}
-						<span className={patternsStyles.database}>{fact.item.color}</span>.
-					</p>
-				),
-				summary: `Database saved ${fact.item.id} as ${fact.item.shape} / ${fact.item.color}.`,
+				context:
+					"The database stores what the script sends. It checks no business rule.",
+				summary: `saved ${fact.item.id}.`,
+			};
+		case "UpdateReturned":
+			return {
+				tooltip: <>Everything is done. I confirm to {listener}.</>,
+				context: "The script ends here. The answer goes back to the client.",
+				summary: `confirmed to ${listenerName}.`,
 			};
 		case "UpdateCompleted":
 			return {
-				anchorId: transactionScriptComponentIds.client,
-				tooltip: (
-					<>
-						The <span className={patternsStyles.transactionClient}>Client</span>{" "}
-						update is{" "}
-						<span className={patternsStyles.transactionClient}>complete</span>.
-					</>
-				),
-				detailed: (
-					<p>
-						The <span className={patternsStyles.transactionClient}>client</span>{" "}
-						has received confirmation that the update for{" "}
-						<strong>{fact.id}</strong> completed successfully.
-					</p>
-				),
-				summary: `Update completed for ${fact.id}.`,
+				tooltip: <>I receive the confirmation: {fact.id} is updated.</>,
+				context: "The client knows nothing about the steps behind the answer.",
+				summary: `received the confirmation for ${fact.id}.`,
 			};
 		case "ReadRequested":
 			return {
-				anchorId: transactionScriptComponentIds.client,
 				tooltip: (
 					<>
-						The <span className={patternsStyles.transactionClient}>Client</span>{" "}
-						requests an item{" "}
-						<span className={patternsStyles.transactionClient}>read</span>.
+						I ask {listener} for {fact.id}.
 					</>
 				),
-				detailed: (
-					<p>
-						The <span className={patternsStyles.transactionClient}>client</span>{" "}
-						initiates a read request for <strong>{fact.id}</strong>. A different
-						Transaction Script will handle this use case.
-					</p>
-				),
-				summary: `Client requested ${fact.id}.`,
+				context: "Reading is another use case, so it has its own script.",
+				summary: `asked ${listenerName} for ${fact.id}.`,
 			};
 		case "ReadStarted":
 			return {
-				anchorId: transactionScriptComponentIds.readController,
+				tooltip: <>I receive the request. I need to find {fact.id}.</>,
+				context:
+					"Like the update, this script runs its use case from start to finish.",
+				summary: `started reading ${fact.id}.`,
+			};
+		case "ItemRequested":
+			return {
 				tooltip: (
 					<>
-						The{" "}
-						<span className={patternsStyles.controller}>
-							ReadItemController
-						</span>{" "}
-						starts the read transaction.
+						I ask {listener} for {fact.id}.
 					</>
 				),
-				detailed: (
-					<p>
-						The{" "}
-						<span className={patternsStyles.controller}>
-							ReadItemController
-						</span>{" "}
-						receives a request to read an item. Like the update script, this is
-						a standalone Transaction Script that handles a single use case.
-					</p>
-				),
-				summary: `ReadItemController started reading ${fact.id}.`,
+				context:
+					"The script talks to the database itself. Nothing sits between them.",
+				summary: `asked ${listenerName} for ${fact.id}.`,
 			};
 		case "ItemRead":
 			return {
-				anchorId: transactionScriptComponentIds.database,
 				tooltip: (
 					<>
-						The <span className={patternsStyles.database}>Database</span>{" "}
-						retrieves <span className={patternsStyles.database}>{fact.id}</span>
+						{fact.item
+							? `I find ${fact.id}, ${fact.item.shape} / ${fact.item.color}, and return it`
+							: `I find no ${fact.id} and say so`}{" "}
+						to {listener}.
+					</>
+				),
+				context: "The database looks up the row by its identifier.",
+				summary: `looked up ${fact.id}.`,
+			};
+		case "ItemChecked":
+			return {
+				tooltip: (
+					<>
+						<strong>Decision:</strong>{" "}
+						{fact.found
+							? `${fact.id} exists, so I can return it`
+							: `${fact.id} does not exist, so I return nothing`}
 						.
 					</>
 				),
-				detailed: (
-					<p>
-						The <span className={patternsStyles.database}>Database</span> looks
-						up <strong>{fact.id}</strong> by its identifier and returns the row
-						as it exists at this point in the recording.
-					</p>
+				context: "The script decides what to answer.",
+				summary: `checked that ${fact.id} exists.`,
+			};
+		case "ReadReturned":
+			return {
+				tooltip: (
+					<>
+						Everything is done. I return{" "}
+						{fact.found ? fact.id : "an empty answer"} to {listener}.
+					</>
 				),
-				summary: fact.item
-					? `Database read ${fact.id} as ${fact.item.shape} / ${fact.item.color}.`
-					: `Database found no row for ${fact.id}.`,
+				context: "The script ends here. The answer goes back to the client.",
+				summary: `answered ${listenerName}.`,
 			};
 		case "ReadCompleted":
 			return {
-				anchorId: transactionScriptComponentIds.client,
-				tooltip: fact.item ? (
+				tooltip: (
 					<>
-						The <span className={patternsStyles.transactionClient}>Client</span>{" "}
-						received the item.
-					</>
-				) : (
-					<>
-						The <span className={patternsStyles.transactionClient}>Client</span>{" "}
-						received no item.
-					</>
-				),
-				detailed: fact.item ? (
-					<p>
-						The <span className={patternsStyles.transactionClient}>client</span>{" "}
-						received <strong>{fact.id}</strong> from the read transaction
-						script:{" "}
-						<strong>
-							{fact.item.shape} / {fact.item.color}
-						</strong>
+						{fact.item
+							? `I receive ${fact.id}: ${fact.item.shape} / ${fact.item.color}`
+							: `I receive no item for ${fact.id}`}
 						.
-					</p>
-				) : (
-					<p>
-						The item <strong>{fact.id}</strong> was not found in the database.
-					</p>
+					</>
 				),
-				summary: fact.item
-					? `Client received ${fact.id} as ${fact.item.shape} / ${fact.item.color}.`
-					: `Client received no item for ${fact.id}.`,
+				context: "The client knows nothing about the steps behind the answer.",
+				summary: `received the answer for ${fact.id}.`,
 			};
 	}
 }

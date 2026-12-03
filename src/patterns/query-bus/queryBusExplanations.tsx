@@ -1,175 +1,119 @@
 import patternsStyles from "../Explanation.module.css";
 import type { PatternExplanation } from "../explanationTypes.ts";
+import {
+	type ComponentCatalog,
+	explainStep,
+	getComponentName,
+	renderComponentName,
+	type StepText,
+} from "../stepExplanation.tsx";
 import { type QueryBusEvent, queryBusComponentIds } from "./types.ts";
 
-const handlerNames: Readonly<Record<string, string>> = {
-	[queryBusComponentIds.colorHandler]: "GetItemColorHandler",
-	[queryBusComponentIds.shapeHandler]: "GetItemShapeHandler",
+const catalog: ComponentCatalog = {
+	[queryBusComponentIds.client]: {
+		name: "QueryBusClient",
+		className: patternsStyles.client,
+	},
+	[queryBusComponentIds.bus]: {
+		name: "QueryBus",
+		className: patternsStyles.queryBus,
+	},
+	[queryBusComponentIds.colorHandler]: {
+		name: "GetItemColorHandler",
+		className: patternsStyles.queryHandler,
+	},
+	[queryBusComponentIds.shapeHandler]: {
+		name: "GetItemShapeHandler",
+		className: patternsStyles.queryHandler,
+	},
 };
-
-function getHandlerName(handlerId: string): string {
-	return handlerNames[handlerId] ?? handlerId;
-}
 
 export function getQueryBusExplanation(
 	event: QueryBusEvent,
 ): PatternExplanation {
-	const fact = event.payload;
+	const [speakerId, listenerId = speakerId] = event.subjectIds;
+	return explainStep(
+		catalog,
+		speakerId,
+		describeStep(event.payload, listenerId),
+	);
+}
+
+function describeStep(
+	fact: QueryBusEvent["payload"],
+	listenerId: string,
+): StepText {
+	const listener = renderComponentName(catalog, listenerId);
+	const listenerName = getComponentName(catalog, listenerId);
+	const query = <span className={patternsStyles.query}>{fact.query.type}</span>;
 
 	switch (fact.kind) {
 		case "QueryDispatched":
 			return {
-				anchorId: queryBusComponentIds.client,
 				tooltip: (
 					<>
-						The <span className={patternsStyles.client}>client</span> dispatches
-						a <span className={patternsStyles.query}>{fact.query.type}</span>{" "}
-						query.
+						I send a {query} to {listener}.
 					</>
 				),
-				detailed: (
-					<>
-						<p>
-							The <span className={patternsStyles.client}>client</span> builds a{" "}
-							<span className={patternsStyles.query}>{fact.query.type}</span>{" "}
-							query carrying the target item id, then hands it to the{" "}
-							<span className={patternsStyles.queryBus}>Query Bus</span>.
-						</p>
-						<p>
-							The <span className={patternsStyles.client}>client</span> never
-							knows which{" "}
-							<span className={patternsStyles.queryHandler}>handler</span> will
-							run. It only knows how to describe the read request as a{" "}
-							<span className={patternsStyles.query}>query</span> object.
-						</p>
-					</>
-				),
-				summary: `Client dispatched ${fact.query.type}.`,
+				context:
+					"The client describes what it wants to read as a query object. It never knows which handler will answer.",
+				summary: `sent ${fact.query.type} to ${listenerName}.`,
 			};
-		case "QueryRouted": {
-			const handlerName = getHandlerName(fact.handlerId);
+		case "QueryReceived":
 			return {
-				anchorId: queryBusComponentIds.bus,
-				tooltip: (
-					<>
-						The <span className={patternsStyles.queryBus}>Query Bus</span>{" "}
-						routes the{" "}
-						<span className={patternsStyles.query}>{fact.query.type}</span>{" "}
-						query to the corresponding{" "}
-						<span className={patternsStyles.queryHandler}>Query Handler</span>.
-					</>
-				),
-				detailed: (
-					<>
-						<p>
-							The <span className={patternsStyles.queryBus}>bus</span> routes
-							the{" "}
-							<span className={patternsStyles.query}>{fact.query.type}</span>{" "}
-							query to{" "}
-							<span className={patternsStyles.queryHandler}>{handlerName}</span>
-							. Each <span className={patternsStyles.query}>query</span> can
-							only be matched to a single{" "}
-							<span className={patternsStyles.queryHandler}>handler</span>.
-						</p>
-						<p>
-							This indirection keeps producers and consumers decoupled, so
-							either side can evolve independently without affecting the other.
-						</p>
-					</>
-				),
-				summary: `Query Bus selected ${handlerName} for ${fact.query.type}.`,
+				tooltip: <>I receive the {query}. I need to find its handler.</>,
+				context:
+					"The bus is the single entry point for queries. It does not read any data itself.",
+				summary: `received ${fact.query.type}.`,
 			};
-		}
-		case "QueryAnswered": {
-			const handlerName = getHandlerName(fact.handlerId);
+		case "HandlerSelected":
 			return {
-				anchorId: fact.handlerId,
 				tooltip: (
 					<>
-						The{" "}
-						<span className={patternsStyles.queryHandler}>{handlerName}</span>{" "}
-						handles the{" "}
-						<span className={patternsStyles.query}>{fact.query.type}</span>{" "}
-						query.
+						<strong>Decision:</strong> only{" "}
+						{renderComponentName(catalog, fact.handlerId)} answers {query}, so I
+						choose it.
 					</>
 				),
-				detailed: (
-					<>
-						<p>
-							<span className={patternsStyles.queryHandler}>{handlerName}</span>{" "}
-							executes the{" "}
-							<span className={patternsStyles.query}>{fact.query.type}</span>{" "}
-							query — the place where the read operation actually happens.
-						</p>
-						<p>
-							It returns the requested answer to the{" "}
-							<span className={patternsStyles.queryBus}>Query Bus</span>, which
-							will carry it back to the client.
-						</p>
-					</>
-				),
-				summary: `${handlerName} answered ${fact.query.type}.`,
+				context:
+					"A query must match exactly one handler. With none or several, the bus refuses the query.",
+				summary: `selected ${getComponentName(catalog, fact.handlerId)}.`,
 			};
-		}
+		case "QueryRouted":
+			return {
+				tooltip: (
+					<>
+						I send the {query} to {listener}.
+					</>
+				),
+				context:
+					"This indirection keeps the client and the handler independent.",
+				summary: `sent ${fact.query.type} to ${listenerName}.`,
+			};
+		case "QueryAnswered":
+			return {
+				tooltip: (
+					<>
+						I find the answer, "{String(fact.result)}", and return it to{" "}
+						{listener}.
+					</>
+				),
+				context:
+					"The handler is where the read actually happens. A query returns data and changes nothing.",
+				summary: `answered ${String(fact.result)}.`,
+			};
 		case "QueryResultReturned":
 			return {
-				anchorId: queryBusComponentIds.bus,
-				tooltip: (
-					<>
-						The <span className={patternsStyles.queryBus}>Query Bus</span>{" "}
-						forwards the{" "}
-						<span className={patternsStyles.queryHandler}>result</span> back to
-						the <span className={patternsStyles.client}>client</span>.
-					</>
-				),
-				detailed: (
-					<>
-						<p>
-							The <span className={patternsStyles.queryHandler}>handler</span>{" "}
-							has finished answering the{" "}
-							<span className={patternsStyles.query}>{fact.query.type}</span>.
-							The <span className={patternsStyles.queryBus}>bus</span> now
-							carries the result back to the{" "}
-							<span className={patternsStyles.client}>client</span> that asked
-							for it.
-						</p>
-						<p>
-							The client receives the data without ever knowing which handler
-							produced it, keeping producer and consumer decoupled on both the
-							outbound and return paths.
-						</p>
-					</>
-				),
-				summary: `Query Bus returned the ${fact.query.type} result to the client.`,
+				tooltip: <>I receive the answer. I return it to {listener}.</>,
+				context: "The bus carries the answer back without changing it.",
+				summary: `returned the answer to ${listenerName}.`,
 			};
 		case "QueryResultReceived":
 			return {
-				anchorId: queryBusComponentIds.client,
-				tooltip: (
-					<>
-						The <span className={patternsStyles.client}>client</span> receives
-						the <span className={patternsStyles.queryHandler}>result</span> from
-						the <span className={patternsStyles.queryBus}>Query Bus</span>.
-					</>
-				),
-				detailed: (
-					<>
-						<p>
-							The <span className={patternsStyles.client}>client</span> has
-							received the answer to its{" "}
-							<span className={patternsStyles.query}>{fact.query.type}</span>:{" "}
-							<strong>{String(fact.result)}</strong>.
-						</p>
-						<p>
-							The data travelled through the{" "}
-							<span className={patternsStyles.queryBus}>Query Bus</span> and
-							back, without the client ever knowing which{" "}
-							<span className={patternsStyles.queryHandler}>handler</span>{" "}
-							produced it.
-						</p>
-					</>
-				),
-				summary: `Client received ${String(fact.result)}.`,
+				tooltip: <>I receive the answer: "{String(fact.result)}".</>,
+				context:
+					"The client has its data without knowing which handler produced it.",
+				summary: `received ${String(fact.result)}.`,
 			};
 	}
 }

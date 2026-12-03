@@ -8,12 +8,12 @@ test("Query Bus reveals its deterministic result only at client receipt", async 
 	await page.getByRole("button", { name: "Get color" }).click();
 
 	const tooltip = currentExplanation(page);
-	for (let cursor = 1; cursor < 4; cursor += 1) {
+	for (let cursor = 1; cursor < 6; cursor += 1) {
 		await tooltip.getByRole("button", { name: "Next →" }).click();
 	}
 	await expect(tooltip).toHaveAttribute(
 		"data-event-id",
-		"action-0.3.QueryResultReturned",
+		"action-0.5.QueryResultReturned",
 	);
 	await expect(page.getByText("No result", { exact: true })).toBeVisible();
 

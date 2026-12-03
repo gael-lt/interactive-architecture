@@ -1,0 +1,181 @@
+import { describe, expect, it } from "vitest";
+import type { DomainFact } from "../domain/shared/ObservedComponent.ts";
+import type { SemanticEvent } from "../simulation/types.ts";
+import {
+	coffeeShopActions,
+	coffeeShopDefinition,
+} from "./coffee-shop-transaction-script/index.ts";
+import {
+	commandBusActions,
+	commandBusDefinition,
+} from "./command-bus/index.ts";
+import { eventBusActions, eventBusDefinition } from "./event-bus/index.ts";
+import { queryBusActions, queryBusDefinition } from "./query-bus/index.ts";
+import {
+	transactionScriptActions,
+	transactionScriptDefinition,
+} from "./transaction-script/index.ts";
+import type {
+	PatternAction,
+	PatternDefinition,
+	PatternEdgeDescriptor,
+	PatternGraph,
+	PatternSceneState,
+} from "./types.ts";
+
+interface Walkthrough {
+	readonly edges: readonly PatternEdgeDescriptor[];
+	readonly steps: readonly (readonly string[])[];
+}
+
+async function walkThrough<
+	TGraph extends PatternGraph,
+	TFact extends DomainFact,
+	TEvent extends SemanticEvent,
+	TSnapshot,
+	TSceneState extends PatternSceneState<TEvent>,
+>(
+	definition: PatternDefinition<TGraph, TFact, TEvent, TSnapshot, TSceneState>,
+	action: PatternAction<TGraph>,
+): Promise<Walkthrough> {
+	const facts: TFact[] = [];
+	const graph = definition.createGraph((fact) => facts.push(fact));
+	await action.execute(graph);
+	const events = definition.adapt(facts, {
+		actionId: "action-0",
+		firstSequence: 0,
+		startTime: 0,
+	});
+	return {
+		edges: graph.edges,
+		steps: events.map((event) => event.subjectIds),
+	};
+}
+
+const walkthroughs: readonly (readonly [string, () => Promise<Walkthrough>])[] =
+	[
+		[
+			"coffee shop: place order",
+			() =>
+				walkThrough(
+					coffeeShopDefinition,
+					coffeeShopActions.placeOrder("Alan", ["latte"]),
+				),
+		],
+		[
+			"coffee shop: refused order",
+			() =>
+				walkThrough(
+					coffeeShopDefinition,
+					coffeeShopActions.placeOrder("Alan", []),
+				),
+		],
+		[
+			"coffee shop: start preparing",
+			() =>
+				walkThrough(
+					coffeeShopDefinition,
+					coffeeShopActions.startPreparing("order-1"),
+				),
+		],
+		[
+			"coffee shop: mark ready",
+			() =>
+				walkThrough(
+					coffeeShopDefinition,
+					coffeeShopActions.markReady("order-2"),
+				),
+		],
+		[
+			"coffee shop: pick up",
+			() =>
+				walkThrough(coffeeShopDefinition, coffeeShopActions.pickUp("order-3")),
+		],
+		[
+			"coffee shop: refused pick up",
+			() =>
+				walkThrough(coffeeShopDefinition, coffeeShopActions.pickUp("order-1")),
+		],
+		[
+			"coffee shop: get order",
+			() =>
+				walkThrough(
+					coffeeShopDefinition,
+					coffeeShopActions.getOrder("order-1"),
+				),
+		],
+		[
+			"coffee shop: get pickup screen",
+			() =>
+				walkThrough(coffeeShopDefinition, coffeeShopActions.getPickupScreen()),
+		],
+		[
+			"transaction script: update",
+			() =>
+				walkThrough(
+					transactionScriptDefinition,
+					transactionScriptActions.updateItem("item-1", "star", "amber"),
+				),
+		],
+		[
+			"transaction script: read",
+			() =>
+				walkThrough(
+					transactionScriptDefinition,
+					transactionScriptActions.readItem("item-1"),
+				),
+		],
+		[
+			"command bus: shape",
+			() => walkThrough(commandBusDefinition, commandBusActions.changeShape),
+		],
+		[
+			"command bus: color",
+			() => walkThrough(commandBusDefinition, commandBusActions.changeColor),
+		],
+		[
+			"event bus: shape",
+			() => walkThrough(eventBusDefinition, eventBusActions.shapeHasChanged),
+		],
+		[
+			"event bus: color",
+			() => walkThrough(eventBusDefinition, eventBusActions.colorHasChanged),
+		],
+		[
+			"query bus: color",
+			() => walkThrough(queryBusDefinition, queryBusActions.getColor),
+		],
+		[
+			"query bus: shape",
+			() => walkThrough(queryBusDefinition, queryBusActions.getShape),
+		],
+	];
+
+describe("explanation strategy", () => {
+	it.each(walkthroughs)("%s", async (_, record) => {
+		const { edges, steps } = await record();
+		const isSource = (id: string) => edges.every((edge) => edge.target !== id);
+		const isSink = (id: string) => edges.every((edge) => edge.source !== id);
+		const isUpstream = (id: string, of: string) =>
+			edges.some((edge) => edge.source === id && edge.target === of);
+		const stepsOf = (id: string) => steps.filter(([speaker]) => speaker === id);
+		const involvedIds = [...new Set(steps.flat())];
+
+		const clientId = steps[0][0];
+		expect(isSource(clientId)).toBe(true);
+		expect(steps.at(-1)).toEqual([clientId]);
+
+		for (const id of involvedIds.filter((id) => !isSource(id))) {
+			const [, returnListener] = stepsOf(id).at(-1) ?? [];
+			expect(isUpstream(returnListener, id)).toBe(true);
+		}
+
+		for (const id of involvedIds.filter((id) => !isSource(id) && !isSink(id))) {
+			const ownSteps = stepsOf(id);
+			expect(ownSteps[0]).toEqual([id]);
+			expect(
+				ownSteps.filter((step) => step.length === 1).length,
+			).toBeGreaterThanOrEqual(2);
+		}
+	});
+});

@@ -24,8 +24,18 @@ export type TransactionScriptFact =
 			readonly color: Color;
 	  }
 	| {
+			readonly kind: "SaveRequested";
+			readonly id: ItemId;
+			readonly shape: Shape;
+			readonly color: Color;
+	  }
+	| {
 			readonly kind: "ItemSaved";
 			readonly item: ItemEntity;
+	  }
+	| {
+			readonly kind: "UpdateReturned";
+			readonly id: ItemId;
 	  }
 	| {
 			readonly kind: "UpdateCompleted";
@@ -40,9 +50,23 @@ export type TransactionScriptFact =
 			readonly id: ItemId;
 	  }
 	| {
+			readonly kind: "ItemRequested";
+			readonly id: ItemId;
+	  }
+	| {
 			readonly kind: "ItemRead";
 			readonly id: ItemId;
 			readonly item: ItemEntity | undefined;
+	  }
+	| {
+			readonly kind: "ItemChecked";
+			readonly id: ItemId;
+			readonly found: boolean;
+	  }
+	| {
+			readonly kind: "ReadReturned";
+			readonly id: ItemId;
+			readonly found: boolean;
 	  }
 	| {
 			readonly kind: "ReadCompleted";

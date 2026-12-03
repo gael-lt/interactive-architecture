@@ -7,6 +7,15 @@ export type QueryBusFact =
 			readonly query: Query;
 	  }
 	| {
+			readonly kind: "QueryReceived";
+			readonly query: Query;
+	  }
+	| {
+			readonly kind: "HandlerSelected";
+			readonly query: Query;
+			readonly handlerId: string;
+	  }
+	| {
 			readonly kind: "QueryRouted";
 			readonly query: Query;
 			readonly handlerId: string;

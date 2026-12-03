@@ -33,7 +33,7 @@ import { ExplainTooltip } from "./ExplainTooltip.tsx";
 import styles from "./PatternDiagram.module.css";
 import { SparkEdge } from "./SparkEdge.tsx";
 import { findSparkDirection } from "./sparkDirection.ts";
-import { useElkLayout } from "./useElkLayout.ts";
+import { type ComponentSizes, useElkLayout } from "./useElkLayout.ts";
 
 export interface PatternNodeDataContext<TGraph, TSceneState> {
 	readonly graph: TGraph;
@@ -78,6 +78,12 @@ function buildNodes(components: readonly PatternComponentDescriptor[]): Node[] {
 	}));
 }
 
+function collectSizes(
+	components: readonly PatternComponentDescriptor[],
+): ComponentSizes {
+	return new Map(components.map((component) => [component.id, component.size]));
+}
+
 function buildEdges(descriptors: readonly PatternEdgeDescriptor[]): Edge[] {
 	return descriptors.map((edge) => ({
 		id: edge.id,
@@ -112,11 +118,12 @@ function Inner<
 		return () => session.deactivate();
 	}, [session]);
 
-	const { initialNodes, initialEdges } = useMemo(() => {
+	const { initialNodes, initialEdges, componentSizes } = useMemo(() => {
 		const graph = session.getGraph();
 		return {
 			initialNodes: buildNodes(graph.components),
 			initialEdges: buildEdges(graph.edges),
+			componentSizes: collectSizes(graph.components),
 		};
 	}, [session]);
 
@@ -126,7 +133,7 @@ function Inner<
 		onNodesChange,
 		onEdgesChange,
 		laidOut,
-	} = useElkLayout(initialNodes, initialEdges);
+	} = useElkLayout(initialNodes, initialEdges, componentSizes);
 
 	const nodeDataContext = useMemo(
 		() => ({

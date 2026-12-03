@@ -15,6 +15,7 @@ export class CommandBus extends ObservedComponent<CommandBusFact> {
 	}
 
 	public async dispatch(command: Command): Promise<void> {
+		this.emit({ kind: "CommandReceived", command });
 		const matchingHandlers = [...this.handlers].filter((handler) =>
 			handler.shouldHandle(command),
 		);
@@ -31,6 +32,11 @@ export class CommandBus extends ObservedComponent<CommandBusFact> {
 			throw new Error(`No handler found for command ${command.type}`);
 		}
 
+		this.emit({
+			kind: "HandlerSelected",
+			command,
+			handlerId: handler.handlerId,
+		});
 		this.emit({ kind: "CommandRouted", command, handlerId: handler.handlerId });
 		await handler.handle(command);
 		this.emit({
@@ -38,5 +44,6 @@ export class CommandBus extends ObservedComponent<CommandBusFact> {
 			command,
 			handlerId: handler.handlerId,
 		});
+		this.emit({ kind: "CommandConfirmed", command });
 	}
 }

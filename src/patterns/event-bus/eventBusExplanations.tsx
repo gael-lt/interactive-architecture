@@ -1,128 +1,126 @@
 import patternsStyles from "../Explanation.module.css";
 import type { PatternExplanation } from "../explanationTypes.ts";
+import {
+	type ComponentCatalog,
+	explainStep,
+	getComponentName,
+	renderComponentName,
+	type StepText,
+} from "../stepExplanation.tsx";
 import { type EventBusEvent, eventBusComponentIds } from "./types.ts";
 
-const subscriberNames: Readonly<Record<string, string>> = {
-	[eventBusComponentIds.shapeSubscriber]: "WhenShapeHasChangedDoSomething",
-	[eventBusComponentIds.secondShapeSubscriber]:
-		"WhenShapeHasChangedDoSomethingElse",
-	[eventBusComponentIds.colorSubscriber]: "WhenColorHasChangedDoSomething",
+const catalog: ComponentCatalog = {
+	[eventBusComponentIds.client]: {
+		name: "EventBusClient",
+		className: patternsStyles.client,
+	},
+	[eventBusComponentIds.bus]: {
+		name: "EventBus",
+		className: patternsStyles.eventBus,
+	},
+	[eventBusComponentIds.shapeSubscriber]: {
+		name: "WhenShapeHasChangedDoSomething",
+		className: patternsStyles.eventHandler,
+	},
+	[eventBusComponentIds.secondShapeSubscriber]: {
+		name: "WhenShapeHasChangedDoSomethingElse",
+		className: patternsStyles.eventHandler,
+	},
+	[eventBusComponentIds.colorSubscriber]: {
+		name: "WhenColorHasChangedDoSomething",
+		className: patternsStyles.eventHandler,
+	},
 };
-
-function getSubscriberName(subscriberId: string): string {
-	return subscriberNames[subscriberId] ?? subscriberId;
-}
 
 export function getEventBusExplanation(
 	event: EventBusEvent,
 ): PatternExplanation {
-	const fact = event.payload;
+	const [speakerId, listenerId = speakerId] = event.subjectIds;
+	return explainStep(
+		catalog,
+		speakerId,
+		describeStep(event.payload, listenerId),
+	);
+}
+
+function describeStep(
+	fact: EventBusEvent["payload"],
+	listenerId: string,
+): StepText {
+	const listener = renderComponentName(catalog, listenerId);
+	const listenerName = getComponentName(catalog, listenerId);
+	const event = <span className={patternsStyles.event}>{fact.event.type}</span>;
 
 	switch (fact.kind) {
 		case "EventPublished":
 			return {
-				anchorId: eventBusComponentIds.client,
 				tooltip: (
 					<>
-						The <span className={patternsStyles.client}>publisher</span> emits a{" "}
-						<span className={patternsStyles.event}>{fact.event.type}</span>{" "}
-						event.
+						I publish a {event} event to {listener}.
 					</>
 				),
-				detailed: (
-					<>
-						<p>
-							The <span className={patternsStyles.client}>publisher</span> emits
-							a <span className={patternsStyles.event}>{fact.event.type}</span>{" "}
-							event carrying the item id and the change that occurred, then
-							hands it to the{" "}
-							<span className={patternsStyles.eventBus}>Event Bus</span>.
-						</p>
-						<p>
-							The <span className={patternsStyles.client}>publisher</span> never
-							knows which{" "}
-							<span className={patternsStyles.eventHandler}>subscribers</span>{" "}
-							will react, or even whether any will. It only knows how to
-							describe what happened as an{" "}
-							<span className={patternsStyles.event}>event</span> object.
-						</p>
-					</>
-				),
-				summary: `Publisher emitted ${fact.event.type}.`,
+				context:
+					"The publisher describes what happened. It never knows who will react, or whether anyone will.",
+				summary: `published ${fact.event.type} to ${listenerName}.`,
 			};
-		case "EventBroadcast": {
-			const subscriberCount = fact.subscriberIds.length;
+		case "EventReceived":
 			return {
-				anchorId: eventBusComponentIds.bus,
 				tooltip: (
-					<>
-						The <span className={patternsStyles.eventBus}>Event Bus</span>{" "}
-						broadcasts the{" "}
-						<span className={patternsStyles.event}>{fact.event.type}</span>{" "}
-						event to every matching{" "}
-						<span className={patternsStyles.eventHandler}>subscriber</span>.
-					</>
+					<>I receive the {event} event. I need to find who subscribed to it.</>
 				),
-				detailed: (
-					<>
-						<p>
-							The <span className={patternsStyles.eventBus}>bus</span>{" "}
-							broadcasts the{" "}
-							<span className={patternsStyles.event}>{fact.event.type}</span>{" "}
-							event to every{" "}
-							<span className={patternsStyles.eventHandler}>subscriber</span>{" "}
-							whose subscription matches. This publication matches{" "}
-							<strong>{subscriberCount}</strong>{" "}
-							{subscriberCount === 1 ? "subscriber" : "subscribers"}.
-						</p>
-						<p>
-							This broadcast is the whole point of the pattern: publishers and
-							consumers remain fully decoupled, so new{" "}
-							<span className={patternsStyles.eventHandler}>subscribers</span>{" "}
-							can be added without the{" "}
-							<span className={patternsStyles.client}>publisher</span> ever
-							knowing.
-						</p>
-					</>
-				),
-				summary: `Event Bus broadcast ${fact.event.type} to ${subscriberCount} ${subscriberCount === 1 ? "subscriber" : "subscribers"}.`,
+				context:
+					"The bus knows the subscribers, so the publisher does not have to.",
+				summary: `received ${fact.event.type}.`,
 			};
-		}
-		case "SubscriberDelivered": {
-			const subscriberName = getSubscriberName(fact.subscriberId);
+		case "SubscribersSelected":
 			return {
-				anchorId: fact.subscriberId,
 				tooltip: (
 					<>
-						The <span className={patternsStyles.eventHandler}>subscriber</span>{" "}
-						reacts to the{" "}
-						<span className={patternsStyles.event}>{fact.event.type}</span>{" "}
-						event.
+						<strong>Decision:</strong>{" "}
+						{fact.subscriberIds.length === 1
+							? "one subscriber matches"
+							: `${fact.subscriberIds.length} subscribers match`}{" "}
+						{event}, so I notify{" "}
+						{fact.subscriberIds.length === 1 ? "it" : "all of them"}.
 					</>
 				),
-				detailed: (
-					<>
-						<p>
-							<span className={patternsStyles.eventHandler}>
-								{subscriberName}
-							</span>{" "}
-							receives the{" "}
-							<span className={patternsStyles.event}>{fact.event.type}</span>{" "}
-							event and reacts to it — the place where the side effect actually
-							happens.
-						</p>
-						<p>
-							Because the <span className={patternsStyles.event}>event</span> is
-							broadcast, matching{" "}
-							<span className={patternsStyles.eventHandler}>subscribers</span>{" "}
-							react independently in registration order. Each one may update a
-							read model, trigger another process, or send a notification
-							without knowing about the others.
-						</p>
-					</>
-				),
-				summary: `${subscriberName} received ${fact.event.type}.`,
+				context:
+					"Unlike a command, an event can have any number of subscribers, including none.",
+				summary: `selected ${fact.subscriberIds.length} subscribers.`,
 			};
-		}
+		case "EventBroadcast":
+			return {
+				tooltip: (
+					<>
+						I send the {event} event to every matching subscriber, in
+						registration order.
+					</>
+				),
+				context: "New subscribers can be added without changing the publisher.",
+				summary: `broadcast ${fact.event.type}.`,
+			};
+		case "SubscriberDelivered":
+			return {
+				tooltip: (
+					<>
+						I react to the {event} event and confirm to {listener}.
+					</>
+				),
+				context:
+					"Each subscriber reacts on its own, without knowing about the others.",
+				summary: `reacted to ${fact.event.type}.`,
+			};
+		case "PublicationReturned":
+			return {
+				tooltip: <>Every subscriber is done. I confirm to {listener}.</>,
+				context: "The bus waits for each subscriber in turn before it answers.",
+				summary: `confirmed to ${listenerName}.`,
+			};
+		case "PublicationCompleted":
+			return {
+				tooltip: <>I receive the confirmation: {event} is published.</>,
+				context: "The publisher still does not know who reacted.",
+				summary: `received the confirmation of ${fact.event.type}.`,
+			};
 	}
 }

@@ -8,9 +8,15 @@ import type {
 	SemanticEvent,
 } from "../simulation/types.ts";
 
+export interface PatternComponentSize {
+	readonly width: number;
+	readonly height: number;
+}
+
 export interface PatternComponentDescriptor {
 	readonly id: string;
 	readonly type: string;
+	readonly size?: PatternComponentSize;
 }
 
 export interface PatternEdgeDescriptor {

@@ -33,9 +33,16 @@ function getSubjectIds(fact: CommandBusFact): readonly string[] {
 	switch (fact.kind) {
 		case "CommandDispatched":
 			return [commandBusComponentIds.client, commandBusComponentIds.bus];
+		case "CommandReceived":
+		case "HandlerSelected":
+			return [commandBusComponentIds.bus];
 		case "CommandRouted":
 			return [commandBusComponentIds.bus, fact.handlerId];
 		case "CommandHandled":
-			return [fact.handlerId];
+			return [fact.handlerId, commandBusComponentIds.bus];
+		case "CommandConfirmed":
+			return [commandBusComponentIds.bus, commandBusComponentIds.client];
+		case "ConfirmationReceived":
+			return [commandBusComponentIds.client];
 	}
 }

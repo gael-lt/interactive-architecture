@@ -16,7 +16,7 @@ test("Transaction Script persists updates and reads the projected row", async ({
 	await page.getByRole("option", { name: "circle", exact: true }).click();
 	await page.getByRole("option", { name: "amber", exact: true }).click();
 	await page.getByRole("button", { name: "Update Shape & Color" }).click();
-	await completeCurrentAction(page, 5);
+	await completeCurrentAction(page, 7);
 
 	await expect(firstRow).toContainText("circle");
 	await expect(firstRow).toContainText("amber");
@@ -25,7 +25,7 @@ test("Transaction Script persists updates and reads the projected row", async ({
 		.getByRole("combobox", { name: "Read item" })
 		.selectOption("item-1");
 	await page.getByRole("button", { name: "Get Item" }).click();
-	await completeCurrentAction(page, 4);
+	await completeCurrentAction(page, 7);
 
 	await expect(page.getByText("circle / amber", { exact: true })).toBeVisible();
 });

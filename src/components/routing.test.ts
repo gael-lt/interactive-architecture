@@ -8,6 +8,7 @@ import {
 describe("pattern registry routing", () => {
 	it("preserves every public pattern URL", () => {
 		expect(patternRegistry.map((pattern) => pattern.path)).toEqual([
+			"/journey/transaction-script",
 			"/transaction-script",
 			"/command-bus",
 			"/event-bus",

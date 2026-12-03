@@ -28,3 +28,7 @@
 	text-transform: uppercase;
 	color: var(--text-dim);
 }
+
+.link {
+	color: var(--accent-strong);
+}

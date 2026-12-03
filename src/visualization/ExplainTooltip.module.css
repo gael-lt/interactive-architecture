@@ -1,6 +1,7 @@
 .tooltip {
 	--tooltip-arrow-size: 10px;
 	--tooltip-gap: 16px;
+	--tooltip-margin: 8px;
 
 	position: absolute;
 	top: 0;
@@ -74,6 +75,18 @@
 	border-bottom: 1px solid var(--border);
 	background: var(--bg-surface);
 	transform: translateX(-50%) rotate(45deg);
+}
+
+.tooltip[data-placement="below"] {
+	transform-origin: top center;
+}
+
+.tooltip[data-placement="below"] .arrow {
+	top: calc(var(--tooltip-arrow-size) / -2 - 2px);
+	bottom: auto;
+	border: none;
+	background: var(--accent);
+	clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
 .button {

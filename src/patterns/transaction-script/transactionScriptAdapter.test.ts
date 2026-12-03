@@ -33,18 +33,20 @@ describe("transactionScriptAdapter", () => {
 			"UpdateRequested",
 			"UpdateStarted",
 			"UpdateValidated",
+			"SaveRequested",
 			"ItemSaved",
+			"UpdateReturned",
 			"UpdateCompleted",
 		]);
 		expect(events.map((event) => event.time)).toEqual([
-			0, 500, 1000, 1500, 2000,
+			0, 500, 1000, 1500, 2000, 2500, 3000,
 		]);
-		expect(events[3]?.subjectIds).toEqual([
-			transactionScriptComponentIds.updateController,
+		expect(events[4]?.subjectIds).toEqual([
 			transactionScriptComponentIds.database,
+			transactionScriptComponentIds.updateController,
 		]);
 		expect(events[4]?.causedBy).toBe(events[3]?.id);
-		expect(timeline.end).toBe(2500);
+		expect(timeline.end).toBe(3500);
 	});
 
 	it("projects persisted rows while preserving Map ordering and backward seeks", async () => {
@@ -52,7 +54,7 @@ describe("transactionScriptAdapter", () => {
 		const recording = { initialSnapshot, timeline, actionCount: 1 };
 
 		const beforeSave = projectTransactionScriptScene(recording, 3);
-		const completed = projectTransactionScriptScene(recording, 5);
+		const completed = projectTransactionScriptScene(recording, 7);
 		const backToBeforeSave = projectTransactionScriptScene(recording, 3);
 
 		expect(beforeSave.items[0]).toMatchObject({
@@ -96,9 +98,9 @@ describe("transactionScriptAdapter", () => {
 			actionCount: 2,
 		};
 
-		const atRead = projectTransactionScriptScene(recording, 4);
-		const atUpdate = projectTransactionScriptScene(recording, 9);
-		const replayedRead = projectTransactionScriptScene(recording, 4);
+		const atRead = projectTransactionScriptScene(recording, 7);
+		const atUpdate = projectTransactionScriptScene(recording, 14);
+		const replayedRead = projectTransactionScriptScene(recording, 7);
 
 		expect(atRead.lastResult).toEqual({
 			status: "found",

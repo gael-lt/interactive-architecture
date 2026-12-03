@@ -22,17 +22,13 @@ test.describe("Command Bus guided playback", () => {
 		await tooltip.getByRole("button", { name: "Next →" }).click();
 		await expect(tooltip).toHaveAttribute(
 			"data-event-id",
-			"action-0.1.CommandRouted",
+			"action-0.1.CommandReceived",
 		);
-		await tooltip.getByRole("button", { name: "Next →" }).click();
-		await expect(tooltip.getByRole("button", { name: "End" })).toBeVisible();
-		await tooltip.getByRole("button", { name: "End" }).click();
-
-		await expect(tooltip).toHaveCount(0);
+		await completeCurrentAction(page, 6);
 		await expect(changeShape).toBeEnabled();
 
 		await page.getByRole("button", { name: "Change color" }).click();
-		await completeCurrentAction(page, 3);
+		await completeCurrentAction(page, 7);
 	});
 
 	test("preserves manual stepping with reduced motion", async ({ page }) => {
@@ -41,6 +37,6 @@ test.describe("Command Bus guided playback", () => {
 
 		await expect(page.locator('[data-reduced-motion="true"]')).toBeVisible();
 		await page.getByRole("button", { name: "Change color" }).click();
-		await completeCurrentAction(page, 3);
+		await completeCurrentAction(page, 7);
 	});
 });

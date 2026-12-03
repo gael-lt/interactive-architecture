@@ -12,6 +12,12 @@ import ELK, {
 	type ElkNode,
 } from "elkjs/lib/elk.bundled.js";
 import { useLayoutEffect, useState } from "react";
+import type { PatternComponentSize } from "../patterns/types.ts";
+
+export type ComponentSizes = ReadonlyMap<
+	string,
+	PatternComponentSize | undefined
+>;
 
 const elk = new ELK();
 
@@ -20,6 +26,8 @@ const ELK_OPTIONS = {
 	"elk.direction": "RIGHT",
 	"elk.layered.spacing.nodeNodeBetweenLayers": "100",
 	"elk.spacing.nodeNode": "60",
+	"elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+	"elk.layered.crossingMinimization.forceNodeModelOrder": "true",
 };
 
 const DEFAULT_WIDTH = 180;
@@ -28,11 +36,13 @@ const DEFAULT_HEIGHT = 80;
 export async function layoutWithElk<N extends Node>(
 	nodes: N[],
 	edges: Edge[],
+	sizes: ComponentSizes = new Map(),
 ): Promise<N[]> {
 	const children: ElkNode[] = nodes.map((node) => ({
 		id: node.id,
-		width: node.measured?.width ?? DEFAULT_WIDTH,
-		height: node.measured?.height ?? DEFAULT_HEIGHT,
+		width: node.measured?.width ?? sizes.get(node.id)?.width ?? DEFAULT_WIDTH,
+		height:
+			node.measured?.height ?? sizes.get(node.id)?.height ?? DEFAULT_HEIGHT,
 	}));
 
 	const elkEdges: ElkExtendedEdge[] = edges.map((edge) => ({
@@ -62,6 +72,7 @@ export async function layoutWithElk<N extends Node>(
 export function useElkLayout<N extends Node>(
 	initialNodes: N[],
 	initialEdges: Edge[],
+	sizes: ComponentSizes,
 ): {
 	nodes: N[];
 	edges: Edge[];
@@ -78,7 +89,7 @@ export function useElkLayout<N extends Node>(
 	useLayoutEffect(() => {
 		let cancelled = false;
 		let frameId: number | undefined;
-		layoutWithElk(initialNodes, initialEdges)
+		layoutWithElk(initialNodes, initialEdges, sizes)
 			.then((positioned) => {
 				if (cancelled) return;
 				setNodes(positioned);

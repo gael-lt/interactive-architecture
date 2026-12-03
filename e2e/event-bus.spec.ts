@@ -11,15 +11,18 @@ test("Event Bus delivers to subscribers in registration order", async ({
 	const stepDetails = page.getByRole("complementary", { name: "Step details" });
 	const next = tooltip.getByRole("button", { name: "Next →" });
 
-	await next.click();
-	await next.click();
+	for (let cursor = 1; cursor < 5; cursor += 1) {
+		await next.click();
+	}
 	await expect(stepDetails).toContainText(
-		"WhenShapeHasChangedDoSomething receives",
+		"WhenShapeHasChangedDoSomething: I react",
 	);
 	await next.click();
 	await expect(stepDetails).toContainText(
-		"WhenShapeHasChangedDoSomethingElse receives",
+		"WhenShapeHasChangedDoSomethingElse: I react",
 	);
+	await next.click();
+	await next.click();
 	await tooltip.getByRole("button", { name: "End" }).click();
 	await expect(tooltip).toHaveCount(0);
 });

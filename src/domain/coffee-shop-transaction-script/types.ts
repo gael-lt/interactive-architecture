@@ -1,0 +1,53 @@
+import type { DomainFactObserver } from "../shared/ObservedComponent.ts";
+import type { CustomerName, OrderId, OrderRow, OrderStatus } from "./Order.ts";
+
+export type ScriptResult =
+	| { readonly kind: "order"; readonly order: OrderRow }
+	| {
+			readonly kind: "pickup-screen";
+			readonly customerNames: readonly CustomerName[];
+	  }
+	| { readonly kind: "rejected"; readonly reason: string };
+
+export type CoffeeShopFact =
+	| {
+			readonly kind: "RequestSent";
+			readonly clientId: string;
+			readonly controllerId: string;
+			readonly purpose: string;
+	  }
+	| { readonly kind: "RequestReceived"; readonly need: string }
+	| {
+			readonly kind: "CollaboratorAsked";
+			readonly collaboratorId: string;
+			readonly request: string;
+	  }
+	| {
+			readonly kind: "OrderRead";
+			readonly id: OrderId;
+			readonly order: OrderRow | undefined;
+	  }
+	| {
+			readonly kind: "OrdersFound";
+			readonly status: OrderStatus;
+			readonly orderCount: number;
+	  }
+	| {
+			readonly kind: "DecisionMade";
+			readonly accepted: boolean;
+			readonly decision: string;
+	  }
+	| { readonly kind: "OrderSaved"; readonly order: OrderRow }
+	| {
+			readonly kind: "CustomerNotified";
+			readonly customerName: CustomerName;
+			readonly orderId: OrderId;
+	  }
+	| { readonly kind: "ResponseReturned"; readonly result: ScriptResult }
+	| {
+			readonly kind: "ResponseReceived";
+			readonly clientId: string;
+			readonly result: ScriptResult;
+	  };
+
+export type CoffeeShopFactObserver = DomainFactObserver<CoffeeShopFact>;

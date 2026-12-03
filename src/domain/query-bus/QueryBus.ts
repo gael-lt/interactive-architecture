@@ -17,6 +17,7 @@ export class QueryBus extends ObservedComponent<QueryBusFact> {
 	public async dispatch<ResultType>(
 		query: Query<ResultType>,
 	): Promise<ResultType> {
+		this.emit({ kind: "QueryReceived", query });
 		const matchingHandlers = [...this.handlers].filter((handler) =>
 			handler.shouldHandle(query),
 		);
@@ -33,6 +34,7 @@ export class QueryBus extends ObservedComponent<QueryBusFact> {
 			throw new Error(`No handler found for query ${query.type}`);
 		}
 
+		this.emit({ kind: "HandlerSelected", query, handlerId: handler.handlerId });
 		this.emit({ kind: "QueryRouted", query, handlerId: handler.handlerId });
 		const result = await handler.handle(query);
 		this.emit({
