@@ -5,9 +5,10 @@ import {
 	Database,
 	type ItemEntity,
 } from "../../domain/transaction-script/Database.ts";
+import { ReadItemClient } from "../../domain/transaction-script/ReadItemClient.ts";
 import { ReadItemController } from "../../domain/transaction-script/ReadItemController.ts";
-import { TransactionScriptClient } from "../../domain/transaction-script/TransactionScriptClient.ts";
 import type { TransactionScriptFactObserver } from "../../domain/transaction-script/types.ts";
+import { UpdateItemClient } from "../../domain/transaction-script/UpdateItemClient.ts";
 import { UpdateItemController } from "../../domain/transaction-script/UpdateItemController.ts";
 import type { PatternAction } from "../types.ts";
 import {
@@ -28,41 +29,51 @@ export function createTransactionScriptGraph(
 	const database = new Database(transactionScriptSeedItems, observe);
 	const updateController = new UpdateItemController(database, observe);
 	const readController = new ReadItemController(database, observe);
-	const client = new TransactionScriptClient(
-		updateController,
-		readController,
-		observe,
-	);
+	const updateClient = new UpdateItemClient(updateController, observe);
+	const readClient = new ReadItemClient(readController, observe);
 
 	return {
-		client,
+		updateClient,
+		readClient,
 		updateController,
 		readController,
 		database,
 		components: [
 			{
-				id: transactionScriptComponentIds.client,
-				type: "TransactionScriptClient",
+				id: transactionScriptComponentIds.updateClient,
+				type: "UpdateItemClient",
+				size: { width: 180, height: 168 },
+			},
+			{
+				id: transactionScriptComponentIds.readClient,
+				type: "ReadItemClient",
+				size: { width: 180, height: 154 },
 			},
 			{
 				id: transactionScriptComponentIds.updateController,
 				type: "UpdateItemController",
+				size: { width: 166, height: 43 },
 			},
 			{
 				id: transactionScriptComponentIds.readController,
 				type: "ReadItemController",
+				size: { width: 160, height: 43 },
 			},
-			{ id: transactionScriptComponentIds.database, type: "Database" },
+			{
+				id: transactionScriptComponentIds.database,
+				type: "Database",
+				size: { width: 272, height: 140 },
+			},
 		],
 		edges: [
 			{
 				id: "transaction-client-to-update",
-				source: transactionScriptComponentIds.client,
+				source: transactionScriptComponentIds.updateClient,
 				target: transactionScriptComponentIds.updateController,
 			},
 			{
 				id: "transaction-client-to-read",
-				source: transactionScriptComponentIds.client,
+				source: transactionScriptComponentIds.readClient,
 				target: transactionScriptComponentIds.readController,
 			},
 			{
@@ -85,12 +96,14 @@ export const transactionScriptActions = {
 		shape: Shape,
 		color: Color,
 	): PatternAction<TransactionScriptGraph> {
-		return { execute: (graph) => graph.client.updateItem(id, shape, color) };
+		return {
+			execute: (graph) => graph.updateClient.updateItem(id, shape, color),
+		};
 	},
 	readItem(id: ItemId): PatternAction<TransactionScriptGraph> {
 		return {
 			execute: async (graph) => {
-				await graph.client.getItem(id);
+				await graph.readClient.getItem(id);
 			},
 		};
 	},

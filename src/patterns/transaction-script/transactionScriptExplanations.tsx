@@ -13,8 +13,12 @@ import {
 } from "./types.ts";
 
 const catalog: ComponentCatalog = {
-	[transactionScriptComponentIds.client]: {
-		name: "TransactionScriptClient",
+	[transactionScriptComponentIds.updateClient]: {
+		name: "UpdateItemClient",
+		className: patternsStyles.transactionClient,
+	},
+	[transactionScriptComponentIds.readClient]: {
+		name: "ReadItemClient",
 		className: patternsStyles.transactionClient,
 	},
 	[transactionScriptComponentIds.updateController]: {

@@ -24,28 +24,6 @@
 	letter-spacing: 1px;
 }
 
-.section {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	padding: 6px;
-	border: 1px solid rgba(var(--transactionClient-color-rgb), 0.3);
-}
-
-.sectionLabel {
-	font-size: 8px;
-	color: var(--transactionClient-color);
-	text-transform: uppercase;
-	letter-spacing: 0.5px;
-	margin-bottom: 2px;
-}
-
-.selectors {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-}
-
 .selectLabel {
 	display: flex;
 	align-items: center;
@@ -96,13 +74,6 @@
 .select:disabled {
 	cursor: not-allowed;
 	opacity: 0.45;
-}
-
-.actions {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	margin-top: 4px;
 }
 
 .result {

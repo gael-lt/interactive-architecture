@@ -11,9 +11,9 @@ export const transactionScriptPatternIntro: ReactNode = (
 				<span className={patternsStyles.controller}>Transaction Script</span>{" "}
 				pattern organizes business logic into a series of procedural scripts,
 				each handling a single use case from start to finish. Unlike the Bus
-				patterns, there is no intermediary: the{" "}
+				patterns, there is no intermediary: each{" "}
 				<span className={patternsStyles.transactionClient}>client</span> calls
-				the <span className={patternsStyles.controller}>controllers</span>{" "}
+				its <span className={patternsStyles.controller}>controller</span>{" "}
 				directly.
 			</p>
 			<p className={styles.body}>

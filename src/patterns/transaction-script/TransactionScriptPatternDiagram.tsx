@@ -1,4 +1,5 @@
 import type { Color } from "../../domain/shared/Color.ts";
+import type { ItemId } from "../../domain/shared/ItemId.ts";
 import type { Shape } from "../../domain/shared/Shape.ts";
 import type { TransactionScriptFact } from "../../domain/transaction-script/types.ts";
 import {
@@ -11,8 +12,8 @@ import {
 	transactionScriptActions,
 	transactionScriptDefinition,
 } from "./index.ts";
+import { ReadItemClientNode } from "./ReadItemClientNode.tsx";
 import { ReadItemControllerNode } from "./ReadItemControllerNode.tsx";
-import { TransactionScriptClientNode } from "./TransactionScriptClientNode.tsx";
 import { transactionScriptPatternIntro } from "./TransactionScriptPatternIntro.tsx";
 import {
 	type TransactionScriptEvent,
@@ -21,10 +22,12 @@ import {
 	type TransactionScriptSnapshot,
 	transactionScriptComponentIds,
 } from "./types.ts";
+import { UpdateItemClientNode } from "./UpdateItemClientNode.tsx";
 import { UpdateItemControllerNode } from "./UpdateItemControllerNode.tsx";
 
 const nodeTypes = {
-	TransactionScriptClient: TransactionScriptClientNode,
+	UpdateItemClient: UpdateItemClientNode,
+	ReadItemClient: ReadItemClientNode,
 	UpdateItemController: UpdateItemControllerNode,
 	ReadItemController: ReadItemControllerNode,
 	Database: DatabaseNode,
@@ -42,21 +45,27 @@ const config: PatternConfig<
 	intro: transactionScriptPatternIntro,
 	getExplanation: getTransactionScriptExplanation,
 	getNodeData(componentId, { canStartAction, sceneState, startAction }) {
-		if (componentId === transactionScriptComponentIds.database) {
-			return { items: sceneState.items };
-		}
-		if (componentId !== transactionScriptComponentIds.client) {
-			return {};
-		}
+		const disabled = !canStartAction;
 
-		return {
-			disabled: !canStartAction,
-			lastResult: sceneState.lastResult,
-			onUpdate: (id: string, shape: Shape, color: Color) =>
-				startAction(transactionScriptActions.updateItem(id, shape, color)),
-			onRead: (id: string) =>
-				startAction(transactionScriptActions.readItem(id)),
-		};
+		switch (componentId) {
+			case transactionScriptComponentIds.updateClient:
+				return {
+					disabled,
+					onUpdate: (id: ItemId, shape: Shape, color: Color) =>
+						startAction(transactionScriptActions.updateItem(id, shape, color)),
+				};
+			case transactionScriptComponentIds.readClient:
+				return {
+					disabled,
+					lastResult: sceneState.lastResult,
+					onRead: (id: ItemId) =>
+						startAction(transactionScriptActions.readItem(id)),
+				};
+			case transactionScriptComponentIds.database:
+				return { items: sceneState.items };
+			default:
+				return {};
+		}
 	},
 };
 

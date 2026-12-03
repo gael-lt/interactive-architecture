@@ -36,7 +36,7 @@ function getSubjectIds(fact: TransactionScriptFact): readonly string[] {
 	switch (fact.kind) {
 		case "UpdateRequested":
 			return [
-				transactionScriptComponentIds.client,
+				transactionScriptComponentIds.updateClient,
 				transactionScriptComponentIds.updateController,
 			];
 		case "UpdateStarted":
@@ -55,14 +55,15 @@ function getSubjectIds(fact: TransactionScriptFact): readonly string[] {
 		case "UpdateReturned":
 			return [
 				transactionScriptComponentIds.updateController,
-				transactionScriptComponentIds.client,
+				transactionScriptComponentIds.updateClient,
 			];
 		case "UpdateCompleted":
+			return [transactionScriptComponentIds.updateClient];
 		case "ReadCompleted":
-			return [transactionScriptComponentIds.client];
+			return [transactionScriptComponentIds.readClient];
 		case "ReadRequested":
 			return [
-				transactionScriptComponentIds.client,
+				transactionScriptComponentIds.readClient,
 				transactionScriptComponentIds.readController,
 			];
 		case "ReadStarted":
@@ -81,7 +82,7 @@ function getSubjectIds(fact: TransactionScriptFact): readonly string[] {
 		case "ReadReturned":
 			return [
 				transactionScriptComponentIds.readController,
-				transactionScriptComponentIds.client,
+				transactionScriptComponentIds.readClient,
 			];
 	}
 }
