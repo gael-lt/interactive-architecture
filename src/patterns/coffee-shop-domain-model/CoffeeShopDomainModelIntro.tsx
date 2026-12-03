@@ -30,6 +30,10 @@ export const coffeeShopDomainModelIntro: ReactNode = (
 			<span className={patternsStyles.database}>database</span>.
 		</p>
 		<p className={styles.body}>
+			<strong>Benefit:</strong> each rule is written once, in the order, and no
+			controller that changes an order through it can forget the check.
+		</p>
+		<p className={styles.body}>
 			<strong>Cost:</strong> one more component, and every controller that
 			changes an order repeats the mapping between rows and orders.
 		</p>

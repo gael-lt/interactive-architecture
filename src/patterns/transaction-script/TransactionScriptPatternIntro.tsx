@@ -30,6 +30,14 @@ export const transactionScriptPatternIntro: ReactNode = (
 				always visible in the table beside the cylinder. Watch how it changes as
 				you step through the update flow.
 			</p>
+			<p className={styles.body}>
+				<strong>Benefit:</strong> few components and direct calls. You can read
+				a whole use case in one place.
+			</p>
+			<p className={styles.body}>
+				<strong>Cost:</strong> when several scripts need the same rule, each one
+				repeats it.
+			</p>
 			<p className={styles.hint}>
 				Use the selectors and buttons to step through a transaction.
 			</p>

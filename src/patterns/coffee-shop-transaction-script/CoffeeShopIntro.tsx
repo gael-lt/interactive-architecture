@@ -20,9 +20,12 @@ export const coffeeShopIntro: ReactNode = (
 			controllers. The order lifecycle is spread across three scripts.
 		</p>
 		<p className={styles.body}>
-			<strong>Cost:</strong> few components and direct calls, but every new rule
-			must be repeated in each script that needs it. For many systems, that is
-			the right trade-off.
+			<strong>Benefit:</strong> few components and direct calls. You can read a
+			whole use case in one place.
+		</p>
+		<p className={styles.body}>
+			<strong>Cost:</strong> every new rule must be repeated in each script that
+			needs it. For many systems, that is the right trade-off.
 		</p>
 		<p className={styles.hint}>Try picking up order-1 before it is ready.</p>
 	</div>

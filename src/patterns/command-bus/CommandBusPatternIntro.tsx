@@ -24,6 +24,14 @@ export const commandBusPatternIntro: ReactNode = (
 				<span className={patternsStyles.commandBus}>bus</span> owns the wiring
 				in between.
 			</p>
+			<p className={styles.body}>
+				<strong>Benefit:</strong> you can replace a handler without touching the
+				client that sends the command.
+			</p>
+			<p className={styles.body}>
+				<strong>Cost:</strong> every new action needs a command and a handler,
+				and the client's code no longer shows which handler runs.
+			</p>
 			<p className={styles.hint}>
 				Click a button on the diagram to step through a dispatch.
 			</p>

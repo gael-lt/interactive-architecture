@@ -24,6 +24,14 @@ export const eventPatternIntro: ReactNode = (
 				<span className={patternsStyles.eventBus}>bus</span> owns the wiring in
 				between.
 			</p>
+			<p className={styles.body}>
+				<strong>Benefit:</strong> you can add a new reaction to an event without
+				touching the publisher.
+			</p>
+			<p className={styles.body}>
+				<strong>Cost:</strong> the publisher's code no longer shows what happens
+				next. You have to look up who subscribed.
+			</p>
 			<p className={styles.hint}>
 				Click a button on the diagram to step through a broadcast.
 			</p>

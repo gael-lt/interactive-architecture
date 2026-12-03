@@ -16,6 +16,10 @@ export const domainModelPatternIntro: ReactNode = (
 			different ways, and both go through the same check.
 		</p>
 		<p className={styles.body}>
+			<strong>Benefit:</strong> the rule is written once, and a new client that
+			changes the item gets it for free.
+		</p>
+		<p className={styles.body}>
 			<strong>Cost:</strong> the item is no longer plain data, so something has
 			to convert it when it is stored.
 		</p>

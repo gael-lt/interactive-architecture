@@ -173,6 +173,7 @@ Each pattern has a standalone page in the Patterns track:
 - **Stage diff.** New components are highlighted, replaced components fade out, unchanged components stay neutral.
 - **Failure paths.** Each stage offers at least one rejected action, so learners see where errors surface as layers are added.
 - **Source panel.** The source of the component active at the current event is shown next to the diagram.
+- **Benefit line.** Each stage states what its solution does well.
 - **Cost line.** Each stage states what it adds: components, indirection hops, consistency trade-offs.
 - **Explanations in sync.** Each semantic event carries an explanation tied to the component it happens on. Components follow the information out and back, as described in the [explanation strategy](explanation-strategy.md).
 

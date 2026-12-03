@@ -27,6 +27,14 @@ export const queryBusPatternIntro: ReactNode = (
 				producers stay decoupled from consumers while still receiving the
 				information they need.
 			</p>
+			<p className={styles.body}>
+				<strong>Benefit:</strong> you can change where an answer comes from
+				without touching the client that asks.
+			</p>
+			<p className={styles.body}>
+				<strong>Cost:</strong> every new question needs a query and a handler,
+				even for a simple read.
+			</p>
 			<p className={styles.hint}>
 				Click a button on the diagram to step through a query dispatch.
 			</p>
