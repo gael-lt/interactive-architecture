@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	findPatternByPath,
 	findPatternsByTrack,
+	findSamePatternInTrack,
 	patternRegistry,
 } from "../patterns/registry.ts";
 
@@ -38,5 +39,15 @@ describe("pattern registry routing", () => {
 	it("resolves navigation titles from the same registry", () => {
 		expect(findPatternByPath("/event-bus")?.title).toBe("Event Bus");
 		expect(findPatternByPath("/unknown")).toBeUndefined();
+	});
+
+	it("pairs every journey stage with its standalone pattern", () => {
+		const pairedPaths = findPatternsByTrack("journey").map(
+			(stage) => findSamePatternInTrack(stage, "patterns")?.path,
+		);
+
+		expect(pairedPaths).toEqual(
+			findPatternsByTrack("patterns").map((pattern) => pattern.path),
+		);
 	});
 });

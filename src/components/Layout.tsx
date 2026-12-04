@@ -1,7 +1,9 @@
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import {
 	findPatternByPath,
 	findPatternsByTrack,
+	findSamePatternInTrack,
+	type PatternRegistryEntry,
 	type PatternTrack,
 } from "../patterns/registry.ts";
 import styles from "./Layout.module.css";
@@ -16,6 +18,20 @@ const tracks: readonly Track[] = [
 	{ id: "journey", label: "Journey" },
 	{ id: "patterns", label: "Patterns" },
 ];
+
+const DEFAULT_TRACK: PatternTrack = "journey";
+
+function getTrackPath(
+	track: PatternTrack,
+	currentPattern: PatternRegistryEntry | undefined,
+): string {
+	const [firstPattern] = findPatternsByTrack(track);
+	if (!currentPattern) {
+		return firstPattern.path;
+	}
+	const samePattern = findSamePatternInTrack(currentPattern, track);
+	return (samePattern ?? firstPattern).path;
+}
 
 function getPageTitle(pathname: string): string {
 	return findPatternByPath(pathname)?.title ?? "Interactive Architecture";
@@ -34,33 +50,66 @@ export function LogoMark() {
 	);
 }
 
-function TrackNavigation({
-	track,
-	currentPath,
+function TrackSwitch({
+	currentTrack,
+	currentPattern,
 }: {
-	readonly track: Track;
-	readonly currentPath: string;
+	readonly currentTrack: PatternTrack;
+	readonly currentPattern: PatternRegistryEntry | undefined;
 }) {
-	const headingId = `${track.id}-track`;
+	return (
+		<div className={styles.trackSwitch}>
+			{tracks.map(({ id, label }) => (
+				<Link
+					key={id}
+					to={getTrackPath(id, currentPattern)}
+					className={styles.track}
+					aria-current={id === currentTrack ? "true" : undefined}
+				>
+					{label}
+				</Link>
+			))}
+		</div>
+	);
+}
+
+function PatternList({ track }: { readonly track: PatternTrack }) {
+	return (
+		<ul className={styles.navList}>
+			{findPatternsByTrack(track).map(({ path, label }) => (
+				<li key={path}>
+					<NavLink to={path} end className={styles.navItem}>
+						<span className={styles.navLabel}>{label}</span>
+					</NavLink>
+				</li>
+			))}
+		</ul>
+	);
+}
+
+function Sidebar({ currentPath }: { readonly currentPath: string }) {
+	const currentPattern = findPatternByPath(currentPath);
+	const currentTrack = currentPattern?.track ?? DEFAULT_TRACK;
 
 	return (
-		<section aria-labelledby={headingId}>
-			<h2 id={headingId} className={styles.trackLabel}>
-				{track.label}
-			</h2>
-			<ul className={styles.navList}>
-				{findPatternsByTrack(track.id).map((pattern) => (
-					<li key={pattern.path}>
-						<Link
-							to={pattern.path}
-							className={`${styles.navItem} ${currentPath === pattern.path ? styles.active : ""}`}
-						>
-							<span className={styles.navLabel}>{pattern.label}</span>
-						</Link>
-					</li>
-				))}
-			</ul>
-		</section>
+		<nav className={styles.sidebar} aria-label="Main">
+			<Link
+				to="/"
+				className={styles.home}
+				aria-label="Interactive Architecture, home"
+			>
+				<LogoMark />
+				<span className={styles.projectName}>
+					<span>Interactive</span>
+					<span>Architecture</span>
+				</span>
+			</Link>
+			<TrackSwitch
+				currentTrack={currentTrack}
+				currentPattern={currentPattern}
+			/>
+			<PatternList track={currentTrack} />
+		</nav>
 	);
 }
 
@@ -70,24 +119,7 @@ export function Layout() {
 
 	return (
 		<div className={styles.layoutContainer}>
-			<nav className={styles.sidebar}>
-				<Link to="/" className={styles.logoMark} aria-label="Home">
-					<LogoMark />
-				</Link>
-				<div className={styles.tracks}>
-					{tracks.map((track) => (
-						<TrackNavigation
-							key={track.id}
-							track={track}
-							currentPath={location.pathname}
-						/>
-					))}
-				</div>
-				<div className={styles.projectName}>
-					<span>Interactive</span>
-					<span>Architecture</span>
-				</div>
-			</nav>
+			<Sidebar currentPath={location.pathname} />
 
 			<div className={styles.mainContent}>
 				<header className={styles.header}>

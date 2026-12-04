@@ -226,3 +226,17 @@ export function findPatternByPath(
 ): PatternRegistryEntry | undefined {
 	return patternRegistry.find((pattern) => pattern.path === pathname);
 }
+
+function getPatternSlug(pattern: PatternRegistryEntry): string | undefined {
+	return pattern.path.split("/").at(-1);
+}
+
+export function findSamePatternInTrack(
+	pattern: PatternRegistryEntry,
+	track: PatternTrack,
+): PatternRegistryEntry | undefined {
+	const slug = getPatternSlug(pattern);
+	return findPatternsByTrack(track).find(
+		(candidate) => getPatternSlug(candidate) === slug,
+	);
+}
