@@ -7,10 +7,7 @@ import {
 	useNodesState,
 	useReactFlow,
 } from "@xyflow/react";
-import ELK, {
-	type ElkExtendedEdge,
-	type ElkNode,
-} from "elkjs/lib/elk.bundled.js";
+import type { ElkExtendedEdge, ElkNode } from "elkjs/lib/elk.bundled.js";
 import { useEffect, useLayoutEffect, useState } from "react";
 import type { PatternComponentSize } from "../patterns/types.ts";
 import {
@@ -26,8 +23,6 @@ export type ComponentSizes = ReadonlyMap<
 	PatternComponentSize | undefined
 >;
 
-const elk = new ELK();
-
 const ELK_OPTIONS = {
 	"elk.algorithm": "layered",
 	"elk.direction": "RIGHT",
@@ -40,6 +35,11 @@ const ELK_OPTIONS = {
 
 const DEFAULT_WIDTH = 180;
 const DEFAULT_HEIGHT = 80;
+
+async function loadElk() {
+	const { default: ELK } = await import("elkjs/lib/elk.bundled.js");
+	return new ELK();
+}
 
 export async function layoutWithElk<N extends Node>(
 	nodes: N[],
@@ -71,6 +71,7 @@ export async function layoutWithElk<N extends Node>(
 			targets: [findAnchorId(edge.target)],
 		}));
 
+	const elk = await loadElk();
 	const layoutResult = await elk.layout({
 		id: "root",
 		layoutOptions: ELK_OPTIONS,
