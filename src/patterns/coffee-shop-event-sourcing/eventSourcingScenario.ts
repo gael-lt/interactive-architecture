@@ -15,7 +15,7 @@ import { seedOrders } from "../coffee-shop-transaction-script/coffeeShopScenario
 import { coffeeShopComponentIds } from "../coffee-shop-transaction-script/types.ts";
 import type { EventSourcingGraph, EventSourcingSnapshot } from "./types.ts";
 
-const DATABASE_SIZE = { width: 500, height: 294 };
+const DATABASE_SIZE = { width: 676, height: 294 };
 
 const lifecycle: readonly OrderStatus[] = [
 	"placed",

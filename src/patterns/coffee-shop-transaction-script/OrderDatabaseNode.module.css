@@ -94,8 +94,3 @@
 .table + .table {
 	margin-top: 6px;
 }
-
-.eventTable td:last-child {
-	max-width: 264px;
-	white-space: normal;
-}

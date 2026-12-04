@@ -49,7 +49,7 @@ export function OrderDatabaseNode({ data }: NodeProps<OrderDatabaseNodeType>) {
 				{data.events ? (
 					<EventTable
 						caption="Write model: events"
-						className={`${styles.table} ${styles.eventTable}`}
+						className={styles.table}
 						events={data.events}
 					/>
 				) : (
