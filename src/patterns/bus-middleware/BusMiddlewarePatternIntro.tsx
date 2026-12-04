@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 import { busMiddlewareVocabulary } from "./busMiddlewareExplanations.tsx";
@@ -9,12 +11,15 @@ export const busMiddlewarePatternIntro: ReactNode = (
 	<div className={styles.intro}>
 		<h2 className={styles.heading}>About Bus Middleware</h2>
 		<IntroText vocabulary={busMiddlewareVocabulary}>
-			Some work is the same for every command, such as logging. A middleware
-			does that work once, around every handler.
+			A middleware is a step that every command goes through on the way to its
+			handler. It can act before the handler and after it.
 		</IntroText>
+		<PatternImprovement
+			vocabulary={busMiddlewareVocabulary}
+			improvement={patternImprovements.busMiddleware}
+		/>
 		<IntroText vocabulary={busMiddlewareVocabulary}>
-			The bus sends each command through its middleware before it looks for the
-			handler. A middleware can act before the handler and after it.
+			Here a middleware logs each command. The handlers do not know about it.
 		</IntroText>
 		<p className={styles.hint}>
 			Click a button on the diagram. See when the command is logged.

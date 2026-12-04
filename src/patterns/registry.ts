@@ -13,6 +13,7 @@ import { CommandBusPatternDiagram } from "./command-bus/CommandBusPatternDiagram
 import { DomainModelPatternDiagram } from "./domain-model/DomainModelPatternDiagram.tsx";
 import { EventBusPatternDiagram } from "./event-bus/EventBusPatternDiagram.tsx";
 import { EventSourcingPatternDiagram } from "./event-sourcing/EventSourcingPatternDiagram.tsx";
+import { patternImprovements } from "./patternImprovements.ts";
 import { ProjectionPatternDiagram } from "./projection/ProjectionPatternDiagram.tsx";
 import { QueryBusPatternDiagram } from "./query-bus/QueryBusPatternDiagram.tsx";
 import { RepositoryPatternDiagram } from "./repository/RepositoryPatternDiagram.tsx";
@@ -44,6 +45,7 @@ export interface PatternRegistryEntry {
 	readonly path: string;
 	readonly label: string;
 	readonly title: string;
+	readonly summary: string;
 	readonly scene: ComponentType;
 }
 
@@ -54,6 +56,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/journey/transaction-script",
 		label: "0. Transaction Script",
 		title: "Coffee Shop: Transaction Script",
+		summary: patternImprovements.transactionScript,
 		scene: CoffeeShopDiagram,
 	},
 	{
@@ -62,6 +65,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/journey/domain-model",
 		label: "1. Domain Model",
 		title: "Coffee Shop: Domain Model",
+		summary: patternImprovements.domainModel,
 		scene: CoffeeShopDomainModelDiagram,
 	},
 	{
@@ -70,6 +74,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/journey/repository",
 		label: "2. Repository",
 		title: "Coffee Shop: Repository",
+		summary: patternImprovements.repository,
 		scene: CoffeeShopRepositoryDiagram,
 	},
 	{
@@ -78,6 +83,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/journey/command-bus",
 		label: "3. Command Bus",
 		title: "Coffee Shop: Command Bus",
+		summary: patternImprovements.commandBus,
 		scene: CoffeeShopCommandBusDiagram,
 	},
 	{
@@ -86,6 +92,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/journey/bus-middleware",
 		label: "4. Bus Middleware",
 		title: "Coffee Shop: Bus Middleware",
+		summary: patternImprovements.busMiddleware,
 		scene: CoffeeShopBusMiddlewareDiagram,
 	},
 	{
@@ -94,6 +101,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/journey/query-bus",
 		label: "5. Query Bus",
 		title: "Coffee Shop: Query Bus",
+		summary: patternImprovements.queryBus,
 		scene: CoffeeShopQueryBusDiagram,
 	},
 	{
@@ -102,6 +110,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/journey/event-bus",
 		label: "6. Event Bus",
 		title: "Coffee Shop: Event Bus",
+		summary: patternImprovements.eventBus,
 		scene: CoffeeShopEventBusDiagram,
 	},
 	{
@@ -110,6 +119,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/journey/projection",
 		label: "7. Projection and CQRS",
 		title: "Coffee Shop: Projection and CQRS",
+		summary: patternImprovements.projection,
 		scene: CoffeeShopProjectionDiagram,
 	},
 	{
@@ -118,6 +128,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/journey/event-sourcing",
 		label: "8. Event Sourcing",
 		title: "Coffee Shop: Event Sourcing",
+		summary: patternImprovements.eventSourcing,
 		scene: CoffeeShopEventSourcingDiagram,
 	},
 	{
@@ -126,6 +137,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/transaction-script",
 		label: "Transaction Script",
 		title: "Transaction Script",
+		summary: "One procedure handles one request.",
 		scene: TransactionScriptPatternDiagram,
 	},
 	{
@@ -134,6 +146,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/domain-model",
 		label: "Domain Model",
 		title: "Domain Model",
+		summary: "Objects protect their own business rules.",
 		scene: DomainModelPatternDiagram,
 	},
 	{
@@ -142,6 +155,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/repository",
 		label: "Repository",
 		title: "Repository",
+		summary: "Stored objects look like a simple collection.",
 		scene: RepositoryPatternDiagram,
 	},
 	{
@@ -150,6 +164,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/command-bus",
 		label: "Command Bus",
 		title: "Command Bus",
+		summary: "Each command goes to exactly one handler.",
 		scene: CommandBusPatternDiagram,
 	},
 	{
@@ -158,6 +173,8 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/bus-middleware",
 		label: "Bus Middleware",
 		title: "Bus Middleware",
+		summary:
+			"Every command goes through shared steps, before and after its handler.",
 		scene: BusMiddlewarePatternDiagram,
 	},
 	{
@@ -166,6 +183,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/query-bus",
 		label: "Query Bus",
 		title: "Query Bus",
+		summary: "Each question gets one answer, through the bus.",
 		scene: QueryBusPatternDiagram,
 	},
 	{
@@ -174,6 +192,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/event-bus",
 		label: "Event Bus",
 		title: "Event Bus",
+		summary: "Each event goes to every subscriber that wants it.",
 		scene: EventBusPatternDiagram,
 	},
 	{
@@ -182,6 +201,7 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/projection",
 		label: "Read Model Projection",
 		title: "Read Model Projection",
+		summary: "Events keep a table ready to read.",
 		scene: ProjectionPatternDiagram,
 	},
 	{
@@ -190,11 +210,16 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		path: "/event-sourcing",
 		label: "Event Sourcing",
 		title: "Event Sourcing",
+		summary: "The current state is rebuilt from stored events.",
 		scene: EventSourcingPatternDiagram,
 	},
 ];
 
-export const defaultPatternPath = "/command-bus";
+export function findPatternsByTrack(
+	track: PatternTrack,
+): readonly PatternRegistryEntry[] {
+	return patternRegistry.filter((pattern) => pattern.track === track);
+}
 
 export function findPatternByPath(
 	pathname: string,

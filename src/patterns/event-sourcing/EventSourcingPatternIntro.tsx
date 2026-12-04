@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 import { eventSourcingVocabulary } from "./eventSourcingExplanations.tsx";
@@ -9,9 +11,13 @@ export const eventSourcingPatternIntro: ReactNode = (
 	<div className={styles.intro}>
 		<h2 className={styles.heading}>About Event Sourcing</h2>
 		<IntroText vocabulary={eventSourcingVocabulary}>
-			Every change is stored as an event, and the current state is not stored at
-			all. To get an item, ItemRepository replays its events.
+			Event Sourcing stores every change as an event, and does not store the
+			current state. To get the current state, you replay the events.
 		</IntroText>
+		<PatternImprovement
+			vocabulary={eventSourcingVocabulary}
+			improvement={patternImprovements.eventSourcing}
+		/>
 		<IntroText vocabulary={eventSourcingVocabulary}>
 			A bank account works the same way: the balance is the result of every
 			payment, and a mistake is corrected with a new payment, not by erasing the

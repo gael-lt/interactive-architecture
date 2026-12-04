@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 import { coffeeShopVocabulary } from "./coffeeShopExplanations.tsx";
@@ -17,6 +19,10 @@ export const coffeeShopIntro: ReactNode = (
 			</Link>{" "}
 			on its own.
 		</IntroText>
+		<PatternImprovement
+			vocabulary={coffeeShopVocabulary}
+			improvement={patternImprovements.transactionScript}
+		/>
 		<IntroText vocabulary={coffeeShopVocabulary}>
 			Compare the status checks in StartPreparingController,
 			MarkReadyController, and PickUpController. The order lifecycle is spread

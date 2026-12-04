@@ -12,6 +12,7 @@ The application separates **what the domain did** from **how the user explores i
 | `src/simulation/`    | Generic semantic-event, timeline, recording, and playback types. No pattern-specific rendering logic.                   |
 | `src/patterns/`      | Scenario wiring, actions, fact adapters, snapshots, pure scene projections, explanations, and pattern-specific nodes.   |
 | `src/components/`    | Application shell, shared UI, and `PlaybackSession`, which coordinates recording with playback.                         |
+| `src/landing/`       | Landing page, including the event storming of the coffee shop.                                                          |
 | `src/visualization/` | Generic React Flow renderer, ELK layout, tooltip, and diagram styling.                                                  |
 
 `ObservedComponent` in `src/domain/shared/ObservedComponent.ts` supplies the observation boundary. Its protected `emit` method reports a `DomainFact`; domain components do not need to know about timelines or React.
@@ -58,6 +59,6 @@ The other pattern modules follow the same structure.
 
 ## Registry and routing
 
-`src/patterns/registry.ts` is the single catalog of patterns. Each entry defines an `id`, sidebar `track` (`journey` or `patterns`), URL `path`, sidebar `label`, page `title`, and scene component.
+`src/patterns/registry.ts` is the single catalog of patterns. Each entry defines an `id`, sidebar `track` (`journey` or `patterns`), URL `path`, sidebar `label`, page `title`, landing page `summary`, and scene component.
 
-`App.tsx` creates routes from `patternRegistry`; `Layout.tsx` uses the same entries for navigation and titles. `/` and unknown paths redirect to `defaultPatternPath`, currently `/command-bus`. Adding a registry entry therefore wires both routing and navigation without separate route or sidebar lists.
+`App.tsx` creates routes from `patternRegistry`; `Layout.tsx` uses the same entries for navigation and titles. `/` shows the landing page, and unknown paths redirect to it. The landing page lists every entry with its `summary`. Adding a registry entry therefore wires both routing and navigation without separate route or sidebar lists.

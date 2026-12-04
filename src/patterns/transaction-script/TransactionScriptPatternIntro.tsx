@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 import { transactionScriptVocabulary } from "./transactionScriptExplanations.tsx";
@@ -15,6 +17,10 @@ export const transactionScriptPatternIntro: ReactNode = (
 				finish. Unlike the Bus patterns, there is no intermediary: each client
 				calls its controller directly.
 			</IntroText>
+			<PatternImprovement
+				vocabulary={transactionScriptVocabulary}
+				improvement={patternImprovements.transactionScript}
+			/>
 			<IntroText vocabulary={transactionScriptVocabulary}>
 				Each use case gets its own script. The UpdateItemController handles
 				updates end-to-end: validation, persistence through the Database, and

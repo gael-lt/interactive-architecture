@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 import { eventBusVocabulary } from "./eventBusExplanations.tsx";
@@ -15,11 +17,10 @@ export const eventPatternIntro: ReactNode = (
 				them to every subscriber that has registered interest in that event
 				type.
 			</IntroText>
-			<IntroText vocabulary={eventBusVocabulary}>
-				Producers stay decoupled from consumers: the publisher only knows how to
-				emit events, the subscribers only know how to react to them, and the bus
-				owns the wiring in between.
-			</IntroText>
+			<PatternImprovement
+				vocabulary={eventBusVocabulary}
+				improvement={patternImprovements.eventBus}
+			/>
 			<p className={styles.hint}>
 				Click a button on the diagram to step through a broadcast.
 			</p>

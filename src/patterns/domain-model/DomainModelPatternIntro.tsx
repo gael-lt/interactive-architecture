@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 import { domainModelVocabulary } from "./domainModelExplanations.tsx";
@@ -9,12 +11,18 @@ export const domainModelPatternIntro: ReactNode = (
 	<div className={styles.intro}>
 		<h2 className={styles.heading}>About the Domain Model</h2>
 		<IntroText vocabulary={domainModelVocabulary}>
-			A Domain Model puts business rules next to the data they protect. The Item
-			here is an aggregate: the only way to change it is to ask it.
+			A Domain Model describes a business with objects that hold both data and
+			rules. An aggregate is one of these objects: the only way to change it is
+			to ask it.
 		</IntroText>
+		<PatternImprovement
+			vocabulary={domainModelVocabulary}
+			improvement={patternImprovements.domainModel}
+		/>
 		<IntroText vocabulary={domainModelVocabulary}>
-			Its rule is that a star must be amber. Two clients change the item in
-			different ways, and both go through the same check.
+			Here the Item is an aggregate, and its rule is that a star must be amber.
+			Two clients change the item in different ways, and both go through the
+			same check.
 		</IntroText>
 		<p className={styles.hint}>
 			Try changing the shape to a star while the item is teal.

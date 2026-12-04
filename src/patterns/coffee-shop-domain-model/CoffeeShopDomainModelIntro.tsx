@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { coffeeShopVocabulary } from "../coffee-shop-transaction-script/coffeeShopExplanations.tsx";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 
@@ -21,6 +23,10 @@ export const coffeeShopDomainModelIntro: ReactNode = (
 			</Link>{" "}
 			on its own.
 		</IntroText>
+		<PatternImprovement
+			vocabulary={coffeeShopVocabulary}
+			improvement={patternImprovements.domainModel}
+		/>
 		<IntroText vocabulary={coffeeShopVocabulary}>
 			The controllers load a row, turn it into an order, ask it to act, and turn
 			it back into a row.

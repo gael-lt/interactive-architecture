@@ -1,8 +1,8 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
 import {
 	findPatternByPath,
+	findPatternsByTrack,
 	type PatternTrack,
-	patternRegistry,
 } from "../patterns/registry.ts";
 import styles from "./Layout.module.css";
 import { ThemeToggle } from "./ThemeToggle.tsx";
@@ -18,7 +18,7 @@ const tracks: readonly Track[] = [
 ];
 
 function getPageTitle(pathname: string): string {
-	return findPatternByPath(pathname)?.title ?? "Architecture Patterns";
+	return findPatternByPath(pathname)?.title ?? "Interactive Architecture";
 }
 
 export function LogoMark() {
@@ -49,18 +49,16 @@ function TrackNavigation({
 				{track.label}
 			</h2>
 			<ul className={styles.navList}>
-				{patternRegistry
-					.filter((pattern) => pattern.track === track.id)
-					.map((pattern) => (
-						<li key={pattern.path}>
-							<Link
-								to={pattern.path}
-								className={`${styles.navItem} ${currentPath === pattern.path ? styles.active : ""}`}
-							>
-								<span className={styles.navLabel}>{pattern.label}</span>
-							</Link>
-						</li>
-					))}
+				{findPatternsByTrack(track.id).map((pattern) => (
+					<li key={pattern.path}>
+						<Link
+							to={pattern.path}
+							className={`${styles.navItem} ${currentPath === pattern.path ? styles.active : ""}`}
+						>
+							<span className={styles.navLabel}>{pattern.label}</span>
+						</Link>
+					</li>
+				))}
 			</ul>
 		</section>
 	);
@@ -73,9 +71,9 @@ export function Layout() {
 	return (
 		<div className={styles.layoutContainer}>
 			<nav className={styles.sidebar}>
-				<div className={styles.logoMark}>
+				<Link to="/" className={styles.logoMark} aria-label="Home">
 					<LogoMark />
-				</div>
+				</Link>
 				<div className={styles.tracks}>
 					{tracks.map((track) => (
 						<TrackNavigation

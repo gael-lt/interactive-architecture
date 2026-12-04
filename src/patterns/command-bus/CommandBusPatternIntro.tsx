@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 import { commandBusVocabulary } from "./commandBusExplanations.tsx";
@@ -14,11 +16,10 @@ export const commandBusPatternIntro: ReactNode = (
 				Command Bus receives commands from producers and routes them to the one
 				handler that knows how to execute each kind.
 			</IntroText>
-			<IntroText vocabulary={commandBusVocabulary}>
-				Producers stay decoupled from consumers: the client only knows how to
-				build commands, the handlers only know how to execute them, and the bus
-				owns the wiring in between.
-			</IntroText>
+			<PatternImprovement
+				vocabulary={commandBusVocabulary}
+				improvement={patternImprovements.commandBus}
+			/>
 			<p className={styles.hint}>
 				Click a button on the diagram to step through a dispatch.
 			</p>

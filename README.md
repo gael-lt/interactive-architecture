@@ -10,6 +10,8 @@ Interactive Architecture is a React + TypeScript single-page application for exp
 
 An action executes the domain **once**. The emitted domain facts are adapted into semantic events on a deterministic timeline; manual playback then projects that recording into scene state without executing the action again.
 
+The landing page introduces the coffee shop with an event storming, then leads to the journey and the patterns.
+
 ## Patterns
 
 | Pattern                   | What the scenario demonstrates                                                                       |

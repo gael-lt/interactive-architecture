@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-	defaultPatternPath,
 	findPatternByPath,
+	findPatternsByTrack,
 	patternRegistry,
 } from "../patterns/registry.ts";
 
@@ -29,8 +29,10 @@ describe("pattern registry routing", () => {
 		]);
 	});
 
-	it("uses Command Bus as the default route", () => {
-		expect(defaultPatternPath).toBe("/command-bus");
+	it("starts the journey with Transaction Script", () => {
+		expect(findPatternsByTrack("journey")[0].path).toBe(
+			"/journey/transaction-script",
+		);
 	});
 
 	it("resolves navigation titles from the same registry", () => {

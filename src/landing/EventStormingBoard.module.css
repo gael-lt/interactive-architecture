@@ -1,0 +1,55 @@
+.frame {
+	width: fit-content;
+	max-width: 100%;
+	overflow-x: auto;
+	border: 1px solid var(--border);
+	background-color: var(--bg-surface);
+	background-image: radial-gradient(
+		circle,
+		var(--grid-dot) 0.6px,
+		transparent 0.6px
+	);
+	background-size: var(--grid-size) var(--grid-size);
+}
+
+.frame:focus-visible {
+	outline: 2px solid var(--accent-strong);
+	outline-offset: 2px;
+}
+
+.canvas {
+	width: 1004px;
+	height: 448px;
+	pointer-events: none;
+}
+
+.canvas :global(.react-flow) {
+	--xy-edge-stroke: var(--text);
+	--xy-edge-stroke-width: 1.5;
+	--xy-background-color: transparent;
+}
+
+.canvas :global(.react-flow__attribution) {
+	background: transparent;
+	pointer-events: auto;
+}
+
+.canvas :global(.react-flow__attribution a) {
+	color: var(--text-muted);
+}
+
+.colorKey {
+	display: grid;
+	grid-template-columns: repeat(4, auto);
+	gap: 10px 18px;
+	list-style: none;
+	font-size: 12px;
+	color: var(--text);
+}
+
+.colorKey li {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	white-space: nowrap;
+}

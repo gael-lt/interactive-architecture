@@ -38,6 +38,7 @@ A client sends a `ChangeShape` command through the command bus:
 
 Before an action starts, the details panel explains the whole pattern. Every page has the same sections: **What you gain**, **What you lose**, **Use it when**, **Avoid it when**, and **Sources**.
 
+- Say what the pattern improves in general, not only in the example. This text comes from `src/patterns/patternImprovements.ts`, which the landing page and both pages of a pattern share.
 - Explain each point in full sentences, with its reason. The panel has room for it.
 - Be honest about the losses, and say when a simpler design is enough.
 - On a journey page, talk about the coffee shop.

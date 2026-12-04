@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { queryVocabulary } from "../coffee-shop-transaction-script/coffeeShopExplanations.tsx";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 
@@ -21,6 +23,10 @@ export const coffeeShopQueryBusIntro: ReactNode = (
 			</Link>{" "}
 			on its own.
 		</IntroText>
+		<PatternImprovement
+			vocabulary={queryVocabulary}
+			improvement={patternImprovements.queryBus}
+		/>
 		<IntroText vocabulary={queryVocabulary}>
 			GetOrderController and GetPickupScreenController now send a query. The
 			query bus logs it, then GetOrderHandler or GetPickupScreenHandler reads

@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { queryVocabulary } from "../coffee-shop-transaction-script/coffeeShopExplanations.tsx";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 
@@ -17,6 +19,10 @@ export const coffeeShopProjectionIntro: ReactNode = (
 			, commands and queries shared the orders table. A change made for one side
 			affected the other. Now each side has its own model. This is called CQRS.
 		</IntroText>
+		<PatternImprovement
+			vocabulary={queryVocabulary}
+			improvement={patternImprovements.projection}
+		/>
 		<IntroText vocabulary={queryVocabulary}>
 			Commands write to the orders table. Two projections react to the events
 			and fill the order_status and pickup_screen tables, the only ones that

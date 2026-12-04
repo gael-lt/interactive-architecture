@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { coffeeShopVocabulary } from "../coffee-shop-transaction-script/coffeeShopExplanations.tsx";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 
@@ -21,6 +23,10 @@ export const coffeeShopEventBusIntro: ReactNode = (
 			</Link>{" "}
 			on its own.
 		</IntroText>
+		<PatternImprovement
+			vocabulary={coffeeShopVocabulary}
+			improvement={patternImprovements.eventBus}
+		/>
 		<IntroText vocabulary={coffeeShopVocabulary}>
 			The Order records each change as an event, such as OrderMarkedReady. The
 			handler returns it. After the commit, PublishingMiddleware sends it to the

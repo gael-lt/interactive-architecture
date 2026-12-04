@@ -97,11 +97,25 @@
 	--button-text: var(--paper);
 	--button-border: var(--ink);
 
+	--primary-action-bg: var(--ink);
+	--primary-action-text: var(--paper);
+	--primary-action-hover-bg: var(--accent);
+
 	--nav-active-glow: none;
 	--title-glow: none;
 
 	--spark-core: var(--accent);
 	--spark-glow-rgb: var(--accent-rgb);
+
+	--sticky-ink: #212033;
+	--sticky-event: #f9a44a;
+	--sticky-command: #86bdf0;
+	--sticky-person: #ffe04d;
+	--sticky-aggregate: #fff1a6;
+	--sticky-policy: #cba6e6;
+	--sticky-read-model: #9fd884;
+	--sticky-external-system: #f8b0cb;
+	--sticky-shadow: 0 2px 4px rgba(33, 32, 51, 0.2);
 
 	--duration-theme-switch: 220ms;
 
@@ -213,6 +227,10 @@
 	--button-bg: #12051f;
 	--button-text: var(--accent-strong);
 	--button-border: var(--accent);
+
+	--primary-action-bg: var(--accent);
+	--primary-action-text: var(--on-accent);
+	--primary-action-hover-bg: var(--accent-strong);
 
 	--nav-active-glow: 0 0 8px var(--accent);
 	--title-glow: 0 0 6px rgba(var(--accent-rgb), 0.5);

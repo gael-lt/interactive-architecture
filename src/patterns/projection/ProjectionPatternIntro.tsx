@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 import { projectionVocabulary } from "./projectionExplanations.tsx";
@@ -13,6 +15,10 @@ export const projectionPatternIntro: ReactNode = (
 			changes are written to. A projection keeps it up to date by reacting to
 			events.
 		</IntroText>
+		<PatternImprovement
+			vocabulary={projectionVocabulary}
+			improvement={patternImprovements.projection}
+		/>
 		<IntroText vocabulary={projectionVocabulary}>
 			Here an event says that one item changed color. ItemsByColorProjection
 			uses it to keep the items grouped by color.

@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { coffeeShopVocabulary } from "../coffee-shop-transaction-script/coffeeShopExplanations.tsx";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 
@@ -17,6 +19,10 @@ export const coffeeShopEventSourcingIntro: ReactNode = (
 			, every change was published as an event, but the database kept only the
 			latest status of each order. How the order got there was lost.
 		</IntroText>
+		<PatternImprovement
+			vocabulary={coffeeShopVocabulary}
+			improvement={patternImprovements.eventSourcing}
+		/>
 		<IntroText vocabulary={coffeeShopVocabulary}>
 			Now the database keeps the events themselves. To load an order,
 			OrderRepository replays its events. To save it, OrderRepository adds the

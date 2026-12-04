@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { IntroText } from "../IntroText.tsx";
+import { PatternImprovement } from "../PatternImprovement.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternImprovements } from "../patternImprovements.ts";
 import { patternSources } from "../patternSources.ts";
 import { TradeOffs } from "../TradeOffs.tsx";
 import { queryBusVocabulary } from "./queryBusExplanations.tsx";
@@ -14,6 +16,10 @@ export const queryBusPatternIntro: ReactNode = (
 				queries from producers and routes them to the one handler that knows how
 				to answer each kind.
 			</IntroText>
+			<PatternImprovement
+				vocabulary={queryBusVocabulary}
+				improvement={patternImprovements.queryBus}
+			/>
 			<IntroText vocabulary={queryBusVocabulary}>
 				In this example, the bus has two handlers registered: one for colors and
 				one for shapes. Each query is routed to its matching handler, which
@@ -21,8 +27,7 @@ export const queryBusPatternIntro: ReactNode = (
 			</IntroText>
 			<IntroText vocabulary={queryBusVocabulary}>
 				Unlike commands and events, queries <strong>return data</strong>. The
-				bus forwards the result back to the client, so producers stay decoupled
-				from consumers while still receiving the information they need.
+				bus forwards the result back to the client.
 			</IntroText>
 			<p className={styles.hint}>
 				Click a button on the diagram to step through a query dispatch.

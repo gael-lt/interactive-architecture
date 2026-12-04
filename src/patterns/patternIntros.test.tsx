@@ -28,6 +28,12 @@ describe("pattern intros", () => {
 		expect(intros).toHaveLength(patternRegistry.length);
 	});
 
+	it.each(intros)("%s explains what the pattern improves", (_, intro) => {
+		render(<MemoryRouter>{intro}</MemoryRouter>);
+
+		expect(screen.getByText("What it improves:")).toBeInTheDocument();
+	});
+
 	it.each(intros)("%s explains its trade-offs", (_, intro) => {
 		render(<MemoryRouter>{intro}</MemoryRouter>);
 

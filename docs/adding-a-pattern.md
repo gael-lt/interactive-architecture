@@ -86,7 +86,7 @@ Use the shared `ArchitecturePatternDiagram`; do not create a second playback imp
 
 ## 8. Register the pattern
 
-Add an entry to `patternRegistry` in `src/patterns/registry.ts` and extend the entry ID union. Provide its `id`, `track`, `path`, `label`, `title`, and scene component. Routes, sidebar navigation, and page titles are generated from this registry. Change `defaultPatternPath` only if the new pattern should be the landing page.
+Add an entry to `patternRegistry` in `src/patterns/registry.ts` and extend the entry ID union. Provide its `id`, `track`, `path`, `label`, `title`, `summary`, and scene component. Routes, sidebar navigation, page titles, and the landing page lists are generated from this registry.
 
 ## 9. Exercise the contracts
 

@@ -32,6 +32,8 @@ The renderer is wrapped in `ReactFlowProvider`. React Flow supplies the interact
 
 `useElkLayout.ts` uses ELK's layered algorithm, directed right, to calculate node positions asynchronously. Nodes in the same layer keep the order in which the pattern declares them. It uses measured node dimensions when available, then the optional `size` a component declares, then fallback dimensions. A component that declares `below` is placed on a row under that component instead of getting its own layer. The diagram stays hidden until layout finishes, then React Flow fits the positioned graph into the viewport. Layout is independent of playback: moving the cursor changes node data and active styling, not the graph layout.
 
+The event storming on the landing page also uses React Flow, with fixed positions from `src/landing/eventStormingLayout.ts`. It is a static picture: it does not pan, zoom, or play back.
+
 ## Explanations and details
 
 The [explanation strategy](explanation-strategy.md) defines what each component says at each step.
