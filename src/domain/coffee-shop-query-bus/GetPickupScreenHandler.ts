@@ -20,13 +20,10 @@ export class GetPickupScreenHandler extends OrderQueryHandler<GetPickupScreen> {
 	}
 
 	public async handle(): Promise<ScriptResult> {
-		this.receive("I need to know which orders are ready");
-		this.ask(this.database, "for the ready orders");
-		const readyOrders = await this.database.findOrdersByStatus("ready");
-		this.accept("the screen only needs names, so I keep the customer names");
-		return this.reply({
-			kind: "pickup-screen",
-			customerNames: readyOrders.map((order) => order.customerName),
-		});
+		this.receive("I need the customers whose orders are ready");
+		this.ask(this.source, "for the customer names of the ready orders");
+		const customerNames = await this.source.findCustomerNamesByStatus("ready");
+		this.accept("these are the names to show, so I can return them");
+		return this.reply({ kind: "pickup-screen", customerNames });
 	}
 }

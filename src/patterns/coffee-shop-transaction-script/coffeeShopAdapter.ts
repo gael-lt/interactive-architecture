@@ -156,7 +156,7 @@ function getSubjectIds(
 		case "CollaboratorAsked":
 			return [workerId, fact.collaboratorId];
 		case "OrderRead":
-		case "OrdersFound":
+		case "CustomersFound":
 		case "OrderSaved":
 			return [
 				coffeeShopComponentIds.database,
@@ -187,6 +187,9 @@ function getSubjectIds(
 			];
 		case "PublicationCompleted":
 			return [coffeeShopComponentIds.publishingMiddleware];
+		case "ReadModelChanged":
+		case "ReadModelRead":
+			return [coffeeShopComponentIds.database, workerId];
 		case "CustomerNotified":
 			return [coffeeShopComponentIds.notifier, workerId];
 		case "ResponseReturned":

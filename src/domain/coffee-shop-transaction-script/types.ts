@@ -1,4 +1,5 @@
 import type { MiddlewareFact } from "../bus-middleware/types.ts";
+import type { ReadModelRow } from "../coffee-shop-projection/ReadModelRow.ts";
 import type { CommandBusFact } from "../command-bus/types.ts";
 import type { Event } from "../event-bus/Event.ts";
 import type { EventBusFact } from "../event-bus/types.ts";
@@ -17,6 +18,11 @@ export type ScriptResult =
 	| {
 			readonly kind: "pickup-screen";
 			readonly customerNames: readonly CustomerName[];
+	  }
+	| {
+			readonly kind: "order-status";
+			readonly orderId: OrderId;
+			readonly status: OrderStatus;
 	  }
 	| { readonly kind: "rejected"; readonly reason: string };
 
@@ -44,9 +50,9 @@ export type CoffeeShopFact =
 			readonly order: OrderRow | undefined;
 	  }
 	| {
-			readonly kind: "OrdersFound";
+			readonly kind: "CustomersFound";
 			readonly status: OrderStatus;
-			readonly orderCount: number;
+			readonly customerNames: readonly CustomerName[];
 	  }
 	| {
 			readonly kind: "DecisionMade";
@@ -72,6 +78,17 @@ export type CoffeeShopFact =
 			readonly kind: "ReactionStarted";
 			readonly event: Event;
 			readonly subscriberId: string;
+	  }
+	| {
+			readonly kind: "ReadModelChanged";
+			readonly tableName: string;
+			readonly change: string;
+			readonly rows: readonly ReadModelRow[];
+	  }
+	| {
+			readonly kind: "ReadModelRead";
+			readonly tableName: string;
+			readonly answer: string;
 	  }
 	| { readonly kind: "TransactionStarted" }
 	| { readonly kind: "TransactionCommitted" }

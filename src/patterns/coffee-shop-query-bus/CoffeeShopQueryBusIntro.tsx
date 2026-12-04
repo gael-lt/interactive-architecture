@@ -25,8 +25,8 @@ export const coffeeShopQueryBusIntro: ReactNode = (
 			the database.
 		</IntroText>
 		<IntroText vocabulary={queryVocabulary}>
-			<strong>Note:</strong> both buses still use the same database. The pickup
-			screen still loads whole orders to show only names.
+			<strong>Note:</strong> both buses still use the same orders table. Reads
+			and writes cannot be tuned or changed separately.
 		</IntroText>
 		<IntroText vocabulary={queryVocabulary}>
 			<strong>Benefit:</strong> every read is logged, and you can change where

@@ -32,11 +32,10 @@ A small coffee shop takes orders at the counter. A barista prepares them. The cu
 
 ### Language
 
-| Term          | Meaning                                                            |
-| ------------- | ------------------------------------------------------------------ |
-| Order         | A customer's request for one or more drinks.                       |
-| Barista queue | The orders waiting to be prepared or in preparation, oldest first. |
-| Pickup screen | The customer names whose orders are ready to collect.              |
+| Term          | Meaning                                               |
+| ------------- | ----------------------------------------------------- |
+| Order         | A customer's request for one or more drinks.          |
+| Pickup screen | The customer names whose orders are ready to collect. |
 
 ### Lifecycle
 
@@ -76,7 +75,7 @@ When an order becomes ready, the customer is notified.
 | ------------------------------------------------------------ | ------------------------------------------------------------------- |
 | Rules worth protecting (Domain Model)                        | The lifecycle is a state machine with several transitions to guard. |
 | A reaction outside the main flow (Event Bus)                 | Notifying the customer when an order is ready.                      |
-| Screens shaped differently from the write model (Projection) | The barista queue and the pickup screen, both from the same orders. |
+| Screens shaped differently from the write model (Projection) | An order's status and the pickup screen, both from the same orders. |
 | History that matters (Event Sourcing)                        | "What happened to order 42?" and preparation times.                 |
 
 ## The journey
@@ -90,12 +89,12 @@ When an order becomes ready, the customer is notified.
 | 4     | Bus Middleware      | Middleware            | Logging and transaction handling are copied into every handler.                                |
 | 5     | Query Bus           | Query Bus             | Reads skip the pipeline that writes now go through.                                            |
 | 6     | Event Bus           | Domain events         | Notifying the customer is hard-wired into the `MarkReady` handler.                             |
-| 7     | Projection and CQRS | Read model projection | The pickup screen filters the write model on every read, and its shape is dictated by it.      |
+| 7     | Projection and CQRS | Read model projection | Reads and writes share one model, so neither can be tuned, scaled, or changed on its own.      |
 | 8     | Event Sourcing      | Event store           | The system already publishes every change, yet stores only the latest state and loses history. |
 
 ### Stage 0 — Transaction Script
 
-One controller per use case. `MarkReadyController` loads the order row, checks the status, updates the row, and notifies the customer, all inline. `GetPickupScreen` asks the database for the ready orders and keeps the customer names.
+One controller per use case. `MarkReadyController` loads the order row, checks the status, updates the row, and notifies the customer, all inline. `GetPickupScreen` selects the customer names of the ready orders.
 
 Key moment: the same status check appears in several controllers, side by side.
 
@@ -137,12 +136,12 @@ Key moment: the `MarkReady` handler no longer knows a notification exists. Addin
 
 ### Stage 7 — Projection and CQRS
 
-Subscribers maintain dedicated read models: the pickup screen and the barista queue. Query handlers read only from them. Writes and reads now use separate models: this is CQRS.
+Projections subscribe to the events and fill two read model tables in the same database: the status of each order and the pickup screen. Query handlers read only from them. Writes and reads now use separate models: this is CQRS.
 
 Key moments:
 
-- One stream of events feeds two differently shaped screens.
-- Eventual consistency: right after `MarkReady`, stepping one event at a time lets the learner query the pickup screen before its projection updates, and see a stale result.
+- One stream of events feeds two read models, and the command side knows neither.
+- Eventual consistency: projections run after the commit. Stepping through `MarkReady` shows the orders table change first, then each read model catch up.
 
 ### Stage 8 — Event Sourcing
 

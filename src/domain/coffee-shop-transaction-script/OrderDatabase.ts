@@ -1,5 +1,6 @@
 import { ObservedComponent } from "../shared/ObservedComponent.ts";
 import {
+	type CustomerName,
 	cloneOrder,
 	type OrderId,
 	type OrderRow,
@@ -29,12 +30,14 @@ export class OrderDatabase extends ObservedComponent<CoffeeShopFact> {
 		return Promise.resolve(order);
 	}
 
-	public findOrdersByStatus(status: OrderStatus): Promise<readonly OrderRow[]> {
-		const orders = this.captureOrders().filter(
-			(order) => order.status === status,
-		);
-		this.emit({ kind: "OrdersFound", status, orderCount: orders.length });
-		return Promise.resolve(orders);
+	public findCustomerNamesByStatus(
+		status: OrderStatus,
+	): Promise<readonly CustomerName[]> {
+		const customerNames = this.captureOrders()
+			.filter((order) => order.status === status)
+			.map((order) => order.customerName);
+		this.emit({ kind: "CustomersFound", status, customerNames });
+		return Promise.resolve(customerNames);
 	}
 
 	public saveOrder(order: OrderRow): Promise<void> {

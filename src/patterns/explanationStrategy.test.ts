@@ -9,6 +9,7 @@ import { coffeeShopBusMiddlewareDefinition } from "./coffee-shop-bus-middleware/
 import { coffeeShopCommandBusDefinition } from "./coffee-shop-command-bus/index.ts";
 import { coffeeShopDomainModelDefinition } from "./coffee-shop-domain-model/index.ts";
 import { coffeeShopEventBusDefinition } from "./coffee-shop-event-bus/index.ts";
+import { coffeeShopProjectionDefinition } from "./coffee-shop-projection/index.ts";
 import { coffeeShopQueryBusDefinition } from "./coffee-shop-query-bus/index.ts";
 import { coffeeShopRepositoryDefinition } from "./coffee-shop-repository/index.ts";
 import {
@@ -24,6 +25,7 @@ import {
 	domainModelDefinition,
 } from "./domain-model/index.ts";
 import { eventBusActions, eventBusDefinition } from "./event-bus/index.ts";
+import { projectionActions, projectionDefinition } from "./projection/index.ts";
 import { queryBusActions, queryBusDefinition } from "./query-bus/index.ts";
 import { repositoryActions, repositoryDefinition } from "./repository/index.ts";
 import {
@@ -246,6 +248,29 @@ const walkthroughs: readonly (readonly [string, () => Promise<Walkthrough>])[] =
 					() => walkThrough(coffeeShopEventBusDefinition, action),
 				] as const,
 		),
+		...Object.entries({
+			...coffeeShopStageActions,
+			"get unknown order": coffeeShopActions.getOrder("unknown"),
+		}).map(
+			([name, action]) =>
+				[
+					`coffee shop projection: ${name}`,
+					() => walkThrough(coffeeShopProjectionDefinition, action),
+				] as const,
+		),
+		[
+			"projection: change color",
+			() =>
+				walkThrough(
+					projectionDefinition,
+					projectionActions.changeColor("item-1", "rose"),
+				),
+		],
+		[
+			"projection: find items",
+			() =>
+				walkThrough(projectionDefinition, projectionActions.findItems("teal")),
+		],
 		...Object.entries(busMiddlewareActions).map(
 			([name, action]) =>
 				[

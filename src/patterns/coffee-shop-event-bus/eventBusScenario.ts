@@ -16,6 +16,7 @@ import { EventBus } from "../../domain/event-bus/EventBus.ts";
 import { registerSharedHandlers } from "../coffee-shop-command-bus/commandBusScenario.ts";
 import {
 	connectToBothBuses,
+	createDatabaseQueryBus,
 	queryBusDiagram,
 } from "../coffee-shop-query-bus/queryBusScenario.ts";
 import {
@@ -60,7 +61,7 @@ const componentsInsertedBefore: ReadonlyMap<
 	[coffeeShopComponentIds.queryBus, eventComponents],
 ]);
 
-const diagram: PatternGraph = {
+export const eventBusDiagram: PatternGraph = {
 	components: queryBusDiagram.components.flatMap((component) => [
 		...(componentsInsertedBefore.get(component.id) ?? []),
 		component,
@@ -90,7 +91,7 @@ function notifiesCustomer({ target }: PatternEdgeDescriptor): boolean {
 	return target === coffeeShopComponentIds.notifier;
 }
 
-function createEventBus(observe: CoffeeShopFactObserver): EventBus {
+export function createEventBus(observe: CoffeeShopFactObserver): EventBus {
 	const eventBus = new EventBus(observe);
 	eventBus.register(
 		new NotifyCustomerWhenOrderIsReady(new CustomerNotifier(observe), observe),
@@ -98,15 +99,16 @@ function createEventBus(observe: CoffeeShopFactObserver): EventBus {
 	return eventBus;
 }
 
-function createPublishingCommandBus(
+export function createPublishingCommandBus(
 	database: OrderDatabase,
+	eventBus: EventBus,
 	observe: CoffeeShopFactObserver,
 ): MiddlewareCommandBus<ScriptResult> {
 	const orders = new OrderRepository(database, observe);
 	const commandBus = new MiddlewareCommandBus<ScriptResult>(
 		[
 			new LoggingMiddleware(observe),
-			new PublishingMiddleware(createEventBus(observe), observe),
+			new PublishingMiddleware(eventBus, observe),
 			new TransactionMiddleware(database, observe),
 		],
 		observe,
@@ -122,8 +124,9 @@ export function createEventBusCoffeeShopGraph(
 	const database = new OrderDatabase(seedOrders, observe);
 	return connectToBothBuses(
 		database,
-		createPublishingCommandBus(database, observe),
-		diagram,
+		createPublishingCommandBus(database, createEventBus(observe), observe),
+		createDatabaseQueryBus(database, observe),
+		eventBusDiagram,
 		observe,
 	);
 }

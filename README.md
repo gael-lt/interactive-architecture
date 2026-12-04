@@ -12,21 +12,22 @@ An action executes the domain **once**. The emitted domain facts are adapted int
 
 ## Patterns
 
-| Pattern                | What the scenario demonstrates                                                                       |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| **Transaction Script** | A client updates or reads items through transaction controllers and an in-memory database.           |
-| **Domain Model**       | Clients ask an item to change, and the item enforces its own rule.                                   |
-| **Repository**         | Clients get and save items, and the repository translates them to and from database rows.            |
-| **Command Bus**        | A client dispatches shape or color commands, and the bus routes each command to exactly one handler. |
-| **Bus Middleware**     | The bus logs every command before and after its handler runs.                                        |
-| **Query Bus**          | A client asks for an item's color or shape, and one handler returns a result through the bus.        |
-| **Event Bus**          | A client publishes shape or color events, and the bus broadcasts them to every matching subscriber.  |
+| Pattern                   | What the scenario demonstrates                                                                       |
+| ------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Transaction Script**    | A client updates or reads items through transaction controllers and an in-memory database.           |
+| **Domain Model**          | Clients ask an item to change, and the item enforces its own rule.                                   |
+| **Repository**            | Clients get and save items, and the repository translates them to and from database rows.            |
+| **Command Bus**           | A client dispatches shape or color commands, and the bus routes each command to exactly one handler. |
+| **Bus Middleware**        | The bus logs every command before and after its handler runs.                                        |
+| **Query Bus**             | A client asks for an item's color or shape, and one handler returns a result through the bus.        |
+| **Event Bus**             | A client publishes shape or color events, and the bus broadcasts them to every matching subscriber.  |
+| **Read Model Projection** | A projection turns color events into a list of items by color, ready for a client to read.           |
 
 Choose a pattern in the sidebar and start an action from its client node. Use **Next** in the explanation tooltip to apply each step, **Previous** to go back one step, and **End** to acknowledge the final step. A new action can start only after the current action is complete.
 
 ## Journey
 
-The journey follows one coffee shop as its architecture evolves. Seven stages are available: **Transaction Script** at `/journey/transaction-script`, **Domain Model** at `/journey/domain-model`, **Repository** at `/journey/repository`, **Command Bus** at `/journey/command-bus`, **Bus Middleware** at `/journey/bus-middleware`, **Query Bus** at `/journey/query-bus`, and **Event Bus** at `/journey/event-bus`. See the [vision](docs/vision.md) for the planned stages.
+The journey follows one coffee shop as its architecture evolves. Eight stages are available: **Transaction Script** at `/journey/transaction-script`, **Domain Model** at `/journey/domain-model`, **Repository** at `/journey/repository`, **Command Bus** at `/journey/command-bus`, **Bus Middleware** at `/journey/bus-middleware`, **Query Bus** at `/journey/query-bus`, **Event Bus** at `/journey/event-bus`, and **Projection and CQRS** at `/journey/projection`. See the [vision](docs/vision.md) for the planned stages.
 
 ## Developer workflows
 

@@ -43,16 +43,20 @@ export function getEventBusCoffeeShopExplanation(
 	const [speakerId] = event.subjectIds;
 	return explainCoffeeShopStep(
 		event,
-		{
-			...selectQueryBusContexts(speakerId),
-			...stageContexts,
-			...speakerContexts[speakerId],
-		},
+		selectEventBusContexts(speakerId),
 		describeRecording(event),
 	);
 }
 
-function describeRecording({ payload: fact }: CoffeeShopEvent): string {
+export function selectEventBusContexts(speakerId: string): StageContexts {
+	return {
+		...selectQueryBusContexts(speakerId),
+		...stageContexts,
+		...speakerContexts[speakerId],
+	};
+}
+
+export function describeRecording({ payload: fact }: CoffeeShopEvent): string {
 	if (fact.kind !== "OrderDecided") {
 		return "";
 	}

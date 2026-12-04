@@ -15,6 +15,7 @@ describe("pattern registry routing", () => {
 			"/journey/bus-middleware",
 			"/journey/query-bus",
 			"/journey/event-bus",
+			"/journey/projection",
 			"/transaction-script",
 			"/domain-model",
 			"/repository",
@@ -22,6 +23,7 @@ describe("pattern registry routing", () => {
 			"/bus-middleware",
 			"/query-bus",
 			"/event-bus",
+			"/projection",
 		]);
 	});
 

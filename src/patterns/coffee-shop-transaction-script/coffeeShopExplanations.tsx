@@ -40,6 +40,8 @@ const componentStyles: Readonly<Record<string, string | undefined>> = {
 	[coffeeShopComponentIds.getPickupScreenHandler]: patternsStyles.queryHandler,
 	[coffeeShopComponentIds.eventBus]: patternsStyles.eventBus,
 	[coffeeShopComponentIds.notifyCustomer]: patternsStyles.eventHandler,
+	[coffeeShopComponentIds.pickupScreenProjection]: patternsStyles.eventHandler,
+	[coffeeShopComponentIds.orderStatusProjection]: patternsStyles.eventHandler,
 	[coffeeShopComponentIds.order]: patternsStyles.aggregate,
 	[coffeeShopComponentIds.repository]: patternsStyles.repository,
 	[coffeeShopComponentIds.notifier]: patternsStyles.eventHandler,
@@ -77,6 +79,10 @@ export const coffeeShopVocabulary = createVocabulary(catalog, {
 	OrderPickedUp: patternsStyles.event,
 	subscriber: patternsStyles.eventHandler,
 	subscribers: patternsStyles.eventHandler,
+	projection: patternsStyles.eventHandler,
+	projections: patternsStyles.eventHandler,
+	"read model": patternsStyles.database,
+	"read models": patternsStyles.database,
 	"event bus": patternsStyles.eventBus,
 	"command bus": patternsStyles.commandBus,
 	"query bus": patternsStyles.queryBus,
@@ -217,6 +223,28 @@ function describeStep(
 		case "PublicationReturned":
 		case "PublicationCompleted":
 			return describeEventBusStep(catalog, fact, listenerId);
+		case "ReadModelChanged":
+			return {
+				tooltip: (
+					<>
+						I {fact.change} in the {fact.tableName} table and confirm.
+					</>
+				),
+				context:
+					"The read model is an ordinary table. The orders table is not touched.",
+				summary: `changed ${fact.tableName}.`,
+			};
+		case "ReadModelRead":
+			return {
+				tooltip: (
+					<>
+						I read the {fact.tableName} table and return: {fact.answer}.
+					</>
+				),
+				context:
+					"This read does not use the orders table, so it never competes with a change.",
+				summary: `read ${fact.tableName}.`,
+			};
 		case "ReactionStarted":
 			return {
 				tooltip: <>I receive the {fact.event.type} event. I need to react.</>,
@@ -326,17 +354,18 @@ function describeStep(
 					"A row is plain data. It does not know which changes are allowed.",
 				summary: `looked up ${fact.id}.`,
 			};
-		case "OrdersFound":
+		case "CustomersFound":
 			return {
 				tooltip: (
 					<>
-						I find the orders with the status "{fact.status}" and return them:{" "}
-						{fact.orderCount} found.
+						I select the customer names of the orders with the status "
+						{fact.status}" and return them:{" "}
+						{fact.customerNames.join(", ") || "nobody"}.
 					</>
 				),
 				context:
-					"The database selects the matching rows. It returns whole orders, not just the names the screen shows.",
-				summary: `found ${fact.orderCount} ${fact.status} orders.`,
+					"The query runs on the same orders table that every change writes to.",
+				summary: `found the customers of the ${fact.status} orders.`,
 			};
 		case "DecisionMade":
 			return {
@@ -474,6 +503,8 @@ function describeReturn(result: ScriptResult): string {
 			return `Everything is done. I return ${[result.order.id, ...listEventTypes(result)].join(" and ")}`;
 		case "pickup-screen":
 			return "Everything is done. I return the customer names";
+		case "order-status":
+			return `Everything is done. I return the status of ${result.orderId}`;
 		case "rejected":
 			return "I stop here. I return the refusal";
 	}
@@ -493,6 +524,7 @@ function listEventTypes({ events = [] }: OrderResult): readonly string[] {
 function describeAnswer(result: ScriptResult): string {
 	switch (result.kind) {
 		case "order":
+		case "order-status":
 			return `I receive the answer: ${describeResult(result)}`;
 		case "pickup-screen":
 			return `I receive the names to show: ${result.customerNames.join(", ") || "nobody"}`;

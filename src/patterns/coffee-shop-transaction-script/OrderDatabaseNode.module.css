@@ -83,3 +83,14 @@
 	letter-spacing: 0.5px;
 	font-size: 8px;
 }
+
+.table caption {
+	padding: 4px 0 2px;
+	color: var(--database-color);
+	font-weight: 600;
+	text-align: left;
+}
+
+.table + .table {
+	margin-top: 6px;
+}

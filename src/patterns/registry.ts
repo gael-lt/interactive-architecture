@@ -4,12 +4,14 @@ import { CoffeeShopBusMiddlewareDiagram } from "./coffee-shop-bus-middleware/Cof
 import { CoffeeShopCommandBusDiagram } from "./coffee-shop-command-bus/CoffeeShopCommandBusDiagram.tsx";
 import { CoffeeShopDomainModelDiagram } from "./coffee-shop-domain-model/CoffeeShopDomainModelDiagram.tsx";
 import { CoffeeShopEventBusDiagram } from "./coffee-shop-event-bus/CoffeeShopEventBusDiagram.tsx";
+import { CoffeeShopProjectionDiagram } from "./coffee-shop-projection/CoffeeShopProjectionDiagram.tsx";
 import { CoffeeShopQueryBusDiagram } from "./coffee-shop-query-bus/CoffeeShopQueryBusDiagram.tsx";
 import { CoffeeShopRepositoryDiagram } from "./coffee-shop-repository/CoffeeShopRepositoryDiagram.tsx";
 import { CoffeeShopDiagram } from "./coffee-shop-transaction-script/CoffeeShopDiagram.tsx";
 import { CommandBusPatternDiagram } from "./command-bus/CommandBusPatternDiagram.tsx";
 import { DomainModelPatternDiagram } from "./domain-model/DomainModelPatternDiagram.tsx";
 import { EventBusPatternDiagram } from "./event-bus/EventBusPatternDiagram.tsx";
+import { ProjectionPatternDiagram } from "./projection/ProjectionPatternDiagram.tsx";
 import { QueryBusPatternDiagram } from "./query-bus/QueryBusPatternDiagram.tsx";
 import { RepositoryPatternDiagram } from "./repository/RepositoryPatternDiagram.tsx";
 import { TransactionScriptPatternDiagram } from "./transaction-script/TransactionScriptPatternDiagram.tsx";
@@ -25,13 +27,15 @@ export interface PatternRegistryEntry {
 		| "coffee-shop-bus-middleware"
 		| "coffee-shop-query-bus"
 		| "coffee-shop-event-bus"
+		| "coffee-shop-projection"
 		| "transaction-script"
 		| "domain-model"
 		| "repository"
 		| "command-bus"
 		| "bus-middleware"
 		| "query-bus"
-		| "event-bus";
+		| "event-bus"
+		| "projection";
 	readonly track: PatternTrack;
 	readonly path: string;
 	readonly label: string;
@@ -97,6 +101,14 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		scene: CoffeeShopEventBusDiagram,
 	},
 	{
+		id: "coffee-shop-projection",
+		track: "journey",
+		path: "/journey/projection",
+		label: "7. Projection and CQRS",
+		title: "Coffee Shop: Projection and CQRS",
+		scene: CoffeeShopProjectionDiagram,
+	},
+	{
 		id: "transaction-script",
 		track: "patterns",
 		path: "/transaction-script",
@@ -151,6 +163,14 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		label: "Event Bus",
 		title: "Event Bus",
 		scene: EventBusPatternDiagram,
+	},
+	{
+		id: "projection",
+		track: "patterns",
+		path: "/projection",
+		label: "Read Model Projection",
+		title: "Read Model Projection",
+		scene: ProjectionPatternDiagram,
 	},
 ];
 

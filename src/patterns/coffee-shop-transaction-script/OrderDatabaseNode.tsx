@@ -1,9 +1,17 @@
 import { Handle, type Node, type NodeProps, Position } from "@xyflow/react";
+import type { ReadModelRow } from "../../domain/coffee-shop-projection/ReadModelRow.ts";
 import type { OrderRow } from "../../domain/coffee-shop-transaction-script/Order.ts";
 import styles from "./OrderDatabaseNode.module.css";
 
+export interface ReadModelTableData {
+	readonly name: string;
+	readonly valueLabel: string;
+	readonly rows: readonly ReadModelRow[];
+}
+
 export type OrderDatabaseNodeData = {
 	orders: readonly OrderRow[];
+	readModels?: readonly ReadModelTableData[];
 };
 
 type OrderDatabaseNodeType = Node<OrderDatabaseNodeData, "OrderDatabase">;
@@ -36,6 +44,7 @@ export function OrderDatabaseNode({ data }: NodeProps<OrderDatabaseNodeType>) {
 			</div>
 			<div className={styles.tableSection}>
 				<table className={styles.table}>
+					{data.readModels ? <caption>Write model: orders</caption> : null}
 					<thead>
 						<tr>
 							<th>ID</th>
@@ -55,7 +64,32 @@ export function OrderDatabaseNode({ data }: NodeProps<OrderDatabaseNodeType>) {
 						))}
 					</tbody>
 				</table>
+				{data.readModels?.map((readModel) => (
+					<ReadModelTable key={readModel.name} {...readModel} />
+				))}
 			</div>
 		</div>
+	);
+}
+
+function ReadModelTable({ name, valueLabel, rows }: ReadModelTableData) {
+	return (
+		<table className={styles.table}>
+			<caption>Read model: {name}</caption>
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>{valueLabel}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{rows.map((row) => (
+					<tr key={row.id}>
+						<td>{row.id}</td>
+						<td>{row.value}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
 	);
 }

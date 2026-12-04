@@ -12,6 +12,9 @@ import type {
 } from "../../domain/coffee-shop-transaction-script/types.ts";
 import type { CommandBus } from "../../domain/command-bus/CommandBus.ts";
 import { MiddlewareQueryBus } from "../../domain/query-bus/MiddlewareQueryBus.ts";
+import type { Query } from "../../domain/query-bus/Query.ts";
+import type { QueryBus } from "../../domain/query-bus/QueryBus.ts";
+import type { QueryHandler } from "../../domain/query-bus/QueryHandler.ts";
 import { QueryLoggingMiddleware } from "../../domain/query-bus/QueryLoggingMiddleware.ts";
 import {
 	busMiddlewareDiagram,
@@ -73,16 +76,17 @@ export const queryBusDiagram: PatternGraph = {
 	],
 };
 
-function createQueryBus(
-	database: OrderDatabase,
+export function createQueryBus(
+	handlers: readonly QueryHandler<Query<ScriptResult>, ScriptResult>[],
 	observe: CoffeeShopFactObserver,
 ): MiddlewareQueryBus<ScriptResult> {
 	const queryBus = new MiddlewareQueryBus<ScriptResult>(
 		[new QueryLoggingMiddleware(observe)],
 		observe,
 	);
-	queryBus.register(new GetOrderHandler(database, observe));
-	queryBus.register(new GetPickupScreenHandler(database, observe));
+	for (const handler of handlers) {
+		queryBus.register(handler);
+	}
 	return queryBus;
 }
 
@@ -93,7 +97,21 @@ export function createQueryBusCoffeeShopGraph(
 	return connectToBothBuses(
 		database,
 		createMiddlewareCommandBus(database, observe),
+		createDatabaseQueryBus(database, observe),
 		queryBusDiagram,
+		observe,
+	);
+}
+
+export function createDatabaseQueryBus(
+	database: OrderDatabase,
+	observe: CoffeeShopFactObserver,
+): QueryBus<ScriptResult> {
+	return createQueryBus(
+		[
+			new GetOrderHandler(database, observe),
+			new GetPickupScreenHandler(database, observe),
+		],
 		observe,
 	);
 }
@@ -101,11 +119,10 @@ export function createQueryBusCoffeeShopGraph(
 export function connectToBothBuses(
 	database: OrderDatabase,
 	commandBus: CommandBus<ScriptResult>,
+	queryBus: QueryBus<ScriptResult>,
 	diagram: PatternGraph,
 	observe: CoffeeShopFactObserver,
 ): CoffeeShopGraph {
-	const queryBus = createQueryBus(database, observe);
-
 	return {
 		...connectToCommandBus(database, commandBus, diagram, observe),
 		pickupCounter: new PickupCounter(

@@ -21,8 +21,8 @@ export class GetOrderHandler extends OrderQueryHandler<GetOrder> {
 
 	public async handle({ orderId }: GetOrder): Promise<ScriptResult> {
 		this.receive("I need to find the order");
-		this.ask(this.database, `for ${orderId}`);
-		const order = await this.database.findOrder(orderId);
+		this.ask(this.source, `for ${orderId}`);
+		const order = await this.source.findOrder(orderId);
 		if (!order) {
 			return this.reject(`${orderId} does not exist`);
 		}

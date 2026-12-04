@@ -36,6 +36,8 @@ export const coffeeShopComponentIds = {
 	getPickupScreenHandler: "GetPickupScreenHandler",
 	eventBus: "EventBus",
 	notifyCustomer: "NotifyCustomerWhenOrderIsReady",
+	pickupScreenProjection: "PickupScreenProjection",
+	orderStatusProjection: "OrderStatusProjection",
 	order: "Order",
 	repository: "OrderRepository",
 	notifier: "CustomerNotifier",

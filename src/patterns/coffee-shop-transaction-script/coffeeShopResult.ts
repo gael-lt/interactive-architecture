@@ -6,6 +6,8 @@ export function describeResult(result: ScriptResult): string {
 			return `${result.order.id} is ${result.order.status}`;
 		case "pickup-screen":
 			return `Ready: ${result.customerNames.join(", ") || "nobody"}`;
+		case "order-status":
+			return `${result.orderId} is ${result.status}`;
 		case "rejected":
 			return `Rejected: ${result.reason}`;
 	}

@@ -7,21 +7,24 @@ import { UseCase } from "../coffee-shop-transaction-script/UseCase.ts";
 import type { Query } from "../query-bus/Query.ts";
 import type { QueryHandler } from "../query-bus/QueryHandler.ts";
 
-export abstract class OrderQueryHandler<QueryType extends Query<ScriptResult>>
+export abstract class OrderQueryHandler<
+		QueryType extends Query<ScriptResult>,
+		Source = OrderDatabase,
+	>
 	extends UseCase
 	implements QueryHandler<QueryType, ScriptResult>
 {
 	public readonly handlerId: string;
-	protected readonly database: OrderDatabase;
+	protected readonly source: Source;
 
 	protected constructor(
 		id: string,
-		database: OrderDatabase,
+		source: Source,
 		observe: CoffeeShopFactObserver,
 	) {
 		super(id, observe);
 		this.handlerId = id;
-		this.database = database;
+		this.source = source;
 	}
 
 	public abstract shouldHandle(query: Query): query is QueryType;
