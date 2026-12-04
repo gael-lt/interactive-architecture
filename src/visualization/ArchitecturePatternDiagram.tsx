@@ -238,7 +238,6 @@ function Inner<
 						minZoom={MIN_ZOOM}
 						zoomOnScroll
 						nodesDraggable={false}
-						proOptions={{ hideAttribution: true }}
 						className={
 							laidOut
 								? styles.diagram

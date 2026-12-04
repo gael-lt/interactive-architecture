@@ -42,6 +42,14 @@
 	border: none;
 }
 
+.diagramPane :global(.react-flow__attribution) {
+	background: transparent;
+}
+
+.diagramPane :global(.react-flow__attribution a) {
+	color: var(--text-muted);
+}
+
 .diagramPane[data-revealing="true"] :global(.react-flow__viewport) {
 	transition: transform var(--duration-travel) var(--ease-in-out);
 }
