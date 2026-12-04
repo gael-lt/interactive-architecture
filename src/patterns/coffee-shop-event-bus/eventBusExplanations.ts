@@ -10,6 +10,8 @@ import {
 import type { PatternExplanation } from "../explanationTypes.ts";
 
 const stageContexts: StageContexts = {
+	TransactionCommitted:
+		"The change is now permanent, but its event is not published yet. If the program stopped right now, nobody would react to it.",
 	OrderDecided:
 		"The Order only records events. It does not know who will react.",
 	CommandHandled:

@@ -82,7 +82,7 @@ export function describeCommandBusStep(
 					<>I receive the {command} command. I need to find its handler.</>
 				),
 				context:
-					"The bus is the single entry point for commands. It does not run any business logic itself.",
+					"The bus is the single entry point for commands, so shared work such as logging could be added here once. It does not run any business logic itself.",
 				summary: `received ${fact.command.type}.`,
 			};
 		case "HandlerSelected":
@@ -106,7 +106,7 @@ export function describeCommandBusStep(
 					</>
 				),
 				context:
-					"This indirection is the point of the pattern: the client and the handler can change without affecting each other.",
+					"This indirection is the point of the pattern: the client and the handler can change without affecting each other. The price is that the client's code no longer shows what runs.",
 				summary: `sent ${fact.command.type} to ${listenerName}.`,
 			};
 		case "CommandHandled":

@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { coffeeShopVocabulary } from "../coffee-shop-transaction-script/coffeeShopExplanations.tsx";
 import { IntroText } from "../IntroText.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternSources } from "../patternSources.ts";
+import { TradeOffs } from "../TradeOffs.tsx";
 
 export const coffeeShopEventSourcingIntro: ReactNode = (
 	<div className={styles.intro}>
@@ -24,33 +26,29 @@ export const coffeeShopEventSourcingIntro: ReactNode = (
 			</Link>{" "}
 			on its own.
 		</IntroText>
-		<IntroText vocabulary={coffeeShopVocabulary}>
-			<strong>Audit:</strong> the events are the data, not a log written next to
-			it. The history cannot disagree with the orders.
-		</IntroText>
-		<IntroText vocabulary={coffeeShopVocabulary}>
-			<strong>Past states:</strong> replay the events up to any point to see an
-			order as it was then. This also helps to understand a bug after it
-			happened.
-		</IntroText>
-		<IntroText vocabulary={coffeeShopVocabulary}>
-			<strong>No lost information:</strong> events say why the data changed, not
-			only what it is now. They can answer questions that nobody had thought of
-			when they were stored.
-		</IntroText>
-		<IntroText vocabulary={coffeeShopVocabulary}>
-			<strong>Cost:</strong> old events stay forever, so the code must still
-			understand them when their format changes. Long histories are slow to
-			replay without snapshots. A replay must also never repeat side effects,
-			such as notifying a customer again.
-		</IntroText>
-		<IntroText vocabulary={coffeeShopVocabulary}>
-			<strong>When to use it:</strong> when the history has value, as in
-			accounting or health care. A small shop like this one does not need it.
-		</IntroText>
 		<p className={styles.hint}>
 			Try marking order-2 as ready. Watch its events being replayed, then a new
 			one being added.
 		</p>
+		<TradeOffs
+			vocabulary={coffeeShopVocabulary}
+			gains={[
+				"The events are the data, not a log written next to it. The history cannot disagree with the orders.",
+				"Replay the events up to any point to see an order as it was then. This also helps to understand a bug after it happened.",
+				"Events say what happened, not only what the data is now. They can answer questions that nobody had thought of, such as how long customers wait, if each event also stores its time.",
+				"The read models can be deleted and built again from the events, or a new one can be filled with the whole past.",
+			]}
+			losses={[
+				"Old events stay for years, so the code must still understand them when their format changes.",
+				"A replay must never repeat side effects, such as notifying a customer again.",
+				"The database is harder to read by hand. Commands store a list of events, not the current status.",
+				"Very long histories are slow to replay without snapshots. An order has only four events, so this shop would never need them.",
+			]}
+			useWhen={["The history has value, as in accounting or health care."]}
+			avoidWhen={[
+				"You only need to know what to prepare next. A small shop like this one does not need it.",
+			]}
+			sources={patternSources.eventSourcing}
+		/>
 	</div>
 );

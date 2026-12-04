@@ -77,7 +77,7 @@ function describeStep(
 			return {
 				tooltip: <>I receive the {query}. I need to find its handler.</>,
 				context:
-					"The bus is the single entry point for queries. It does not read any data itself.",
+					"The bus is the single entry point for queries, so logging or caching could be added here once. It does not read any data itself.",
 				summary: `received ${fact.query.type}.`,
 			};
 		case "HandlerSelected":
@@ -101,7 +101,7 @@ function describeStep(
 					</>
 				),
 				context:
-					"This indirection keeps the client and the handler independent.",
+					"This indirection keeps the client and the handler independent. For a read this simple, a direct call would be shorter.",
 				summary: `sent ${fact.query.type} to ${listenerName}.`,
 			};
 		case "QueryAnswered":

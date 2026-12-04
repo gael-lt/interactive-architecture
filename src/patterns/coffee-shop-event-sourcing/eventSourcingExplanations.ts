@@ -20,7 +20,7 @@ const stageContexts: StageContexts = {
 	OrderDecided:
 		"The Order already recorded its events. Now they are also what is stored.",
 	TransactionCommitted:
-		"The new events are now permanent. The read models will follow.",
+		"The new events are now permanent, and the read models will follow. Even after a crash, they could catch up from the stored events.",
 	TransactionRolledBack:
 		"The events are exactly as they were when the transaction started.",
 	ReadModelRead:

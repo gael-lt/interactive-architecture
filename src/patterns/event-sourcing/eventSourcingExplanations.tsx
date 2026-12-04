@@ -104,7 +104,7 @@ function describeStep(
 			return {
 				tooltip: <>I add {fact.event.type} at the end and confirm.</>,
 				context:
-					"Nothing is updated or deleted, so the list is also a complete audit log.",
+					"Nothing is updated or deleted, so the list is also a complete audit log. The price is that the code must still understand this event years from now.",
 				summary: `added ${fact.event.type}.`,
 			};
 		case "EventsRead":
@@ -130,7 +130,7 @@ function describeStep(
 					</>
 				),
 				context:
-					"Replaying fewer events gives the item as it was at that moment.",
+					"Replaying fewer events gives the item as it was at that moment. Replaying is fast for a short history and slower for a very long one.",
 				summary: `replayed ${listTypes(fact.events)}.`,
 			};
 		case "ResponseReturned":

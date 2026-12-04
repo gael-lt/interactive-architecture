@@ -34,6 +34,16 @@ A client sends a `ChangeShape` command through the command bus:
 - Explain refusals the same way: the component says why it refuses, then returns the refusal.
 - Keep the tooltip to what happens now. Put the lesson about the pattern in the details panel, through `context`.
 
+## The intro panel
+
+Before an action starts, the details panel explains the whole pattern. Every page has the same sections: **What you gain**, **What you lose**, **Use it when**, **Avoid it when**, and **Sources**.
+
+- Explain each point in full sentences, with its reason. The panel has room for it.
+- Be honest about the losses, and say when a simpler design is enough.
+- On a journey page, talk about the coffee shop.
+- Cite only pages you have read, and say what each one teaches.
+- During the steps, use `context` to point out a gain or a loss when it becomes visible.
+
 ## In the code
 
 1. The domain emits one fact per step. Never invent a step in the explanation.
@@ -41,3 +51,4 @@ A client sends a `ChangeShape` command through the command bus:
 3. The explanations file describes its components in a `ComponentCatalog` and builds each step with `explainStep` from `src/patterns/stepExplanation.tsx`.
 4. Each explanations file exports a vocabulary built with `createVocabulary`. It gives every keyword the color of its component in the diagram. `explainStep` and `IntroText` apply it automatically, so write plain text and add new keywords to the vocabulary.
 5. `src/patterns/explanationStrategy.test.ts` checks these rules. Add every action of a new pattern to it.
+6. The intro renders its sections with `TradeOffs`, and its sources come from `src/patterns/patternSources.ts`. `src/patterns/patternIntros.test.tsx` checks that every page has them.

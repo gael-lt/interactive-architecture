@@ -25,7 +25,7 @@ export function describeMiddlewareStep(
 					</>
 				),
 				context:
-					"The order is fixed when the bus is created. It is the same for every command.",
+					"The order is fixed when the bus is created. It matters, because each middleware works around the ones that come after it.",
 				summary: `started with ${getComponentName(catalog, fact.firstMiddlewareId)}.`,
 			};
 		case "MiddlewareCalled":
@@ -46,7 +46,7 @@ export function describeMiddlewareStep(
 					</>
 				),
 				context:
-					"This work happens before the handler. The middleware now waits for the answer.",
+					"This work happens before the handler, and no handler has to remember it. The price is that a handler's code does not show it.",
 				summary: `told ${listenerName} to continue.`,
 			};
 		case "MiddlewareResumed":

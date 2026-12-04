@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { queryVocabulary } from "../coffee-shop-transaction-script/coffeeShopExplanations.tsx";
 import { IntroText } from "../IntroText.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternSources } from "../patternSources.ts";
+import { TradeOffs } from "../TradeOffs.tsx";
 
 export const coffeeShopProjectionIntro: ReactNode = (
 	<div className={styles.intro}>
@@ -25,16 +27,6 @@ export const coffeeShopProjectionIntro: ReactNode = (
 			on its own.
 		</IntroText>
 		<IntroText vocabulary={queryVocabulary}>
-			<strong>Performance:</strong> a read needs no join or calculation and does
-			not compete with writes for the same rows. You can index and scale each
-			side separately.
-		</IntroText>
-		<IntroText vocabulary={queryVocabulary}>
-			<strong>Decoupling:</strong> queries no longer depend on the orders table.
-			You can change how orders are stored without touching a screen, or add a
-			screen without touching a command.
-		</IntroText>
-		<IntroText vocabulary={queryVocabulary}>
 			<strong>Other implementations:</strong> this is only one way to do it. The
 			read models could live in another database, such as a search engine or a
 			cache. A separate process could update them, or the database itself, with
@@ -45,14 +37,28 @@ export const coffeeShopProjectionIntro: ReactNode = (
 			the orders table, not with it. In between, a query gets the old answer.
 			Commands are safe, because they never use the read models.
 		</IntroText>
-		<IntroText vocabulary={queryVocabulary}>
-			<strong>Cost:</strong> there is more code and duplicated data, and every
-			screen must accept answers that are slightly old. A small shop like this
-			one does not need it.
-		</IntroText>
 		<p className={styles.hint}>
 			Try marking order-2 as ready. Watch the orders table change first, then
 			the read models.
 		</p>
+		<TradeOffs
+			vocabulary={queryVocabulary}
+			gains={[
+				"Reads are fast. They need no join or calculation and do not compete with writes for the same rows. You can index and scale each side separately.",
+				"Queries no longer depend on the orders table. You can change how orders are stored without touching a screen, or add a screen without touching a command.",
+			]}
+			losses={[
+				"There is more code and duplicated data. A new piece of information may have to be added to an event, a projection, and a table.",
+				"Every screen must accept answers that are slightly old. Someone can mark an order as ready and not see it on the screen at once.",
+				"If an event is lost, a read model stays wrong until someone repairs it.",
+			]}
+			useWhen={[
+				"Reads and writes are very different, in shape or in number. Even then, use it only for the part of the system that needs it.",
+			]}
+			avoidWhen={[
+				"One model serves both sides well, as in most systems. A small shop like this one does not need CQRS.",
+			]}
+			sources={patternSources.projection}
+		/>
 	</div>
 );

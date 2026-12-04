@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { coffeeShopVocabulary } from "../coffee-shop-transaction-script/coffeeShopExplanations.tsx";
 import { IntroText } from "../IntroText.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternSources } from "../patternSources.ts";
+import { TradeOffs } from "../TradeOffs.tsx";
 
 export const coffeeShopCommandBusIntro: ReactNode = (
 	<div className={styles.intro}>
@@ -28,16 +30,27 @@ export const coffeeShopCommandBusIntro: ReactNode = (
 			GetPickupScreenController skip the bus and still read rows straight from
 			the database.
 		</IntroText>
-		<IntroText vocabulary={coffeeShopVocabulary}>
-			<strong>Benefit:</strong> every change enters through one place, and a
-			handler can gain a collaborator without touching its controller.
-		</IntroText>
-		<IntroText vocabulary={coffeeShopVocabulary}>
-			<strong>Cost:</strong> every change needs a command and a handler, takes
-			more steps to follow, and the controller's code no longer shows what runs.
-		</IntroText>
 		<p className={styles.hint}>
 			Try marking order-2 as ready. See who tells the customer.
 		</p>
+		<TradeOffs
+			vocabulary={coffeeShopVocabulary}
+			gains={[
+				"A handler can gain a collaborator without touching its controller. The controller only knows the command bus.",
+				"Every change to an order enters through one place. The next stage uses this to add logging and transactions.",
+				"The same commands could come from a phone app or a kiosk. The handlers would not change.",
+			]}
+			losses={[
+				"Every change needs a command and a handler, and takes more steps to follow.",
+				"The controller's code no longer shows what runs after it sends the command.",
+			]}
+			useWhen={[
+				"Several kinds of clients change orders, or every change needs the same work around it.",
+			]}
+			avoidWhen={[
+				"The shop has one counter and four actions. At this size, a controller could call its handler directly.",
+			]}
+			sources={patternSources.commandBus}
+		/>
 	</div>
 );

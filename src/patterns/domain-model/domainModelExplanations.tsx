@@ -87,7 +87,7 @@ function describeStep(
 					</>
 				),
 				context:
-					"The rule is written once, next to the data it protects. Every change goes through it.",
+					"The rule is written once, next to the data it protects, so no client can forget it. This works because the item has all the data it needs. A rule about other items would be harder to place here.",
 				summary: `decided: ${fact.decision}.`,
 			};
 		case "ItemChanged":

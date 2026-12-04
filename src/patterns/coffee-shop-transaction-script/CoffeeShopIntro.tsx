@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { IntroText } from "../IntroText.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternSources } from "../patternSources.ts";
+import { TradeOffs } from "../TradeOffs.tsx";
 import { coffeeShopVocabulary } from "./coffeeShopExplanations.tsx";
 
 export const coffeeShopIntro: ReactNode = (
@@ -20,14 +22,25 @@ export const coffeeShopIntro: ReactNode = (
 			MarkReadyController, and PickUpController. The order lifecycle is spread
 			across three scripts.
 		</IntroText>
-		<IntroText vocabulary={coffeeShopVocabulary}>
-			<strong>Benefit:</strong> few components and direct calls. You can read a
-			whole use case in one place.
-		</IntroText>
-		<IntroText vocabulary={coffeeShopVocabulary}>
-			<strong>Cost:</strong> every new rule must be repeated in each script that
-			needs it. For many systems, that is the right trade-off.
-		</IntroText>
 		<p className={styles.hint}>Try picking up order-1 before it is ready.</p>
+		<TradeOffs
+			vocabulary={coffeeShopVocabulary}
+			gains={[
+				"There are few components and only direct calls. MarkReadyController alone tells you everything that happens when an order is ready.",
+				"A new use case is one new script. You can add it without learning the rest of the shop.",
+			]}
+			losses={[
+				"The order lifecycle is written nowhere as a whole. You have to read three scripts to discover it.",
+				"The three status checks can drift apart. If one is wrong, an order can skip a step and nothing will notice.",
+				"The notification is part of the script. If it is slow, the barista waits.",
+			]}
+			useWhen={[
+				"The shop stays this small. For many systems, this is the right design, and the next stages would only add work.",
+			]}
+			avoidWhen={[
+				"New statuses, such as cancelled or refunded, are coming. Each one would change several scripts.",
+			]}
+			sources={patternSources.transactionScript}
+		/>
 	</div>
 );

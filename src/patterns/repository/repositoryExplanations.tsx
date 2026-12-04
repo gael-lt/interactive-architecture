@@ -83,7 +83,8 @@ function describeStep(
 						I ask {listener} {fact.request}.
 					</>
 				),
-				context: "The repository is the only component that uses the database.",
+				context:
+					"The repository is the only component that uses the database. A test could replace it with one that keeps items in memory.",
 				summary: `asked ${listenerId} ${fact.request}.`,
 			};
 		case "RowRead":
@@ -114,7 +115,7 @@ function describeStep(
 			return {
 				tooltip: <>I {fact.mapping}.</>,
 				context:
-					"This mapping is written once. Changing how items are stored only changes the repository.",
+					"This mapping is written once. Changing how items are stored only changes the repository. The price is this extra step, even when rows and items look alike.",
 				summary: `chose to ${fact.mapping}.`,
 			};
 		case "ResponseReturned":

@@ -27,7 +27,7 @@ const controllerContexts: StageContexts = {
 
 const handlerContexts: StageContexts = {
 	RequestReceived:
-		"The handler did not change. It contains no logging or transaction code.",
+		"The handler did not change. It contains no logging or transaction code, so reading it no longer tells the whole story.",
 };
 
 const transactionContexts: StageContexts = {

@@ -47,7 +47,7 @@ export function describeEventBusStep(
 				),
 				context:
 					"Unlike a command, an event can have any number of subscribers, including none.",
-				summary: `selected ${fact.subscriberIds.length} subscribers.`,
+				summary: `selected ${countSubscribers(fact.subscriberIds.length)}.`,
 			};
 		case "EventBroadcast":
 			return {
@@ -57,7 +57,8 @@ export function describeEventBusStep(
 						registration order.
 					</>
 				),
-				context: "New subscribers can be added without changing the publisher.",
+				context:
+					"New subscribers can be added without changing the publisher. The price is that the publisher's code does not show what happens next.",
 				summary: `broadcast ${fact.event.type}.`,
 			};
 		case "SubscriberDelivered":
@@ -74,7 +75,8 @@ export function describeEventBusStep(
 		case "PublicationReturned":
 			return {
 				tooltip: <>Nobody is left to notify. I confirm to {listener}.</>,
-				context: "The bus waits for each subscriber in turn before it answers.",
+				context:
+					"The bus waits for each subscriber in turn before it answers, so a slow subscriber delays the publisher.",
 				summary: `confirmed to ${listenerName}.`,
 			};
 		case "PublicationCompleted":
@@ -84,6 +86,12 @@ export function describeEventBusStep(
 				summary: `received the confirmation of ${fact.event.type}.`,
 			};
 	}
+}
+
+function countSubscribers(subscriberCount: number): string {
+	return subscriberCount === 1
+		? "1 subscriber"
+		: `${subscriberCount} subscribers`;
 }
 
 function describeSelection(subscriberCount: number): string {

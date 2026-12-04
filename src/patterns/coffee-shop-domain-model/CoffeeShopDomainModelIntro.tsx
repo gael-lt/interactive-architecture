@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { coffeeShopVocabulary } from "../coffee-shop-transaction-script/coffeeShopExplanations.tsx";
 import { IntroText } from "../IntroText.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternSources } from "../patternSources.ts";
+import { TradeOffs } from "../TradeOffs.tsx";
 
 export const coffeeShopDomainModelIntro: ReactNode = (
 	<div className={styles.intro}>
@@ -28,16 +30,27 @@ export const coffeeShopDomainModelIntro: ReactNode = (
 			change nothing, so they have no rule to protect: GetOrderController and
 			GetPickupScreenController go straight to the database.
 		</IntroText>
-		<IntroText vocabulary={coffeeShopVocabulary}>
-			<strong>Benefit:</strong> each rule is written once, in the order, and no
-			controller that changes an order through it can forget the check.
-		</IntroText>
-		<IntroText vocabulary={coffeeShopVocabulary}>
-			<strong>Cost:</strong> one more component, and every controller that
-			changes an order repeats the mapping between rows and orders.
-		</IntroText>
 		<p className={styles.hint}>
 			Try picking up order-1 before it is ready. See who refuses.
 		</p>
+		<TradeOffs
+			vocabulary={coffeeShopVocabulary}
+			gains={[
+				"The whole order lifecycle is in one class. You can read it, test it, and change it there.",
+				"No controller can forget a status check, as long as it changes the order through the aggregate.",
+				"The code now speaks like the shop: an order is marked ready, and not just given a new status.",
+			]}
+			losses={[
+				"Every controller that changes an order repeats the mapping between rows and orders. The next stage fixes this.",
+				"To follow one request, you now read two files: the controller and the order.",
+			]}
+			useWhen={[
+				"Orders have a lifecycle to protect, and several people change them. That is already true in this shop.",
+			]}
+			avoidWhen={[
+				"An order is only a note that is saved and shown again. A row would be enough.",
+			]}
+			sources={patternSources.domainModel}
+		/>
 	</div>
 );

@@ -77,6 +77,7 @@ Under `src/patterns/<pattern>/`:
 
 - create custom React Flow node components and co-located CSS Modules, including the handles required by the edges;
 - create intro content and explanations for every event kind, with a valid tooltip `anchorId` and a history `summary`;
+- end the intro with `TradeOffs`, and add the pattern's sources to `src/patterns/patternSources.ts`;
 - write the steps according to the [explanation strategy](explanation-strategy.md);
 - create `<Pattern>PatternDiagram.tsx` and a `PatternConfig` that maps `nodeTypes`, the definition, intro, explanations, and node data;
 - pass projected values and action callbacks through `getNodeData`, using `disabled: !canStartAction` for action controls.

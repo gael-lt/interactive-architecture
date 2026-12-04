@@ -32,3 +32,31 @@
 .link {
 	color: var(--accent-strong);
 }
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-top: 12px;
+	border-top: 1px solid var(--border-dim);
+}
+
+.sectionTitle {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--text);
+}
+
+.points {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding-left: 16px;
+	list-style: square;
+}
+
+.points li::marker {
+	color: var(--accent-strong);
+}

@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { coffeeShopVocabulary } from "../coffee-shop-transaction-script/coffeeShopExplanations.tsx";
 import { IntroText } from "../IntroText.tsx";
 import styles from "../PatternIntro.module.css";
+import { patternSources } from "../patternSources.ts";
+import { TradeOffs } from "../TradeOffs.tsx";
 
 export const coffeeShopEventBusIntro: ReactNode = (
 	<div className={styles.intro}>
@@ -28,16 +30,27 @@ export const coffeeShopEventBusIntro: ReactNode = (
 			<strong>Note:</strong> every change publishes an event, even when nobody
 			has subscribed to it yet.
 		</IntroText>
-		<IntroText vocabulary={coffeeShopVocabulary}>
-			<strong>Benefit:</strong> you can add a reaction without touching a
-			handler, and customers only hear about changes that are committed.
-		</IntroText>
-		<IntroText vocabulary={coffeeShopVocabulary}>
-			<strong>Cost:</strong> a handler's code no longer shows what happens next,
-			and a reaction that fails no longer undoes the change.
-		</IntroText>
 		<p className={styles.hint}>
 			Try marking order-2 as ready. See when the customer is told.
 		</p>
+		<TradeOffs
+			vocabulary={coffeeShopVocabulary}
+			gains={[
+				"You can add a reaction, such as loyalty points, without touching a handler.",
+				"Customers only hear about changes that are committed.",
+			]}
+			losses={[
+				"A handler's code no longer shows what happens next.",
+				"A reaction that fails no longer undoes the change. The order is ready, even if the customer was never told.",
+				"If the program stops just after the commit, the event is lost. A common solution is an outbox: save the event in the same transaction, then send it from there.",
+			]}
+			useWhen={[
+				"A change has side effects that can happen a little later, such as notifying someone.",
+			]}
+			avoidWhen={[
+				"The reaction must succeed together with the change. For example, taking a payment is not something to lose.",
+			]}
+			sources={patternSources.eventBus}
+		/>
 	</div>
 );

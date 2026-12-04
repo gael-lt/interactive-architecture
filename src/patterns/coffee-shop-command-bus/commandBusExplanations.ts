@@ -31,7 +31,7 @@ const stageContexts: StageContexts = {
 const controllerContexts: StageContexts = {
 	...stageContexts,
 	RequestReceived:
-		"The controller no longer runs the use case. It only describes the request as a command.",
+		"The controller no longer runs the use case. It only describes the request as a command, so its code no longer shows what happens next.",
 };
 
 const handlerContexts: StageContexts = {

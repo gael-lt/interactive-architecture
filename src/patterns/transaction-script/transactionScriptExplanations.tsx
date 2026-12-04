@@ -76,7 +76,7 @@ function describeStep(
 					</>
 				),
 				context:
-					"The client calls the controller directly. One script handles the whole use case.",
+					"The client calls the controller directly. One script handles the whole use case, so you can read it in one place.",
 				summary: `asked ${listenerName} to update ${fact.id}.`,
 			};
 		case "UpdateStarted":
@@ -97,7 +97,7 @@ function describeStep(
 					</>
 				),
 				context:
-					"The rule is written inside the script. Another script that needs it must repeat it.",
+					"The rule is written inside the script. Another script could need it too, and nothing would force that script to check it.",
 				summary: `accepted ${fact.shape} and ${fact.color}.`,
 			};
 		case "SaveRequested":

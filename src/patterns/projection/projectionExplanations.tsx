@@ -82,7 +82,7 @@ function describeStep(
 					</>
 				),
 				context:
-					"The item has already changed, but the read model has not. Until the projection finishes, a read gets the old answer: this is eventual consistency.",
+					"The item has already changed, but the read model has not. Until the projection finishes, a read gets the old answer: this is eventual consistency. Updating both in one transaction would avoid it, but each change would take longer.",
 				summary: `received ${fact.event.type}.`,
 			};
 		case "EventTranslated":
@@ -116,7 +116,7 @@ function describeStep(
 					</>
 				),
 				context:
-					"The read model can be deleted and built again from the events.",
+					"The read model is only a copy. If the events are kept, it can be deleted and built again from them.",
 				summary: `moved ${fact.event.id} to ${fact.event.color}.`,
 			};
 		case "EventProjected":
