@@ -3,6 +3,8 @@ import type { OrderEvent } from "../../domain/coffee-shop-event-bus/OrderEvent.t
 import type { ReadModelRow } from "../../domain/coffee-shop-projection/ReadModelRow.ts";
 import type { OrderRow } from "../../domain/coffee-shop-transaction-script/Order.ts";
 import { EventTable } from "../event-sourcing/EventTable.tsx";
+import { TableRow } from "../TableRow.tsx";
+import type { WithPrevious } from "../types.ts";
 import styles from "./OrderDatabaseNode.module.css";
 
 export interface ReadModelTableData {
@@ -17,7 +19,10 @@ export type OrderDatabaseNodeData = {
 	readModels?: readonly ReadModelTableData[];
 };
 
-type OrderDatabaseNodeType = Node<OrderDatabaseNodeData, "OrderDatabase">;
+type OrderDatabaseNodeType = Node<
+	WithPrevious<OrderDatabaseNodeData>,
+	"OrderDatabase"
+>;
 
 export function OrderDatabaseNode({ data }: NodeProps<OrderDatabaseNodeType>) {
 	return (
@@ -51,27 +56,41 @@ export function OrderDatabaseNode({ data }: NodeProps<OrderDatabaseNodeType>) {
 						caption="Write model: events"
 						className={styles.table}
 						events={data.events}
+						previousEvents={data.previous?.events}
 					/>
 				) : (
 					<OrderTable
 						orders={data.orders}
+						previousOrders={data.previous?.orders}
 						caption={data.readModels ? "Write model: orders" : null}
 					/>
 				)}
 				{data.readModels?.map((readModel) => (
-					<ReadModelTable key={readModel.name} {...readModel} />
+					<ReadModelTable
+						key={readModel.name}
+						{...readModel}
+						previousRows={findReadModelRows(data.previous, readModel.name)}
+					/>
 				))}
 			</div>
 		</div>
 	);
 }
 
+function findReadModelRows(
+	data: OrderDatabaseNodeData | undefined,
+	name: string,
+): readonly ReadModelRow[] | undefined {
+	return data?.readModels?.find((readModel) => readModel.name === name)?.rows;
+}
+
 interface OrderTableProps {
 	readonly orders: readonly OrderRow[];
+	readonly previousOrders: readonly OrderRow[] | undefined;
 	readonly caption: string | null;
 }
 
-function OrderTable({ orders, caption }: OrderTableProps) {
+function OrderTable({ orders, previousOrders, caption }: OrderTableProps) {
 	return (
 		<table className={styles.table}>
 			{caption ? <caption>{caption}</caption> : null}
@@ -85,19 +104,28 @@ function OrderTable({ orders, caption }: OrderTableProps) {
 			</thead>
 			<tbody>
 				{orders.map((order) => (
-					<tr key={order.id}>
+					<TableRow key={order.id} row={order} previousRows={previousOrders}>
 						<td>{order.id}</td>
 						<td>{order.customerName}</td>
 						<td>{order.drinks.join(", ")}</td>
 						<td>{order.status}</td>
-					</tr>
+					</TableRow>
 				))}
 			</tbody>
 		</table>
 	);
 }
 
-function ReadModelTable({ name, valueLabel, rows }: ReadModelTableData) {
+interface ReadModelTableProps extends ReadModelTableData {
+	readonly previousRows: readonly ReadModelRow[] | undefined;
+}
+
+function ReadModelTable({
+	name,
+	valueLabel,
+	rows,
+	previousRows,
+}: ReadModelTableProps) {
 	return (
 		<table className={styles.table}>
 			<caption>Read model: {name}</caption>
@@ -109,10 +137,10 @@ function ReadModelTable({ name, valueLabel, rows }: ReadModelTableData) {
 			</thead>
 			<tbody>
 				{rows.map((row) => (
-					<tr key={row.id}>
+					<TableRow key={row.id} row={row} previousRows={previousRows}>
 						<td>{row.id}</td>
 						<td>{row.value}</td>
-					</tr>
+					</TableRow>
 				))}
 			</tbody>
 		</table>

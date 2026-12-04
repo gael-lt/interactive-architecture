@@ -107,6 +107,9 @@ describe("PlaybackSession", () => {
 			"initial",
 			"next",
 		]);
+		expect(session.getSnapshot().previousSceneState.values).toEqual([
+			"initial",
+		]);
 		expect(session.getSnapshot().playback.cursor).toBe(1);
 		expect(session.getSnapshot().canStartAction).toBe(false);
 

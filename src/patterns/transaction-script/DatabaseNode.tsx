@@ -1,5 +1,7 @@
 import type { Node, NodeProps } from "@xyflow/react";
 import type { ItemEntity } from "../../domain/transaction-script/Database.ts";
+import { TableRow } from "../TableRow.tsx";
+import type { WithPrevious } from "../types.ts";
 import { DatabaseFrame } from "./DatabaseFrame.tsx";
 import styles from "./DatabaseNode.module.css";
 
@@ -7,7 +9,7 @@ export type DatabaseNodeData = {
 	items: readonly ItemEntity[];
 };
 
-type DatabaseNodeType = Node<DatabaseNodeData, "Database">;
+type DatabaseNodeType = Node<WithPrevious<DatabaseNodeData>, "Database">;
 
 export function DatabaseNode({ data }: NodeProps<DatabaseNodeType>) {
 	return (
@@ -23,11 +25,15 @@ export function DatabaseNode({ data }: NodeProps<DatabaseNodeType>) {
 					</thead>
 					<tbody>
 						{data.items.map((item) => (
-							<tr key={item.id}>
+							<TableRow
+								key={item.id}
+								row={item}
+								previousRows={data.previous?.items}
+							>
 								<td>{item.id}</td>
 								<td>{item.shape}</td>
 								<td className={styles[item.color]}>{item.color}</td>
-							</tr>
+							</TableRow>
 						))}
 					</tbody>
 				</table>

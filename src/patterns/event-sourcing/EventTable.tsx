@@ -1,4 +1,5 @@
 import type { Event } from "../../domain/event-bus/Event.ts";
+import { TableRow } from "../TableRow.tsx";
 import styles from "./EventTable.module.css";
 
 const PROPERTY_BOUNDARY = /(?<=,)(?="\w+":)/;
@@ -7,10 +8,17 @@ interface EventTableProps {
 	readonly caption: string;
 	readonly className: string | undefined;
 	readonly events: readonly Event[];
+	readonly previousEvents: readonly Event[] | undefined;
 }
 
-export function EventTable({ caption, className, events }: EventTableProps) {
-	const rows = events.map((event, index) => ({ id: index + 1, event }));
+export function EventTable({
+	caption,
+	className,
+	events,
+	previousEvents,
+}: EventTableProps) {
+	const rows = numberEvents(events);
+	const previousRows = previousEvents && numberEvents(previousEvents);
 
 	return (
 		<table className={className}>
@@ -23,12 +31,12 @@ export function EventTable({ caption, className, events }: EventTableProps) {
 				</tr>
 			</thead>
 			<tbody>
-				{rows.map(({ id, event }) => (
-					<tr key={id}>
-						<td>{id}</td>
-						<td>{event.type}</td>
+				{rows.map((row) => (
+					<TableRow key={row.id} row={row} previousRows={previousRows}>
+						<td>{row.id}</td>
+						<td>{row.event.type}</td>
 						<td>
-							{serializeData(event)
+							{serializeData(row.event)
 								.split(PROPERTY_BOUNDARY)
 								.map((property) => (
 									<span key={property} className={styles.property}>
@@ -36,11 +44,15 @@ export function EventTable({ caption, className, events }: EventTableProps) {
 									</span>
 								))}
 						</td>
-					</tr>
+					</TableRow>
 				))}
 			</tbody>
 		</table>
 	);
+}
+
+function numberEvents(events: readonly Event[]) {
+	return events.map((event, index) => ({ id: index + 1, event }));
 }
 
 function serializeData({ type: _type, ...data }: Event): string {

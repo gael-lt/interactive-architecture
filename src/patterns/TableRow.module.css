@@ -1,0 +1,27 @@
+.row[data-change] > td {
+	background: rgba(var(--accent-rgb), 0.28);
+	background-clip: padding-box;
+	font-weight: 700;
+}
+
+.row[data-change] > td:first-child {
+	position: relative;
+	box-shadow: inset 3px 0 var(--accent-strong);
+}
+
+.row[data-change] > td:first-child::before {
+	position: absolute;
+	left: -15px;
+	color: var(--accent-strong);
+	font-size: 12px;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.row[data-change="added"] > td:first-child::before {
+	content: "+";
+}
+
+.row[data-change="updated"] > td:first-child::before {
+	content: "~";
+}

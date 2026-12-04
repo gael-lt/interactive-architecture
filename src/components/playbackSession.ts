@@ -31,6 +31,7 @@ export interface PlaybackSessionSnapshot<
 	readonly recording: PatternRecording<TEvent, TSnapshot>;
 	readonly playback: PlaybackSnapshot;
 	readonly sceneState: TSceneState;
+	readonly previousSceneState: TSceneState;
 	readonly recordingStatus: RecordingStatus;
 	readonly error?: string;
 	readonly canStartAction: boolean;
@@ -52,6 +53,7 @@ export class PlaybackSession<
 	private readonly listeners = new Set<() => void>();
 	private recording: PatternRecording<TEvent, TSnapshot>;
 	private sceneState: TSceneState;
+	private previousSceneState: TSceneState;
 	private snapshot: PlaybackSessionSnapshot<TEvent, TSnapshot, TSceneState>;
 	private recordingStatus: RecordingStatus = "ready";
 	private error: string | undefined;
@@ -87,6 +89,7 @@ export class PlaybackSession<
 		};
 		this.controller = new PlaybackController<TEvent>(scheduler);
 		this.sceneState = definition.project(this.recording, 0);
+		this.previousSceneState = this.sceneState;
 		this.controller.subscribe(this.publish);
 		this.snapshot = this.createSnapshot();
 	}
@@ -214,6 +217,10 @@ export class PlaybackSession<
 		}
 
 		this.sceneState = this.definition.project(this.recording, playback.cursor);
+		this.previousSceneState = this.definition.project(
+			this.recording,
+			Math.max(0, playback.cursor - 1),
+		);
 		this.projectedRecording = this.recording;
 		this.projectedCursor = playback.cursor;
 	}
@@ -234,6 +241,7 @@ export class PlaybackSession<
 			recording: this.recording,
 			playback,
 			sceneState: this.sceneState,
+			previousSceneState: this.previousSceneState,
 			recordingStatus: this.recordingStatus,
 			error: this.error,
 			canStartAction:

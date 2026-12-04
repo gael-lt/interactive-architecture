@@ -177,6 +177,13 @@ function Inner<
 	const spotlightComponentIds = spotlightActive
 		? snapshot.sceneState.activeComponentIds
 		: NO_SPOTLIGHT_COMPONENTS;
+	const previousNodeDataContext = useMemo(
+		() =>
+			spotlightActive
+				? { ...nodeDataContext, sceneState: snapshot.previousSceneState }
+				: undefined,
+		[spotlightActive, nodeDataContext, snapshot.previousSceneState],
+	);
 	const { revealing, onMoveStart, onRevealSettled } = useRevealComponents(
 		spotlightComponentIds,
 	);
@@ -185,12 +192,23 @@ function Inner<
 		() =>
 			layoutNodes.map((node) => ({
 				...node,
-				data: config.getNodeData(node.id, nodeDataContext),
+				data: {
+					...config.getNodeData(node.id, nodeDataContext),
+					previous:
+						previousNodeDataContext &&
+						config.getNodeData(node.id, previousNodeDataContext),
+				},
 				className: spotlightComponentIds.includes(node.id)
 					? styles.activeNode
 					: undefined,
 			})),
-		[layoutNodes, nodeDataContext, config, spotlightComponentIds],
+		[
+			layoutNodes,
+			nodeDataContext,
+			previousNodeDataContext,
+			config,
+			spotlightComponentIds,
+		],
 	);
 
 	const edges = useMemo(

@@ -8,6 +8,8 @@ import type {
 	SemanticEvent,
 } from "../simulation/types.ts";
 
+export type WithPrevious<TData> = TData & { readonly previous?: TData };
+
 export interface PatternComponentSize {
 	readonly width: number;
 	readonly height: number;
