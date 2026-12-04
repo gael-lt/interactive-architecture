@@ -1,11 +1,13 @@
 import { LoggingMiddleware } from "../../domain/bus-middleware/LoggingMiddleware.ts";
 import { MiddlewareCommandBus } from "../../domain/bus-middleware/MiddlewareCommandBus.ts";
+import type { TransactionalStore } from "../../domain/coffee-shop-bus-middleware/TransactionalStore.ts";
 import { TransactionMiddleware } from "../../domain/coffee-shop-bus-middleware/TransactionMiddleware.ts";
 import { MarkReadyHandler } from "../../domain/coffee-shop-event-bus/MarkReadyHandler.ts";
 import { NotifyCustomerWhenOrderIsReady } from "../../domain/coffee-shop-event-bus/NotifyCustomerWhenOrderIsReady.ts";
 import { PublishingMiddleware } from "../../domain/coffee-shop-event-bus/PublishingMiddleware.ts";
 import { toOrderResultWithEvents } from "../../domain/coffee-shop-event-bus/toOrderResultWithEvents.ts";
 import { OrderRepository } from "../../domain/coffee-shop-repository/OrderRepository.ts";
+import type { Orders } from "../../domain/coffee-shop-repository/Orders.ts";
 import { CustomerNotifier } from "../../domain/coffee-shop-transaction-script/CustomerNotifier.ts";
 import { OrderDatabase } from "../../domain/coffee-shop-transaction-script/OrderDatabase.ts";
 import type {
@@ -99,17 +101,17 @@ export function createEventBus(observe: CoffeeShopFactObserver): EventBus {
 	return eventBus;
 }
 
-export function createPublishingCommandBus(
-	database: OrderDatabase,
+export function createPublishingCommandBus<Savepoint>(
+	store: TransactionalStore<Savepoint>,
+	orders: Orders,
 	eventBus: EventBus,
 	observe: CoffeeShopFactObserver,
 ): MiddlewareCommandBus<ScriptResult> {
-	const orders = new OrderRepository(database, observe);
 	const commandBus = new MiddlewareCommandBus<ScriptResult>(
 		[
 			new LoggingMiddleware(observe),
 			new PublishingMiddleware(eventBus, observe),
-			new TransactionMiddleware(database, observe),
+			new TransactionMiddleware(store, observe),
 		],
 		observe,
 	);
@@ -124,7 +126,12 @@ export function createEventBusCoffeeShopGraph(
 	const database = new OrderDatabase(seedOrders, observe);
 	return connectToBothBuses(
 		database,
-		createPublishingCommandBus(database, createEventBus(observe), observe),
+		createPublishingCommandBus(
+			database,
+			new OrderRepository(database, observe),
+			createEventBus(observe),
+			observe,
+		),
 		createDatabaseQueryBus(database, observe),
 		eventBusDiagram,
 		observe,

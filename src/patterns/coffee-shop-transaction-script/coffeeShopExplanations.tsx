@@ -3,6 +3,7 @@ import type {
 	ScriptResult,
 } from "../../domain/coffee-shop-transaction-script/types.ts";
 import type { Command } from "../../domain/command-bus/Command.ts";
+import type { Event } from "../../domain/event-bus/Event.ts";
 import type { Query } from "../../domain/query-bus/Query.ts";
 import { describeMiddlewareStep } from "../bus-middleware/describeMiddlewareStep.tsx";
 import patternsStyles from "../Explanation.module.css";
@@ -81,6 +82,7 @@ export const coffeeShopVocabulary = createVocabulary(catalog, {
 	subscribers: patternsStyles.eventHandler,
 	projection: patternsStyles.eventHandler,
 	projections: patternsStyles.eventHandler,
+	"event store": patternsStyles.database,
 	"read model": patternsStyles.database,
 	"read models": patternsStyles.database,
 	"event bus": patternsStyles.eventBus,
@@ -354,6 +356,28 @@ function describeStep(
 					"A row is plain data. It does not know which changes are allowed.",
 				summary: `looked up ${fact.id}.`,
 			};
+		case "EventsRead":
+			return {
+				tooltip:
+					fact.events.length > 0 ? (
+						<>
+							I find the events of {fact.orderId} and return them:{" "}
+							{listTypes(fact.events)}.
+						</>
+					) : (
+						<>I find no event for {fact.orderId}.</>
+					),
+				context:
+					"The status is not stored here. The events are the only source of truth.",
+				summary: `looked up the events of ${fact.orderId}.`,
+			};
+		case "EventsAppended":
+			return {
+				tooltip: <>I add {listTypes(fact.events)} at the end and confirm.</>,
+				context:
+					"Nothing is updated or deleted, so the table is also a complete audit log.",
+				summary: `added ${listTypes(fact.events)}.`,
+			};
 		case "CustomersFound":
 			return {
 				tooltip: (
@@ -515,6 +539,10 @@ function describeCarriedEvents(result: ScriptResult): string {
 	return eventTypes.length === 0
 		? ""
 		: ` The answer carries ${eventTypes.join(" and ")}.`;
+}
+
+function listTypes(events: readonly Event[]): string {
+	return events.map((event) => event.type).join(", ");
 }
 
 function listEventTypes({ events = [] }: OrderResult): readonly string[] {

@@ -43,7 +43,7 @@ function projectFact(
 		case "OrderSaved":
 			return { orders: saveOrder(state.orders, payload.order) };
 		case "TransactionRolledBack":
-			return { orders: payload.orders };
+			return { orders: payload.orders ?? state.orders };
 		case "CustomerNotified":
 			return {
 				lastNotification: `${payload.customerName}: ${payload.orderId} is ready`,

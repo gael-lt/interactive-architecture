@@ -1,6 +1,6 @@
 import type { MarkReady } from "../coffee-shop-command-bus/MarkReady.ts";
 import { OrderCommandHandler } from "../coffee-shop-command-bus/OrderCommandHandler.ts";
-import type { OrderRepository } from "../coffee-shop-repository/OrderRepository.ts";
+import type { Orders } from "../coffee-shop-repository/Orders.ts";
 import type {
 	CoffeeShopFactObserver,
 	ScriptResult,
@@ -10,7 +10,7 @@ import { toOrderResultWithEvents } from "./toOrderResultWithEvents.ts";
 
 export class MarkReadyHandler extends OrderCommandHandler<MarkReady> {
 	public constructor(
-		orders: OrderRepository,
+		orders: Orders,
 		observe: CoffeeShopFactObserver = () => {},
 	) {
 		super("MarkReadyHandler", orders, observe);

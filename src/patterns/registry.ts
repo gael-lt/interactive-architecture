@@ -4,6 +4,7 @@ import { CoffeeShopBusMiddlewareDiagram } from "./coffee-shop-bus-middleware/Cof
 import { CoffeeShopCommandBusDiagram } from "./coffee-shop-command-bus/CoffeeShopCommandBusDiagram.tsx";
 import { CoffeeShopDomainModelDiagram } from "./coffee-shop-domain-model/CoffeeShopDomainModelDiagram.tsx";
 import { CoffeeShopEventBusDiagram } from "./coffee-shop-event-bus/CoffeeShopEventBusDiagram.tsx";
+import { CoffeeShopEventSourcingDiagram } from "./coffee-shop-event-sourcing/CoffeeShopEventSourcingDiagram.tsx";
 import { CoffeeShopProjectionDiagram } from "./coffee-shop-projection/CoffeeShopProjectionDiagram.tsx";
 import { CoffeeShopQueryBusDiagram } from "./coffee-shop-query-bus/CoffeeShopQueryBusDiagram.tsx";
 import { CoffeeShopRepositoryDiagram } from "./coffee-shop-repository/CoffeeShopRepositoryDiagram.tsx";
@@ -11,6 +12,7 @@ import { CoffeeShopDiagram } from "./coffee-shop-transaction-script/CoffeeShopDi
 import { CommandBusPatternDiagram } from "./command-bus/CommandBusPatternDiagram.tsx";
 import { DomainModelPatternDiagram } from "./domain-model/DomainModelPatternDiagram.tsx";
 import { EventBusPatternDiagram } from "./event-bus/EventBusPatternDiagram.tsx";
+import { EventSourcingPatternDiagram } from "./event-sourcing/EventSourcingPatternDiagram.tsx";
 import { ProjectionPatternDiagram } from "./projection/ProjectionPatternDiagram.tsx";
 import { QueryBusPatternDiagram } from "./query-bus/QueryBusPatternDiagram.tsx";
 import { RepositoryPatternDiagram } from "./repository/RepositoryPatternDiagram.tsx";
@@ -28,6 +30,7 @@ export interface PatternRegistryEntry {
 		| "coffee-shop-query-bus"
 		| "coffee-shop-event-bus"
 		| "coffee-shop-projection"
+		| "coffee-shop-event-sourcing"
 		| "transaction-script"
 		| "domain-model"
 		| "repository"
@@ -35,7 +38,8 @@ export interface PatternRegistryEntry {
 		| "bus-middleware"
 		| "query-bus"
 		| "event-bus"
-		| "projection";
+		| "projection"
+		| "event-sourcing";
 	readonly track: PatternTrack;
 	readonly path: string;
 	readonly label: string;
@@ -109,6 +113,14 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		scene: CoffeeShopProjectionDiagram,
 	},
 	{
+		id: "coffee-shop-event-sourcing",
+		track: "journey",
+		path: "/journey/event-sourcing",
+		label: "8. Event Sourcing",
+		title: "Coffee Shop: Event Sourcing",
+		scene: CoffeeShopEventSourcingDiagram,
+	},
+	{
 		id: "transaction-script",
 		track: "patterns",
 		path: "/transaction-script",
@@ -171,6 +183,14 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		label: "Read Model Projection",
 		title: "Read Model Projection",
 		scene: ProjectionPatternDiagram,
+	},
+	{
+		id: "event-sourcing",
+		track: "patterns",
+		path: "/event-sourcing",
+		label: "Event Sourcing",
+		title: "Event Sourcing",
+		scene: EventSourcingPatternDiagram,
 	},
 ];
 

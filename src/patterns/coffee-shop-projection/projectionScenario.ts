@@ -1,8 +1,11 @@
+import type { TransactionalStore } from "../../domain/coffee-shop-bus-middleware/TransactionalStore.ts";
 import { GetOrderHandler } from "../../domain/coffee-shop-projection/GetOrderHandler.ts";
 import { GetPickupScreenHandler } from "../../domain/coffee-shop-projection/GetPickupScreenHandler.ts";
 import { OrderStatusProjection } from "../../domain/coffee-shop-projection/OrderStatusProjection.ts";
 import { PickupScreenProjection } from "../../domain/coffee-shop-projection/PickupScreenProjection.ts";
 import { ReadModelTable } from "../../domain/coffee-shop-projection/ReadModelTable.ts";
+import { OrderRepository } from "../../domain/coffee-shop-repository/OrderRepository.ts";
+import type { Orders } from "../../domain/coffee-shop-repository/Orders.ts";
 import { OrderDatabase } from "../../domain/coffee-shop-transaction-script/OrderDatabase.ts";
 import type { CoffeeShopFactObserver } from "../../domain/coffee-shop-transaction-script/types.ts";
 import {
@@ -86,6 +89,16 @@ export function createProjectionCoffeeShopGraph(
 	observe: CoffeeShopFactObserver,
 ): ProjectionGraph {
 	const database = new OrderDatabase(seedOrders, observe);
+	const orders = new OrderRepository(database, observe);
+	return connectProjections(database, database, orders, observe);
+}
+
+export function connectProjections<Savepoint>(
+	database: OrderDatabase,
+	store: TransactionalStore<Savepoint>,
+	orders: Orders,
+	observe: CoffeeShopFactObserver,
+): ProjectionGraph {
 	const { orderStatus, pickupScreen } = createReadModels(database, observe);
 	const eventBus = createEventBus(observe);
 	eventBus.register(new OrderStatusProjection(orderStatus, observe));
@@ -101,7 +114,7 @@ export function createProjectionCoffeeShopGraph(
 	return {
 		...connectToBothBuses(
 			database,
-			createPublishingCommandBus(database, eventBus, observe),
+			createPublishingCommandBus(store, orders, eventBus, observe),
 			queryBus,
 			diagram,
 			observe,

@@ -1,16 +1,10 @@
 import type { OrderEvent } from "../coffee-shop-event-bus/OrderEvent.ts";
+import { statusByEventType } from "../coffee-shop-event-bus/statusByEventType.ts";
 import type { OrderStatus } from "../coffee-shop-transaction-script/Order.ts";
 import type { CoffeeShopFactObserver } from "../coffee-shop-transaction-script/types.ts";
 import type { Event } from "../event-bus/Event.ts";
 import { OrderProjection } from "./OrderProjection.ts";
 import type { ReadModelTable } from "./ReadModelTable.ts";
-
-const statusByEventType: ReadonlyMap<string, OrderStatus> = new Map([
-	["OrderPlaced", "placed"],
-	["PreparationStarted", "preparing"],
-	["OrderMarkedReady", "ready"],
-	["OrderPickedUp", "picked-up"],
-]);
 
 export class OrderStatusProjection extends OrderProjection<OrderStatus> {
 	public constructor(

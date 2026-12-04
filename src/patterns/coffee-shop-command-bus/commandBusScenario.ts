@@ -8,6 +8,7 @@ import { PlaceOrderHandler } from "../../domain/coffee-shop-command-bus/PlaceOrd
 import { StartPreparingController } from "../../domain/coffee-shop-command-bus/StartPreparingController.ts";
 import { StartPreparingHandler } from "../../domain/coffee-shop-command-bus/StartPreparingHandler.ts";
 import { OrderRepository } from "../../domain/coffee-shop-repository/OrderRepository.ts";
+import type { Orders } from "../../domain/coffee-shop-repository/Orders.ts";
 import { Barista } from "../../domain/coffee-shop-transaction-script/Barista.ts";
 import { CustomerNotifier } from "../../domain/coffee-shop-transaction-script/CustomerNotifier.ts";
 import { GetOrderController } from "../../domain/coffee-shop-transaction-script/GetOrderController.ts";
@@ -85,7 +86,7 @@ export function registerHandlers(
 
 export function registerSharedHandlers(
 	commandBus: CommandBus<ScriptResult>,
-	orders: OrderRepository,
+	orders: Orders,
 	observe: CoffeeShopFactObserver,
 	toResult?: OrderResultFactory,
 ): void {

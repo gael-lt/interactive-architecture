@@ -1,6 +1,8 @@
 import { Handle, type Node, type NodeProps, Position } from "@xyflow/react";
+import type { OrderEvent } from "../../domain/coffee-shop-event-bus/OrderEvent.ts";
 import type { ReadModelRow } from "../../domain/coffee-shop-projection/ReadModelRow.ts";
 import type { OrderRow } from "../../domain/coffee-shop-transaction-script/Order.ts";
+import { EventTable } from "../event-sourcing/EventTable.tsx";
 import styles from "./OrderDatabaseNode.module.css";
 
 export interface ReadModelTableData {
@@ -11,6 +13,7 @@ export interface ReadModelTableData {
 
 export type OrderDatabaseNodeData = {
 	orders: readonly OrderRow[];
+	events?: readonly OrderEvent[];
 	readModels?: readonly ReadModelTableData[];
 };
 
@@ -43,32 +46,54 @@ export function OrderDatabaseNode({ data }: NodeProps<OrderDatabaseNodeType>) {
 				</div>
 			</div>
 			<div className={styles.tableSection}>
-				<table className={styles.table}>
-					{data.readModels ? <caption>Write model: orders</caption> : null}
-					<thead>
-						<tr>
-							<th>ID</th>
-							<th>Customer</th>
-							<th>Drinks</th>
-							<th>Status</th>
-						</tr>
-					</thead>
-					<tbody>
-						{data.orders.map((order) => (
-							<tr key={order.id}>
-								<td>{order.id}</td>
-								<td>{order.customerName}</td>
-								<td>{order.drinks.join(", ")}</td>
-								<td>{order.status}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
+				{data.events ? (
+					<EventTable
+						caption="Write model: events"
+						className={`${styles.table} ${styles.eventTable}`}
+						events={data.events}
+					/>
+				) : (
+					<OrderTable
+						orders={data.orders}
+						caption={data.readModels ? "Write model: orders" : null}
+					/>
+				)}
 				{data.readModels?.map((readModel) => (
 					<ReadModelTable key={readModel.name} {...readModel} />
 				))}
 			</div>
 		</div>
+	);
+}
+
+interface OrderTableProps {
+	readonly orders: readonly OrderRow[];
+	readonly caption: string | null;
+}
+
+function OrderTable({ orders, caption }: OrderTableProps) {
+	return (
+		<table className={styles.table}>
+			{caption ? <caption>{caption}</caption> : null}
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Customer</th>
+					<th>Drinks</th>
+					<th>Status</th>
+				</tr>
+			</thead>
+			<tbody>
+				{orders.map((order) => (
+					<tr key={order.id}>
+						<td>{order.id}</td>
+						<td>{order.customerName}</td>
+						<td>{order.drinks.join(", ")}</td>
+						<td>{order.status}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
 	);
 }
 

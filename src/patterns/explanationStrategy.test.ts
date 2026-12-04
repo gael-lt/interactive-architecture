@@ -9,6 +9,7 @@ import { coffeeShopBusMiddlewareDefinition } from "./coffee-shop-bus-middleware/
 import { coffeeShopCommandBusDefinition } from "./coffee-shop-command-bus/index.ts";
 import { coffeeShopDomainModelDefinition } from "./coffee-shop-domain-model/index.ts";
 import { coffeeShopEventBusDefinition } from "./coffee-shop-event-bus/index.ts";
+import { coffeeShopEventSourcingDefinition } from "./coffee-shop-event-sourcing/index.ts";
 import { coffeeShopProjectionDefinition } from "./coffee-shop-projection/index.ts";
 import { coffeeShopQueryBusDefinition } from "./coffee-shop-query-bus/index.ts";
 import { coffeeShopRepositoryDefinition } from "./coffee-shop-repository/index.ts";
@@ -25,6 +26,10 @@ import {
 	domainModelDefinition,
 } from "./domain-model/index.ts";
 import { eventBusActions, eventBusDefinition } from "./event-bus/index.ts";
+import {
+	eventSourcingActions,
+	eventSourcingDefinition,
+} from "./event-sourcing/index.ts";
 import { projectionActions, projectionDefinition } from "./projection/index.ts";
 import { queryBusActions, queryBusDefinition } from "./query-bus/index.ts";
 import { repositoryActions, repositoryDefinition } from "./repository/index.ts";
@@ -256,6 +261,28 @@ const walkthroughs: readonly (readonly [string, () => Promise<Walkthrough>])[] =
 				[
 					`coffee shop projection: ${name}`,
 					() => walkThrough(coffeeShopProjectionDefinition, action),
+				] as const,
+		),
+		...Object.entries({
+			...coffeeShopStageActions,
+			"get unknown order": coffeeShopActions.getOrder("unknown"),
+		}).map(
+			([name, action]) =>
+				[
+					`coffee shop event sourcing: ${name}`,
+					() => walkThrough(coffeeShopEventSourcingDefinition, action),
+				] as const,
+		),
+		...Object.entries({
+			"change color": eventSourcingActions.changeColor("item-1", "rose"),
+			"read item": eventSourcingActions.readItem("item-1"),
+			"read past item": eventSourcingActions.readItem("item-1", 1),
+			"read item before creation": eventSourcingActions.readItem("item-2", 1),
+		}).map(
+			([name, action]) =>
+				[
+					`event sourcing: ${name}`,
+					() => walkThrough(eventSourcingDefinition, action),
 				] as const,
 		),
 		[

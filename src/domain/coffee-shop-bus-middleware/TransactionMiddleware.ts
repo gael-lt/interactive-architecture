@@ -1,6 +1,4 @@
 import type { CommandMiddleware } from "../bus-middleware/CommandMiddleware.ts";
-import type { OrderRow } from "../coffee-shop-transaction-script/Order.ts";
-import type { OrderDatabase } from "../coffee-shop-transaction-script/OrderDatabase.ts";
 import type {
 	CoffeeShopFact,
 	CoffeeShopFactObserver,
@@ -8,15 +6,16 @@ import type {
 } from "../coffee-shop-transaction-script/types.ts";
 import type { Command } from "../command-bus/Command.ts";
 import { ObservedComponent } from "../shared/ObservedComponent.ts";
+import type { TransactionalStore } from "./TransactionalStore.ts";
 
-export class TransactionMiddleware
+export class TransactionMiddleware<Savepoint>
 	extends ObservedComponent<CoffeeShopFact>
 	implements CommandMiddleware<ScriptResult>
 {
-	private readonly database: OrderDatabase;
+	private readonly database: TransactionalStore<Savepoint>;
 
 	public constructor(
-		database: OrderDatabase,
+		database: TransactionalStore<Savepoint>,
 		observe: CoffeeShopFactObserver = () => {},
 	) {
 		super("TransactionMiddleware", observe);
@@ -51,7 +50,7 @@ export class TransactionMiddleware
 
 	private async runOrRollBack(
 		next: () => Promise<ScriptResult>,
-		savepoint: readonly OrderRow[],
+		savepoint: Savepoint,
 	): Promise<ScriptResult> {
 		try {
 			return await next();
@@ -63,7 +62,7 @@ export class TransactionMiddleware
 
 	private async endTransaction(
 		result: ScriptResult,
-		savepoint: readonly OrderRow[],
+		savepoint: Savepoint,
 	): Promise<void> {
 		if (result.kind === "rejected") {
 			return this.rollBack("the command was refused, so I undo it", savepoint);
@@ -75,7 +74,7 @@ export class TransactionMiddleware
 
 	private async rollBack(
 		decision: string,
-		savepoint: readonly OrderRow[],
+		savepoint: Savepoint,
 	): Promise<void> {
 		this.decide(false, decision);
 		this.ask("to roll back the transaction");

@@ -52,11 +52,15 @@ export function getProjectionCoffeeShopExplanation(
 	const [speakerId] = event.subjectIds;
 	return explainCoffeeShopStep(
 		event,
-		{
-			...selectEventBusContexts(speakerId),
-			...stageContexts,
-			...speakerContexts[speakerId],
-		},
+		selectProjectionContexts(speakerId),
 		describeRecording(event),
 	);
+}
+
+export function selectProjectionContexts(speakerId: string): StageContexts {
+	return {
+		...selectEventBusContexts(speakerId),
+		...stageContexts,
+		...speakerContexts[speakerId],
+	};
 }

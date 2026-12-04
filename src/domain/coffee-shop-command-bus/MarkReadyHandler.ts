@@ -1,4 +1,4 @@
-import type { OrderRepository } from "../coffee-shop-repository/OrderRepository.ts";
+import type { Orders } from "../coffee-shop-repository/Orders.ts";
 import { toOrderResult } from "../coffee-shop-repository/toOrderResult.ts";
 import type { CustomerNotifier } from "../coffee-shop-transaction-script/CustomerNotifier.ts";
 import type {
@@ -13,7 +13,7 @@ export class MarkReadyHandler extends OrderCommandHandler<MarkReady> {
 	private readonly notifier: CustomerNotifier;
 
 	public constructor(
-		orders: OrderRepository,
+		orders: Orders,
 		notifier: CustomerNotifier,
 		observe: CoffeeShopFactObserver = () => {},
 	) {

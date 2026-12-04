@@ -1,5 +1,5 @@
 import type { Order } from "../coffee-shop-domain-model/Order.ts";
-import type { OrderRepository } from "../coffee-shop-repository/OrderRepository.ts";
+import type { Orders } from "../coffee-shop-repository/Orders.ts";
 import { toOrderResult } from "../coffee-shop-repository/toOrderResult.ts";
 import type {
 	CoffeeShopFactObserver,
@@ -17,12 +17,12 @@ export abstract class OrderCommandHandler<CommandType extends Command>
 	implements CommandHandler<CommandType, ScriptResult>
 {
 	public readonly handlerId: string;
-	protected readonly orders: OrderRepository;
+	protected readonly orders: Orders;
 	protected readonly toResult: OrderResultFactory;
 
 	protected constructor(
 		id: string,
-		orders: OrderRepository,
+		orders: Orders,
 		observe: CoffeeShopFactObserver,
 		toResult: OrderResultFactory = toOrderResult,
 	) {

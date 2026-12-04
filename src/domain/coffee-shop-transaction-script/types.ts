@@ -1,4 +1,5 @@
 import type { MiddlewareFact } from "../bus-middleware/types.ts";
+import type { OrderEvent } from "../coffee-shop-event-bus/OrderEvent.ts";
 import type { ReadModelRow } from "../coffee-shop-projection/ReadModelRow.ts";
 import type { CommandBusFact } from "../command-bus/types.ts";
 import type { Event } from "../event-bus/Event.ts";
@@ -90,11 +91,21 @@ export type CoffeeShopFact =
 			readonly tableName: string;
 			readonly answer: string;
 	  }
+	| {
+			readonly kind: "EventsRead";
+			readonly orderId: OrderId;
+			readonly events: readonly OrderEvent[];
+	  }
+	| {
+			readonly kind: "EventsAppended";
+			readonly events: readonly OrderEvent[];
+	  }
 	| { readonly kind: "TransactionStarted" }
 	| { readonly kind: "TransactionCommitted" }
 	| {
 			readonly kind: "TransactionRolledBack";
-			readonly orders: readonly OrderRow[];
+			readonly orders?: readonly OrderRow[];
+			readonly events?: readonly OrderEvent[];
 	  }
 	| {
 			readonly kind: "CustomerNotified";

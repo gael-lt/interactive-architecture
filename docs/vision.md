@@ -76,7 +76,7 @@ When an order becomes ready, the customer is notified.
 | Rules worth protecting (Domain Model)                        | The lifecycle is a state machine with several transitions to guard. |
 | A reaction outside the main flow (Event Bus)                 | Notifying the customer when an order is ready.                      |
 | Screens shaped differently from the write model (Projection) | An order's status and the pickup screen, both from the same orders. |
-| History that matters (Event Sourcing)                        | "What happened to order 42?" and preparation times.                 |
+| History that matters (Event Sourcing)                        | "What happened to order 42?"                                        |
 
 ## The journey
 
@@ -150,7 +150,8 @@ The repository stores the aggregate's events instead of its state. Loading an or
 Key moments:
 
 - Only the repository implementation changes. Command handlers, projections, and query handlers stay exactly the same.
-- A new read model, such as average preparation time, is built by replaying past events, including orders placed before it existed.
+- The events are the data, so they are also a complete audit log. The history cannot disagree with the orders.
+- An order can be seen as it was at any past moment, and no business information is lost.
 
 ## Pattern catalog
 

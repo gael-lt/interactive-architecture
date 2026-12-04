@@ -16,6 +16,7 @@ describe("pattern registry routing", () => {
 			"/journey/query-bus",
 			"/journey/event-bus",
 			"/journey/projection",
+			"/journey/event-sourcing",
 			"/transaction-script",
 			"/domain-model",
 			"/repository",
@@ -24,6 +25,7 @@ describe("pattern registry routing", () => {
 			"/query-bus",
 			"/event-bus",
 			"/projection",
+			"/event-sourcing",
 		]);
 	});
 

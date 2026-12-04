@@ -22,12 +22,13 @@ An action executes the domain **once**. The emitted domain facts are adapted int
 | **Query Bus**             | A client asks for an item's color or shape, and one handler returns a result through the bus.        |
 | **Event Bus**             | A client publishes shape or color events, and the bus broadcasts them to every matching subscriber.  |
 | **Read Model Projection** | A projection turns color events into a list of items by color, ready for a client to read.           |
+| **Event Sourcing**        | Every change is kept as an event, so an item can be read as it is now or as it was in the past.      |
 
 Choose a pattern in the sidebar and start an action from its client node. Use **Next** in the explanation tooltip to apply each step, **Previous** to go back one step, and **End** to acknowledge the final step. A new action can start only after the current action is complete.
 
 ## Journey
 
-The journey follows one coffee shop as its architecture evolves. Eight stages are available: **Transaction Script** at `/journey/transaction-script`, **Domain Model** at `/journey/domain-model`, **Repository** at `/journey/repository`, **Command Bus** at `/journey/command-bus`, **Bus Middleware** at `/journey/bus-middleware`, **Query Bus** at `/journey/query-bus`, **Event Bus** at `/journey/event-bus`, and **Projection and CQRS** at `/journey/projection`. See the [vision](docs/vision.md) for the planned stages.
+The journey follows one coffee shop as its architecture evolves. All nine stages are available: **Transaction Script** at `/journey/transaction-script`, **Domain Model** at `/journey/domain-model`, **Repository** at `/journey/repository`, **Command Bus** at `/journey/command-bus`, **Bus Middleware** at `/journey/bus-middleware`, **Query Bus** at `/journey/query-bus`, **Event Bus** at `/journey/event-bus`, **Projection and CQRS** at `/journey/projection`, and **Event Sourcing** at `/journey/event-sourcing`. See the [vision](docs/vision.md) for the problem each stage fixes.
 
 ## Developer workflows
 

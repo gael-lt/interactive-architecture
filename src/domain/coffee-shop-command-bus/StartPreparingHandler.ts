@@ -1,4 +1,4 @@
-import type { OrderRepository } from "../coffee-shop-repository/OrderRepository.ts";
+import type { Orders } from "../coffee-shop-repository/Orders.ts";
 import type {
 	CoffeeShopFactObserver,
 	ScriptResult,
@@ -12,7 +12,7 @@ import type { StartPreparing } from "./StartPreparing.ts";
 
 export class StartPreparingHandler extends OrderCommandHandler<StartPreparing> {
 	public constructor(
-		orders: OrderRepository,
+		orders: Orders,
 		observe: CoffeeShopFactObserver = () => {},
 		toResult?: OrderResultFactory,
 	) {

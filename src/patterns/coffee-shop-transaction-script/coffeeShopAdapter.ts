@@ -164,6 +164,12 @@ function getSubjectIds(
 					? coffeeShopComponentIds.repository
 					: workerId,
 			];
+		case "EventsRead":
+		case "EventsAppended":
+			return [
+				coffeeShopComponentIds.database,
+				coffeeShopComponentIds.repository,
+			];
 		case "OrderDecided":
 			return [coffeeShopComponentIds.order, workerId];
 		case "EventPublished":

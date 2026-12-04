@@ -1,7 +1,4 @@
-import type {
-	OrderEvent,
-	OrderEventDetails,
-} from "../coffee-shop-event-bus/OrderEvent.ts";
+import type { OrderEvent } from "../coffee-shop-event-bus/OrderEvent.ts";
 import { OrderMarkedReady } from "../coffee-shop-event-bus/OrderMarkedReady.ts";
 import { OrderPickedUp } from "../coffee-shop-event-bus/OrderPickedUp.ts";
 import { OrderPlaced } from "../coffee-shop-event-bus/OrderPlaced.ts";
@@ -27,7 +24,7 @@ export interface OrderDetails {
 	readonly status: OrderStatus;
 }
 
-type OrderEventType = new (details: OrderEventDetails) => OrderEvent;
+type OrderEventType = new (details: OrderDetails) => OrderEvent;
 
 export type OrderDecision =
 	| { readonly accepted: true; readonly order: Order }
