@@ -6,9 +6,9 @@ test("Bus middleware logs every command", async ({ page }) => {
 
 	const changeShape = page.getByRole("button", { name: "Change shape" });
 	await changeShape.click();
-	await completeCurrentAction(page, 11);
+	await completeCurrentAction(page, 12);
 	await expect(changeShape).toBeEnabled();
 
 	await page.getByRole("button", { name: "Change color" }).click();
-	await completeCurrentAction(page, 11);
+	await completeCurrentAction(page, 12);
 });

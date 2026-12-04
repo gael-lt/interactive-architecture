@@ -23,7 +23,9 @@ export class EventBus extends ObservedComponent<EventBusFact> {
 			(handler) => handler.subscriberId,
 		);
 		this.emit({ kind: "SubscribersSelected", event, subscriberIds });
-		this.emit({ kind: "EventBroadcast", event, subscriberIds });
+		if (subscriberIds.length > 0) {
+			this.emit({ kind: "EventBroadcast", event, subscriberIds });
+		}
 
 		for (const handler of matchingHandlers) {
 			await handler.handle(event);

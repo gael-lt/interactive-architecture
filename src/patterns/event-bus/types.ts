@@ -10,9 +10,9 @@ import type { PatternGraph, PatternSceneState } from "../types.ts";
 export const eventBusComponentIds = {
 	client: "event-bus-client",
 	bus: "event-bus",
-	shapeSubscriber: "when-shape-has-changed-do-something",
-	secondShapeSubscriber: "when-shape-has-changed-do-something-else",
-	colorSubscriber: "when-color-has-changed-do-something",
+	shapeSubscriber: "WhenShapeHasChangedDoSomething",
+	secondShapeSubscriber: "WhenShapeHasChangedDoSomethingElse",
+	colorSubscriber: "WhenColorHasChangedDoSomething",
 } as const;
 
 export type EventBusEvent = SemanticEvent<EventBusFact["kind"], EventBusFact>;

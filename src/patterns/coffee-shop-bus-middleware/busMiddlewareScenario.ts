@@ -10,6 +10,7 @@ import {
 	commandBusComponents,
 	commandBusEdges,
 	connectToCommandBus,
+	registerHandlers,
 } from "../coffee-shop-command-bus/commandBusScenario.ts";
 import {
 	connect,
@@ -66,11 +67,13 @@ export function createMiddlewareCommandBus(
 	database: OrderDatabase,
 	observe: CoffeeShopFactObserver,
 ): MiddlewareCommandBus<ScriptResult> {
-	return new MiddlewareCommandBus(
+	const commandBus = new MiddlewareCommandBus<ScriptResult>(
 		[
 			new LoggingMiddleware(observe),
 			new TransactionMiddleware(database, observe),
 		],
 		observe,
 	);
+	registerHandlers(commandBus, database, observe);
+	return commandBus;
 }

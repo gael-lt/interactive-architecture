@@ -7,12 +7,12 @@ import type { MiddlewareFact, MiddlewareFactObserver } from "./types.ts";
 
 export class MiddlewareCommandBus<Result> extends CommandBus<Result> {
 	private readonly pipeline: readonly CommandMiddleware<Result>[];
-	private readonly observeMiddleware: MiddlewareFactObserver;
+	private readonly observeMiddleware: MiddlewareFactObserver<Result>;
 
 	public constructor(
 		pipeline: readonly CommandMiddleware<Result>[],
 		observe: DomainFactObserver<
-			CommandBusFact<Result> | MiddlewareFact
+			CommandBusFact<Result> | MiddlewareFact<Result>
 		> = () => {},
 	) {
 		super(observe);
@@ -43,7 +43,17 @@ export class MiddlewareCommandBus<Result> extends CommandBus<Result> {
 			middlewareId: middleware.id,
 		});
 		return middleware.handle(command, () =>
-			this.runFrom(position + 1, command),
+			this.runAfter(position, middleware.id, command),
 		);
+	}
+
+	private async runAfter(
+		position: number,
+		middlewareId: string,
+		command: Command,
+	): Promise<Result> {
+		const result = await this.runFrom(position + 1, command);
+		this.observeMiddleware({ kind: "MiddlewareResumed", middlewareId, result });
+		return result;
 	}
 }

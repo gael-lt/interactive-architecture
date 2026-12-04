@@ -2,7 +2,7 @@ import type { Command } from "../command-bus/Command.ts";
 import type { CommandBusFact } from "../command-bus/types.ts";
 import type { DomainFactObserver } from "../shared/ObservedComponent.ts";
 
-export type MiddlewareFact =
+export type MiddlewareFact<Result = unknown> =
 	| {
 			readonly kind: "PipelineStarted";
 			readonly firstMiddlewareId: string;
@@ -19,13 +19,20 @@ export type MiddlewareFact =
 			readonly logEntry?: string;
 	  }
 	| {
+			readonly kind: "MiddlewareResumed";
+			readonly middlewareId: string;
+			readonly result: Result;
+	  }
+	| {
 			readonly kind: "MiddlewareReturned";
 			readonly middlewareId: string;
 			readonly work: string;
 			readonly logEntry?: string;
 	  };
 
-export type MiddlewareFactObserver = DomainFactObserver<MiddlewareFact>;
+export type MiddlewareFactObserver<Result = unknown> = DomainFactObserver<
+	MiddlewareFact<Result>
+>;
 
 export type BusMiddlewareFact = CommandBusFact | MiddlewareFact;
 

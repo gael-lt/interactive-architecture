@@ -45,6 +45,18 @@ export class MiddlewareQueryBus<Result> extends QueryBus<Result> {
 			query,
 			middlewareId: middleware.id,
 		});
-		return middleware.handle(query, () => this.runFrom(position + 1, query));
+		return middleware.handle(query, () =>
+			this.runAfter(position, middleware.id, query),
+		);
+	}
+
+	private async runAfter(
+		position: number,
+		middlewareId: string,
+		query: Query<Result>,
+	): Promise<Result> {
+		const result = await this.runFrom(position + 1, query);
+		this.observeMiddleware({ kind: "QueryMiddlewareResumed", middlewareId });
+		return result;
 	}
 }

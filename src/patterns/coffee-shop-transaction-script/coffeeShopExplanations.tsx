@@ -1,9 +1,13 @@
-import type { ScriptResult } from "../../domain/coffee-shop-transaction-script/types.ts";
+import type {
+	OrderResult,
+	ScriptResult,
+} from "../../domain/coffee-shop-transaction-script/types.ts";
 import type { Command } from "../../domain/command-bus/Command.ts";
 import type { Query } from "../../domain/query-bus/Query.ts";
 import { describeMiddlewareStep } from "../bus-middleware/describeMiddlewareStep.tsx";
 import patternsStyles from "../Explanation.module.css";
 import type { Vocabulary } from "../emphasis.tsx";
+import { describeEventBusStep } from "../event-bus/describeEventBusStep.tsx";
 import type { PatternExplanation } from "../explanationTypes.ts";
 import { describeQueryMiddlewareStep } from "../query-bus/describeQueryMiddlewareStep.tsx";
 import {
@@ -24,6 +28,7 @@ const componentStyles: Readonly<Record<string, string | undefined>> = {
 	[coffeeShopComponentIds.pickupScreen]: patternsStyles.transactionClient,
 	[coffeeShopComponentIds.commandBus]: patternsStyles.commandBus,
 	[coffeeShopComponentIds.loggingMiddleware]: patternsStyles.middleware,
+	[coffeeShopComponentIds.publishingMiddleware]: patternsStyles.middleware,
 	[coffeeShopComponentIds.transactionMiddleware]: patternsStyles.middleware,
 	[coffeeShopComponentIds.placeOrderHandler]: patternsStyles.commandHandler,
 	[coffeeShopComponentIds.startPreparingHandler]: patternsStyles.commandHandler,
@@ -33,6 +38,8 @@ const componentStyles: Readonly<Record<string, string | undefined>> = {
 	[coffeeShopComponentIds.queryLoggingMiddleware]: patternsStyles.middleware,
 	[coffeeShopComponentIds.getOrderHandler]: patternsStyles.queryHandler,
 	[coffeeShopComponentIds.getPickupScreenHandler]: patternsStyles.queryHandler,
+	[coffeeShopComponentIds.eventBus]: patternsStyles.eventBus,
+	[coffeeShopComponentIds.notifyCustomer]: patternsStyles.eventHandler,
 	[coffeeShopComponentIds.order]: patternsStyles.aggregate,
 	[coffeeShopComponentIds.repository]: patternsStyles.repository,
 	[coffeeShopComponentIds.notifier]: patternsStyles.eventHandler,
@@ -62,6 +69,15 @@ export const coffeeShopVocabulary = createVocabulary(catalog, {
 	queries: patternsStyles.query,
 	GetOrder: patternsStyles.query,
 	GetPickupScreen: patternsStyles.query,
+	event: patternsStyles.event,
+	events: patternsStyles.event,
+	OrderPlaced: patternsStyles.event,
+	PreparationStarted: patternsStyles.event,
+	OrderMarkedReady: patternsStyles.event,
+	OrderPickedUp: patternsStyles.event,
+	subscriber: patternsStyles.eventHandler,
+	subscribers: patternsStyles.eventHandler,
+	"event bus": patternsStyles.eventBus,
 	"command bus": patternsStyles.commandBus,
 	"query bus": patternsStyles.queryBus,
 	bus: patternsStyles.commandBus,
@@ -105,9 +121,10 @@ export function getCoffeeShopExplanation(
 export function explainCoffeeShopStep(
 	event: CoffeeShopEvent,
 	stageContexts: StageContexts,
+	decisionNote = "",
 ): PatternExplanation {
 	const [speakerId, listenerId = speakerId] = event.subjectIds;
-	const step = describeStep(event, speakerId, listenerId);
+	const step = describeStep(event, speakerId, listenerId, decisionNote);
 	const vocabulary = event.subjectIds.some((id) =>
 		queryComponentIds.includes(id),
 	)
@@ -123,6 +140,7 @@ function describeStep(
 	{ payload: fact }: CoffeeShopEvent,
 	speakerId: string,
 	listenerId: string,
+	decisionNote: string,
 ): StepText {
 	switch (fact.kind) {
 		case "RequestSent":
@@ -173,11 +191,39 @@ function describeStep(
 		case "MiddlewareContinued":
 		case "MiddlewareReturned":
 			return describeMiddlewareStep(catalog, fact, listenerId);
+		case "MiddlewareResumed": {
+			const step = describeMiddlewareStep(catalog, fact, listenerId);
+			return {
+				...step,
+				tooltip: (
+					<>
+						{step.tooltip}
+						{describeCarriedEvents(fact.result)}
+					</>
+				),
+			};
+		}
 		case "QueryPipelineStarted":
 		case "QueryMiddlewareCalled":
 		case "QueryMiddlewareContinued":
+		case "QueryMiddlewareResumed":
 		case "QueryMiddlewareReturned":
 			return describeQueryMiddlewareStep(catalog, fact, listenerId);
+		case "EventPublished":
+		case "EventReceived":
+		case "SubscribersSelected":
+		case "EventBroadcast":
+		case "SubscriberDelivered":
+		case "PublicationReturned":
+		case "PublicationCompleted":
+			return describeEventBusStep(catalog, fact, listenerId);
+		case "ReactionStarted":
+			return {
+				tooltip: <>I receive the {fact.event.type} event. I need to react.</>,
+				context:
+					"The event says who to tell, so the subscriber does not load the order.",
+				summary: `received ${fact.event.type}.`,
+			};
 		case "TransactionStarted":
 			return {
 				tooltip: <>I start a transaction and confirm.</>,
@@ -341,7 +387,7 @@ function describeStep(
 			return {
 				tooltip: (
 					<>
-						<strong>Decision:</strong> {fact.decision}. I answer{" "}
+						<strong>Decision:</strong> {fact.decision}. {decisionNote}I answer{" "}
 						{renderComponentName(catalog, listenerId)}.
 					</>
 				),
@@ -425,12 +471,23 @@ function describeRuleOwnership(controllerId: string): string {
 function describeReturn(result: ScriptResult): string {
 	switch (result.kind) {
 		case "order":
-			return `Everything is done. I return ${result.order.id}`;
+			return `Everything is done. I return ${[result.order.id, ...listEventTypes(result)].join(" and ")}`;
 		case "pickup-screen":
 			return "Everything is done. I return the customer names";
 		case "rejected":
 			return "I stop here. I return the refusal";
 	}
+}
+
+function describeCarriedEvents(result: ScriptResult): string {
+	const eventTypes = result.kind === "order" ? listEventTypes(result) : [];
+	return eventTypes.length === 0
+		? ""
+		: ` The answer carries ${eventTypes.join(" and ")}.`;
+}
+
+function listEventTypes({ events = [] }: OrderResult): readonly string[] {
+	return events.map((event) => event.type);
 }
 
 function describeAnswer(result: ScriptResult): string {

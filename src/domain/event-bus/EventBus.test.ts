@@ -69,8 +69,8 @@ describe("EventBus", () => {
 		]);
 		expect(facts[2]).toMatchObject({
 			subscriberIds: [
-				"when-shape-has-changed-do-something",
-				"when-shape-has-changed-do-something-else",
+				"WhenShapeHasChangedDoSomething",
+				"WhenShapeHasChangedDoSomethingElse",
 			],
 		});
 		expect(
@@ -78,8 +78,8 @@ describe("EventBus", () => {
 				.filter((fact) => fact.kind === "SubscriberDelivered")
 				.map((fact) => fact.subscriberId),
 		).toEqual([
-			"when-shape-has-changed-do-something",
-			"when-shape-has-changed-do-something-else",
+			"WhenShapeHasChangedDoSomething",
+			"WhenShapeHasChangedDoSomethingElse",
 		]);
 	});
 
@@ -92,7 +92,7 @@ describe("EventBus", () => {
 		expect(facts).toHaveLength(7);
 		expect(facts[4]).toMatchObject({
 			kind: "SubscriberDelivered",
-			subscriberId: "when-color-has-changed-do-something",
+			subscriberId: "WhenColorHasChangedDoSomething",
 		});
 	});
 
@@ -105,7 +105,6 @@ describe("EventBus", () => {
 		expect(facts.map((fact) => fact.kind)).toEqual([
 			"EventReceived",
 			"SubscribersSelected",
-			"EventBroadcast",
 			"PublicationReturned",
 		]);
 		expect(facts[1]).toMatchObject({ subscriberIds: [] });

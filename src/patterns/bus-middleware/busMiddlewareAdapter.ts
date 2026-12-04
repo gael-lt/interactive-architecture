@@ -31,6 +31,7 @@ function getSubjectIds(fact: BusMiddlewareFact): readonly string[] {
 		case "PipelineStarted":
 		case "MiddlewareCalled":
 		case "MiddlewareContinued":
+		case "MiddlewareResumed":
 		case "MiddlewareReturned":
 			return getMiddlewareSubjectIds(fact, busMiddlewareComponentIds.bus);
 		default:

@@ -5,7 +5,7 @@ import type { ShapeHasChanged } from "./ShapeHasChanged.ts";
 export class WhenShapeHasChangedDoSomething
 	implements EventHandler<ShapeHasChanged>
 {
-	public readonly subscriberId = "when-shape-has-changed-do-something";
+	public readonly subscriberId = "WhenShapeHasChangedDoSomething";
 
 	public shouldHandle(event: Event): event is ShapeHasChanged {
 		return event.type === "ShapeHasChanged";

@@ -3,6 +3,7 @@ import { BusMiddlewarePatternDiagram } from "./bus-middleware/BusMiddlewarePatte
 import { CoffeeShopBusMiddlewareDiagram } from "./coffee-shop-bus-middleware/CoffeeShopBusMiddlewareDiagram.tsx";
 import { CoffeeShopCommandBusDiagram } from "./coffee-shop-command-bus/CoffeeShopCommandBusDiagram.tsx";
 import { CoffeeShopDomainModelDiagram } from "./coffee-shop-domain-model/CoffeeShopDomainModelDiagram.tsx";
+import { CoffeeShopEventBusDiagram } from "./coffee-shop-event-bus/CoffeeShopEventBusDiagram.tsx";
 import { CoffeeShopQueryBusDiagram } from "./coffee-shop-query-bus/CoffeeShopQueryBusDiagram.tsx";
 import { CoffeeShopRepositoryDiagram } from "./coffee-shop-repository/CoffeeShopRepositoryDiagram.tsx";
 import { CoffeeShopDiagram } from "./coffee-shop-transaction-script/CoffeeShopDiagram.tsx";
@@ -23,6 +24,7 @@ export interface PatternRegistryEntry {
 		| "coffee-shop-command-bus"
 		| "coffee-shop-bus-middleware"
 		| "coffee-shop-query-bus"
+		| "coffee-shop-event-bus"
 		| "transaction-script"
 		| "domain-model"
 		| "repository"
@@ -85,6 +87,14 @@ export const patternRegistry: readonly PatternRegistryEntry[] = [
 		label: "5. Query Bus",
 		title: "Coffee Shop: Query Bus",
 		scene: CoffeeShopQueryBusDiagram,
+	},
+	{
+		id: "coffee-shop-event-bus",
+		track: "journey",
+		path: "/journey/event-bus",
+		label: "6. Event Bus",
+		title: "Coffee Shop: Event Bus",
+		scene: CoffeeShopEventBusDiagram,
 	},
 	{
 		id: "transaction-script",

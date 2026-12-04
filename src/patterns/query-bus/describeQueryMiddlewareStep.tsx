@@ -50,6 +50,13 @@ export function describeQueryMiddlewareStep(
 					"This middleware only knows queries. Commands have their own, on the other bus.",
 				summary: `told ${listenerName} to continue.`,
 			};
+		case "QueryMiddlewareResumed":
+			return {
+				tooltip: <>I pass the answer back to {listener}.</>,
+				context:
+					"The middleware told the bus to continue, so it receives the answer first.",
+				summary: `passed the answer back to ${listenerName}.`,
+			};
 		case "QueryMiddlewareReturned":
 			return {
 				tooltip: (

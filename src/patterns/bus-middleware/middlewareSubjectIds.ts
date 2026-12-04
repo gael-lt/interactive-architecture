@@ -8,6 +8,7 @@ export function getMiddlewareSubjectIds(
 		case "PipelineStarted":
 			return [busId];
 		case "MiddlewareCalled":
+		case "MiddlewareResumed":
 			return [busId, fact.middlewareId];
 		case "MiddlewareContinued":
 		case "MiddlewareReturned":

@@ -32,11 +32,17 @@ const handlerContexts: StageContexts = {
 export function getQueryBusCoffeeShopExplanation(
 	event: CoffeeShopEvent,
 ): PatternExplanation {
-	const [speakerId] = event.subjectIds;
-	return explainCoffeeShopStep(event, {
+	return explainCoffeeShopStep(
+		event,
+		selectQueryBusContexts(event.subjectIds[0]),
+	);
+}
+
+export function selectQueryBusContexts(speakerId: string): StageContexts {
+	return {
 		...selectBusMiddlewareContexts(speakerId),
 		...selectSpeakerContexts(speakerId),
-	});
+	};
 }
 
 function selectSpeakerContexts(speakerId: string): StageContexts {

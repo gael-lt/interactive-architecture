@@ -1,11 +1,19 @@
 import type { MiddlewareFact } from "../bus-middleware/types.ts";
 import type { CommandBusFact } from "../command-bus/types.ts";
+import type { Event } from "../event-bus/Event.ts";
+import type { EventBusFact } from "../event-bus/types.ts";
 import type { QueryBusFact, QueryMiddlewareFact } from "../query-bus/types.ts";
 import type { DomainFactObserver } from "../shared/ObservedComponent.ts";
 import type { CustomerName, OrderId, OrderRow, OrderStatus } from "./Order.ts";
 
+export interface OrderResult {
+	readonly kind: "order";
+	readonly order: OrderRow;
+	readonly events?: readonly Event[];
+}
+
 export type ScriptResult =
-	| { readonly kind: "order"; readonly order: OrderRow }
+	| OrderResult
 	| {
 			readonly kind: "pickup-screen";
 			readonly customerNames: readonly CustomerName[];
@@ -15,7 +23,8 @@ export type ScriptResult =
 export type CoffeeShopFact =
 	| CommandBusFact<ScriptResult>
 	| QueryBusFact<ScriptResult>
-	| MiddlewareFact
+	| EventBusFact
+	| MiddlewareFact<ScriptResult>
 	| QueryMiddlewareFact
 	| {
 			readonly kind: "RequestSent";
@@ -56,8 +65,14 @@ export type CoffeeShopFact =
 			readonly kind: "OrderDecided";
 			readonly accepted: boolean;
 			readonly decision: string;
+			readonly events?: readonly Event[];
 	  }
 	| { readonly kind: "OrderSaved"; readonly order: OrderRow }
+	| {
+			readonly kind: "ReactionStarted";
+			readonly event: Event;
+			readonly subscriberId: string;
+	  }
 	| { readonly kind: "TransactionStarted" }
 	| { readonly kind: "TransactionCommitted" }
 	| {

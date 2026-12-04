@@ -45,6 +45,7 @@ function describeStep(fact: BusMiddlewareFact, listenerId: string): StepText {
 		case "PipelineStarted":
 		case "MiddlewareCalled":
 		case "MiddlewareContinued":
+		case "MiddlewareResumed":
 		case "MiddlewareReturned":
 			return describeMiddlewareStep(catalog, fact, listenerId);
 		default:

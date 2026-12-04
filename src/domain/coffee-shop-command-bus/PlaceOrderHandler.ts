@@ -1,12 +1,14 @@
 import { ORDER_COMPONENT, Order } from "../coffee-shop-domain-model/Order.ts";
 import type { OrderRepository } from "../coffee-shop-repository/OrderRepository.ts";
-import { toOrderResult } from "../coffee-shop-repository/toOrderResult.ts";
 import type {
 	CoffeeShopFactObserver,
 	ScriptResult,
 } from "../coffee-shop-transaction-script/types.ts";
 import type { Command } from "../command-bus/Command.ts";
-import { OrderCommandHandler } from "./OrderCommandHandler.ts";
+import {
+	OrderCommandHandler,
+	type OrderResultFactory,
+} from "./OrderCommandHandler.ts";
 import type { PlaceOrder } from "./PlaceOrder.ts";
 
 export class PlaceOrderHandler extends OrderCommandHandler<PlaceOrder> {
@@ -15,8 +17,9 @@ export class PlaceOrderHandler extends OrderCommandHandler<PlaceOrder> {
 	public constructor(
 		orders: OrderRepository,
 		observe: CoffeeShopFactObserver = () => {},
+		toResult?: OrderResultFactory,
 	) {
-		super("PlaceOrderHandler", orders, observe);
+		super("PlaceOrderHandler", orders, observe, toResult);
 		this.observeOrder = observe;
 	}
 
@@ -42,6 +45,6 @@ export class PlaceOrderHandler extends OrderCommandHandler<PlaceOrder> {
 		this.accept("Order accepted, so I save it");
 		this.ask(this.orders, `to save ${order.orderId}`);
 		await this.orders.save(order);
-		return toOrderResult(order);
+		return this.toResult(order);
 	}
 }

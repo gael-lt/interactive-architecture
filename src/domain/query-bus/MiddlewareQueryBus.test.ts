@@ -26,6 +26,7 @@ it("wraps the handler in its middleware and returns the answer", async () => {
 		"HandlerSelected",
 		"QueryRouted",
 		"QueryAnswered",
+		"QueryMiddlewareResumed",
 		"QueryMiddlewareReturned",
 		"QueryResultReturned",
 	]);

@@ -5,7 +5,7 @@ test("Coffee shop query bus logs and answers every read", async ({ page }) => {
 	await page.goto("/journey/query-bus");
 
 	await page.getByRole("button", { name: "Get order", exact: true }).click();
-	await completeCurrentAction(page, 19);
+	await completeCurrentAction(page, 20);
 
 	await expect(
 		page.getByText("order-1 is placed", { exact: true }),

@@ -9,7 +9,7 @@ it("wraps the handler in its middleware", async () => {
 	const facts: BusMiddlewareFact[] = [];
 	const observe = (fact: BusMiddlewareFact) => facts.push(fact);
 	const bus = new MiddlewareCommandBus<void>(
-		[new LoggingMiddleware(observe)],
+		[new LoggingMiddleware<void>(observe)],
 		observe,
 	);
 	bus.register(new ChangeShapeHandler());
@@ -24,6 +24,7 @@ it("wraps the handler in its middleware", async () => {
 		"HandlerSelected",
 		"CommandRouted",
 		"CommandHandled",
+		"MiddlewareResumed",
 		"MiddlewareReturned",
 		"CommandConfirmed",
 	]);

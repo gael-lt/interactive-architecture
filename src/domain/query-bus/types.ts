@@ -59,6 +59,10 @@ export type QueryMiddlewareFact =
 			readonly logEntry?: string;
 	  }
 	| {
+			readonly kind: "QueryMiddlewareResumed";
+			readonly middlewareId: string;
+	  }
+	| {
 			readonly kind: "QueryMiddlewareReturned";
 			readonly middlewareId: string;
 			readonly work: string;

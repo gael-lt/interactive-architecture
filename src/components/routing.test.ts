@@ -14,6 +14,7 @@ describe("pattern registry routing", () => {
 			"/journey/command-bus",
 			"/journey/bus-middleware",
 			"/journey/query-bus",
+			"/journey/event-bus",
 			"/transaction-script",
 			"/domain-model",
 			"/repository",

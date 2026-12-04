@@ -49,6 +49,13 @@ export function describeMiddlewareStep(
 					"This work happens before the handler. The middleware now waits for the answer.",
 				summary: `told ${listenerName} to continue.`,
 			};
+		case "MiddlewareResumed":
+			return {
+				tooltip: <>I pass the answer back to {listener}.</>,
+				context:
+					"The answer goes back through each middleware in reverse order.",
+				summary: `passed the answer back to ${listenerName}.`,
+			};
 		case "MiddlewareReturned":
 			return {
 				tooltip: (

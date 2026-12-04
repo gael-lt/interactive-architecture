@@ -1,19 +1,22 @@
 import type { OrderRepository } from "../coffee-shop-repository/OrderRepository.ts";
-import { toOrderResult } from "../coffee-shop-repository/toOrderResult.ts";
 import type {
 	CoffeeShopFactObserver,
 	ScriptResult,
 } from "../coffee-shop-transaction-script/types.ts";
 import type { Command } from "../command-bus/Command.ts";
-import { OrderCommandHandler } from "./OrderCommandHandler.ts";
+import {
+	OrderCommandHandler,
+	type OrderResultFactory,
+} from "./OrderCommandHandler.ts";
 import type { PickUp } from "./PickUp.ts";
 
 export class PickUpHandler extends OrderCommandHandler<PickUp> {
 	public constructor(
 		orders: OrderRepository,
 		observe: CoffeeShopFactObserver = () => {},
+		toResult?: OrderResultFactory,
 	) {
-		super("PickUpHandler", orders, observe);
+		super("PickUpHandler", orders, observe, toResult);
 	}
 
 	public shouldHandle(command: Command): command is PickUp {
@@ -37,6 +40,6 @@ export class PickUpHandler extends OrderCommandHandler<PickUp> {
 		this.accept("Order accepted, so I save it");
 		this.ask(this.orders, `to save ${orderId}`);
 		await this.orders.save(decision.order);
-		return toOrderResult(decision.order);
+		return this.toResult(decision.order);
 	}
 }

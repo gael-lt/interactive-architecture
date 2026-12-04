@@ -10,6 +10,7 @@ import type {
 	CoffeeShopFactObserver,
 	ScriptResult,
 } from "../../domain/coffee-shop-transaction-script/types.ts";
+import type { CommandBus } from "../../domain/command-bus/CommandBus.ts";
 import { MiddlewareQueryBus } from "../../domain/query-bus/MiddlewareQueryBus.ts";
 import { QueryLoggingMiddleware } from "../../domain/query-bus/QueryLoggingMiddleware.ts";
 import {
@@ -39,7 +40,7 @@ const handlerIdByControllerId: ReadonlyMap<string, string> = new Map([
 export const queryControllerIds = [...handlerIdByControllerId.keys()];
 export const queryHandlerIds = [...handlerIdByControllerId.values()];
 
-const diagram: PatternGraph = {
+export const queryBusDiagram: PatternGraph = {
 	components: [
 		...busMiddlewareDiagram.components,
 		{
@@ -89,7 +90,20 @@ export function createQueryBusCoffeeShopGraph(
 	observe: CoffeeShopFactObserver,
 ): CoffeeShopGraph {
 	const database = new OrderDatabase(seedOrders, observe);
-	const commandBus = createMiddlewareCommandBus(database, observe);
+	return connectToBothBuses(
+		database,
+		createMiddlewareCommandBus(database, observe),
+		queryBusDiagram,
+		observe,
+	);
+}
+
+export function connectToBothBuses(
+	database: OrderDatabase,
+	commandBus: CommandBus<ScriptResult>,
+	diagram: PatternGraph,
+	observe: CoffeeShopFactObserver,
+): CoffeeShopGraph {
 	const queryBus = createQueryBus(database, observe);
 
 	return {

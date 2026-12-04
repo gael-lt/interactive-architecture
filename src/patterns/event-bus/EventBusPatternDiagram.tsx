@@ -11,6 +11,7 @@ import {
 	eventBusDefinition,
 	getEventBusExplanation,
 } from "./index.ts";
+import { SubscriberNode } from "./SubscriberNode.tsx";
 import {
 	type EventBusEvent,
 	type EventBusGraph,
@@ -18,16 +19,11 @@ import {
 	type EventBusSnapshot,
 	eventBusComponentIds,
 } from "./types.ts";
-import { WhenColorHasChangedDoSomethingNode } from "./WhenColorHasChangedDoSomethingNode.tsx";
-import { WhenShapeHasChangedDoSomethingElseNode } from "./WhenShapeHasChangedDoSomethingElseNode.tsx";
-import { WhenShapeHasChangedDoSomethingNode } from "./WhenShapeHasChangedDoSomethingNode.tsx";
 
 const nodeTypes = {
 	EventBusClient: EventBusClientNode,
 	EventBus: EventBusNode,
-	WhenColorHasChangedDoSomething: WhenColorHasChangedDoSomethingNode,
-	WhenShapeHasChangedDoSomething: WhenShapeHasChangedDoSomethingNode,
-	WhenShapeHasChangedDoSomethingElse: WhenShapeHasChangedDoSomethingElseNode,
+	Subscriber: SubscriberNode,
 };
 
 const config: PatternConfig<

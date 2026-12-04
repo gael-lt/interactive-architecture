@@ -15,11 +15,11 @@ test("Event Bus delivers to subscribers in registration order", async ({
 		await next.click();
 	}
 	await expect(stepDetails).toContainText(
-		"WhenShapeHasChangedDoSomething: I react",
+		"WhenShapeHasChangedDoSomething: My reaction",
 	);
 	await next.click();
 	await expect(stepDetails).toContainText(
-		"WhenShapeHasChangedDoSomethingElse: I react",
+		"WhenShapeHasChangedDoSomethingElse: My reaction",
 	);
 	await next.click();
 	await next.click();

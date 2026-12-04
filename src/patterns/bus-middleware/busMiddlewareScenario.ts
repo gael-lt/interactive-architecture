@@ -52,7 +52,7 @@ export function createBusMiddlewareGraph(
 	observe: BusMiddlewareFactObserver,
 ): BusMiddlewareGraph {
 	const bus = new MiddlewareCommandBus<void>(
-		[new LoggingMiddleware(observe)],
+		[new LoggingMiddleware<void>(observe)],
 		observe,
 	);
 	bus.register(new ChangeShapeHandler());

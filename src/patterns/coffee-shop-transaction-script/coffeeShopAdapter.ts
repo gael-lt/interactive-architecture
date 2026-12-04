@@ -64,7 +64,9 @@ function findWorkerId(
 			kind === "CommandRouted" ||
 			kind === "CommandHandled" ||
 			kind === "QueryRouted" ||
-			kind === "QueryAnswered",
+			kind === "QueryAnswered" ||
+			kind === "ReactionStarted" ||
+			kind === "SubscriberDelivered",
 	);
 	if (
 		lastHandover?.kind === "CommandRouted" ||
@@ -72,10 +74,23 @@ function findWorkerId(
 	) {
 		return lastHandover.handlerId;
 	}
-	const innermostMiddleware = previousFacts.findLast(
-		(fact) => fact.kind === "MiddlewareCalled",
+	if (lastHandover?.kind === "ReactionStarted") {
+		return lastHandover.subscriberId;
+	}
+	return findRunningMiddlewareId(previousFacts) ?? controllerId;
+}
+
+function findRunningMiddlewareId(
+	previousFacts: readonly CoffeeShopFact[],
+): string | undefined {
+	const finishedIds = previousFacts.flatMap((fact) =>
+		fact.kind === "MiddlewareReturned" ? [fact.middlewareId] : [],
 	);
-	return innermostMiddleware?.middlewareId ?? controllerId;
+	return previousFacts
+		.flatMap((fact) =>
+			fact.kind === "MiddlewareCalled" ? [fact.middlewareId] : [],
+		)
+		.findLast((id) => !finishedIds.includes(id));
 }
 
 function getSubjectIds(
@@ -100,11 +115,13 @@ function getSubjectIds(
 		case "PipelineStarted":
 		case "MiddlewareCalled":
 		case "MiddlewareContinued":
+		case "MiddlewareResumed":
 		case "MiddlewareReturned":
 			return getMiddlewareSubjectIds(fact, coffeeShopComponentIds.commandBus);
 		case "QueryPipelineStarted":
 			return [coffeeShopComponentIds.queryBus];
 		case "QueryMiddlewareCalled":
+		case "QueryMiddlewareResumed":
 			return [coffeeShopComponentIds.queryBus, fact.middlewareId];
 		case "QueryMiddlewareContinued":
 		case "QueryMiddlewareReturned":
@@ -149,6 +166,27 @@ function getSubjectIds(
 			];
 		case "OrderDecided":
 			return [coffeeShopComponentIds.order, workerId];
+		case "EventPublished":
+			return [
+				coffeeShopComponentIds.publishingMiddleware,
+				coffeeShopComponentIds.eventBus,
+			];
+		case "EventReceived":
+		case "SubscribersSelected":
+			return [coffeeShopComponentIds.eventBus];
+		case "EventBroadcast":
+			return [coffeeShopComponentIds.eventBus, ...fact.subscriberIds];
+		case "ReactionStarted":
+			return [fact.subscriberId];
+		case "SubscriberDelivered":
+			return [fact.subscriberId, coffeeShopComponentIds.eventBus];
+		case "PublicationReturned":
+			return [
+				coffeeShopComponentIds.eventBus,
+				coffeeShopComponentIds.publishingMiddleware,
+			];
+		case "PublicationCompleted":
+			return [coffeeShopComponentIds.publishingMiddleware];
 		case "CustomerNotified":
 			return [coffeeShopComponentIds.notifier, workerId];
 		case "ResponseReturned":

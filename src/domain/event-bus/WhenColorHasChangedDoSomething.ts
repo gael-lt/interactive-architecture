@@ -5,7 +5,7 @@ import type { EventHandler } from "./EventHandler.ts";
 export class WhenColorHasChangedDoSomething
 	implements EventHandler<ColorHasChanged>
 {
-	public readonly subscriberId = "when-color-has-changed-do-something";
+	public readonly subscriberId = "WhenColorHasChangedDoSomething";
 
 	public shouldHandle(event: Event): event is ColorHasChanged {
 		return event.type === "ColorHasChanged";

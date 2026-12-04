@@ -4,10 +4,10 @@ import type { CommandMiddleware } from "./CommandMiddleware.ts";
 import type { MiddlewareFact, MiddlewareFactObserver } from "./types.ts";
 
 export class LoggingMiddleware<Result>
-	extends ObservedComponent<MiddlewareFact>
+	extends ObservedComponent<MiddlewareFact<Result>>
 	implements CommandMiddleware<Result>
 {
-	public constructor(observe: MiddlewareFactObserver = () => {}) {
+	public constructor(observe: MiddlewareFactObserver<Result> = () => {}) {
 		super("LoggingMiddleware", observe);
 	}
 

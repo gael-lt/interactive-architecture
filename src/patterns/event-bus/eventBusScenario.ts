@@ -36,15 +36,15 @@ export function createEventBusGraph(
 			{ id: eventBusComponentIds.bus, type: "EventBus" },
 			{
 				id: eventBusComponentIds.shapeSubscriber,
-				type: "WhenShapeHasChangedDoSomething",
+				type: "Subscriber",
 			},
 			{
 				id: eventBusComponentIds.secondShapeSubscriber,
-				type: "WhenShapeHasChangedDoSomethingElse",
+				type: "Subscriber",
 			},
 			{
 				id: eventBusComponentIds.colorSubscriber,
-				type: "WhenColorHasChangedDoSomething",
+				type: "Subscriber",
 			},
 		],
 		edges: [
